@@ -1047,7 +1047,7 @@ int ReadLine(FILE* pFile, char* pBuf, uint16_t nMaxLen)
 {
     int16_t i = 0;
     int16_t c;
-    for (c = fgetc(pFile); c != EOF; c = fgetc(pFile))
+    for (c = getc(pFile); c != EOF; c = getc(pFile))
     {
         if (c == '\n')
         {

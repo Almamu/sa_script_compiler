@@ -1,0 +1,5 @@
+# Original VA 0x00451da2 through 0x00451da4 (exclusive) unattributed data
+.section .sc._sc_va_00451da2,"dr"
+.globl _sc_va_00451da2
+_sc_va_00451da2:
+    .byte 0x00, 0x00

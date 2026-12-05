@@ -12,6 +12,7 @@ struct tDisplayedTextKey
 
 struct CTextKeyList
 {
+    CTextKeyList();
     tDisplayedTextKey aKeys[MAX_TEXT_KEYS];
     uint16_t nNumKeys;
     void AddToListOfDisplayedTextKeys(const char* pszKey, const char* pszMissionName, bool bInMission);

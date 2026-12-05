@@ -37,13 +37,18 @@ tools/build-msvc.sh
 ```
 
 The one-time setup downloads the x86 MSVC v141 toolset and Windows SDK
-10.0.26100.0 into `deps/`. Wine uses `deps/wine` as its prefix.
+10.0.26100.0 into `deps/`, along with the SDK 10.0.17763.0 x86 UCRT
+archive used for linking. Wine uses `deps/wine` as its prefix.
 The build uses Microsoft `cl.exe`, `rc.exe`, and `link.exe` and writes
 `build/msvc/sc_decomp.exe`. The shell also provides
 `i686-w64-mingw32-ld` for inspecting or linking Windows COFF objects.
 
 Run the executable with Wine from your script project's working directory.
-The patched compiler expects `TouchInterface_SA.h` and `HID_Base.h` there.
+Matching builds use the original configuration with `SERGEANUR_PATCH` disabled.
+For UndefinifiedGrove compatibility, use `tools/build-msvc.sh --sergeanur-patch`
+to write a separate executable under `build/msvc-patched/`. On Windows, enable
+the patch with `xmake f --sergeanur_patch=y` before building. The patched
+compiler expects `TouchInterface_SA.h` and `HID_Base.h` in its working directory.
 
 For the Capstone assembly and the fixed-address GNU ld build, see [Original assembly](asm/README.md).
 

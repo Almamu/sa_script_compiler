@@ -13,6 +13,12 @@ set_config("vs_sdkver", "10.0.26100.0")
 
 set_toolchains("msvc")
 
+option("sergeanur_patch")
+    set_default(false)
+    set_showmenu(true)
+    set_description("Enable compatibility with the UndefinifiedGrove patch files")
+option_end()
+
 local cxflags = {
     "/O2", "/Oi", "/Oy-", "/GS", "/Gy", "/EHsc", "/arch:SSE2", "/fp:precise", "/Zi", "/W3", "/FS", "/Fdbuild\\sa_script_compiler.pdb",
 }
@@ -25,7 +31,9 @@ target("sc")
     add_files("src/*.cpp")
     set_languages("cxx14")
     set_runtimes("MT")
-    add_defines("SERGEANUR_PATCH") -- https://github.com/Sergeanur/UndefinifiedGrove/tree/master/patch
+    if has_config("sergeanur_patch") then
+        add_defines("SERGEANUR_PATCH")
+    end
     add_cxflags("/O2", "/Oi", "/Oy-", "/GS", "/Gy", "/EHsc", "/arch:SSE2", "/fp:precise", "/Zi", "/W3", "/FS",
                 {force = true})
     add_defines("WIN32", "NDEBUG", "_WINDOWS", "_MBCS", "_CRT_SECURE_NO_WARNINGS")

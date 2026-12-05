@@ -2,6 +2,7 @@
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
+tools/setup-legacy-ucrt.sh
 mkdir -p deps/downloads
 cd deps/downloads
 

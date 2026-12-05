@@ -6,8 +6,6 @@
 #include "errors.h"
 #include "main.h"
 #include "namemaps.h"
-extern "C" __declspec(noreturn) void __cdecl _wassert(
-    const wchar_t* pszMessage, const wchar_t* pszFile, uint32_t nLine);
 
 // 0x01463330
 tLocalVarScope g_aLocalVarScopes[MAX_SCOPES];
@@ -235,6 +233,7 @@ void LocalVariables::AddLocalVar(uint16_t nScope, int16_t* pnNewVar)
             _wassert(L"**** ERROR TOO MANY LOCAL VARIABLES",
                 L"h:\\projects\\3master\\projects\\gameface\\plugins\\gtabase\\tools\\sa_script_compiler\\locals.cpp",
                 246);  // __LINE__ in the original source
+            exit(1);
         }
         *pnNewVar = nNumVars;
         g_aLocalVarScopes[nScope].nNumVars++;

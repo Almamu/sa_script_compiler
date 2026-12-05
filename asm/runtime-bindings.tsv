@@ -1,0 +1,5 @@
+object	address	assembly_name	coff_symbol
+ucrt-17763/libucrt.lib(winapi_thunks.obj)	044f5df8	sc_acrt_module_handles	?module_handles@@3PAPAUHINSTANCE__@@A
+ucrt-17763/libucrt.lib(winapi_thunks.obj)	044f5e48	sc_acrt_encoded_function_pointers	?encoded_function_pointers@@3PAPAXA
+ucrt-17763/libucrt.lib(common.obj)	004570e0	sc_x87_one	One
+ucrt-17763/libucrt.lib(87disp.obj)	004570be	sc_x87_dispatch_one	One

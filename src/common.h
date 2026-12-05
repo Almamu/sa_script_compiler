@@ -8,6 +8,7 @@
 #include <string.h>
 #include <direct.h>
 #include <stdint.h>
+#include <assert.h>
 
 #include <map>
 #include <set>

@@ -3979,7 +3979,7 @@ int WriteCompiledScript()
     }
     for (i = 0; i < nEndOffset; i++)
     {
-        fputc(g_pCompiledCode[i], pFile);
+        putc(g_pCompiledCode[i], pFile);
     }
     fclose(g_pScriptCompileInfoFile);
     fclose(pFile);
@@ -4032,7 +4032,7 @@ int WriteCompiledScript()
         }
         for (; i < nEndOffset; i++)
         {
-            fputc(g_pCompiledCode[i], pFile);
+            putc(g_pCompiledCode[i], pFile);
         }
         fclose(pFile);
     }

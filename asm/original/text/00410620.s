@@ -1,10 +1,16 @@
 # Original VA 0x00410620 through 0x00415690 (exclusive) ?ConvertOperatorsToCommands@@YA_NPADHD@Z
 .section .sc._sc_va_00410620,"xr"
+.globl _sc_va_00410620
+_sc_va_00410620:
+.globl "?ConvertOperatorsToCommands@@YA_NPADHD@Z"
+"?ConvertOperatorsToCommands@@YA_NPADHD@Z":
+.globl sc_ConvertOperatorsToCommands
+sc_ConvertOperatorsToCommands:
     push ebp                                         # 00410620
     {load} mov ebp, esp                              # 00410621
     mov eax, 0x1050                                  # 00410623
-    call . + 0x106b8                                 # 00410628  call 0x420ce0
-    mov eax, dword ptr [0x49a9f0]                    # 0041062d
+    call sc_chkstk                                   # 00410628
+    mov eax, dword ptr [sc_security_cookie]          # 0041062d
     {load} xor eax, ebp                              # 00410632
     mov dword ptr [ebp - 4], eax                     # 00410634
     push ebx                                         # 00410637
@@ -14,257 +20,370 @@
     push edi                                         # 00410642
     {load} mov ecx, ebx                              # 00410643
     {load} sub edx, ebx                              # 00410645
+.globl loc_00410647
+loc_00410647:
+.Lloc_00410647:
     mov al, byte ptr [ecx]                           # 00410647
     lea ecx, [ecx + 1]                               # 00410649
     mov byte ptr [edx + ecx - 1], al                 # 0041064c
     test al, al                                      # 00410650
-    jne . - 0xb                                      # 00410652  jne 0x410647
+    jne .Lloc_00410647                               # 00410652
     {load} xor ecx, ecx                              # 00410654
+.globl loc_00410656
+loc_00410656:
+.Lloc_00410656:
     movsx eax, cx                                    # 00410656
     lea edx, [eax + eax]                             # 00410659
     cmp edx, 0x40                                    # 0041065c
-    jae . + 0x501c                                   # 0041065f  jae 0x41567b
+    {disp32} jae loc_0041567b                        # 0041065f
     shl eax, 7                                       # 00410665
     {load} xor esi, esi                              # 00410668
     inc ecx                                          # 0041066a
     mov word ptr [ebp + edx - 0x44], si              # 0041066b
     mov byte ptr [ebp + eax - 0x1044], 0             # 00410670
     cmp cx, 0x20                                     # 00410678
-    jl . - 0x26                                      # 0041067c  jl 0x410656
+    jl .Lloc_00410656                                # 0041067c
     {load} xor edi, edi                              # 0041067e
     cmp byte ptr [ebx], 0                            # 00410680
-    je . + 0x357                                     # 00410683  je 0x4109da
+    {disp32} je loc_004109da                         # 00410683
     lea edx, [esi + 0x14]                            # 00410689
     {disp8} nop dword ptr [eax]                      # 0041068c
+.globl loc_00410690
+loc_00410690:
+.Lloc_00410690:
     movsx ecx, si                                    # 00410690
     mov al, byte ptr [ebx + ecx]                     # 00410693
     cmp al, 9                                        # 00410696
-    je . + 0x6                                       # 00410698  je 0x41069e
+    je .Lloc_0041069e                                # 00410698
     cmp al, 0x20                                     # 0041069a
-    jne . + 0x5                                      # 0041069c  jne 0x4106a1
+    jne .Lloc_004106a1                               # 0041069c
+.globl loc_0041069e
+loc_0041069e:
+.Lloc_0041069e:
     inc esi                                          # 0041069e
-    jmp . - 0xf                                      # 0041069f  jmp 0x410690
+    jmp .Lloc_00410690                               # 0041069f
+.globl loc_004106a1
+loc_004106a1:
+.Lloc_004106a1:
     cmp al, 0x2b                                     # 004106a1
-    jne . + 0x21                                     # 004106a3  jne 0x4106c4
+    jne .Lloc_004106c4                               # 004106a3
     cmp byte ptr [ebx + ecx + 1], 0x3d               # 004106a5
-    jne . + 0x46                                     # 004106aa  jne 0x4106f0
+    jne .Lloc_004106f0                               # 004106aa
     cmp byte ptr [ebx + ecx + 2], 0x40               # 004106ac
-    jne . + 0x3f                                     # 004106b1  jne 0x4106f0
+    jne .Lloc_004106f0                               # 004106b1
     movsx eax, di                                    # 004106b3
     add esi, 3                                       # 004106b6
     inc edi                                          # 004106b9
     mov word ptr [ebp + eax*2 - 0x44], dx            # 004106ba
-    jmp . + 0x30e                                    # 004106bf  jmp 0x4109cd
+    {disp32} jmp loc_004109cd                        # 004106bf
+.globl loc_004106c4
+loc_004106c4:
+.Lloc_004106c4:
     cmp al, 0x2d                                     # 004106c4
-    jne . + 0x26                                     # 004106c6  jne 0x4106ec
+    jne .Lloc_004106ec                               # 004106c6
     cmp byte ptr [ebx + ecx + 1], 0x3d               # 004106c8
-    jne . + 0x44                                     # 004106cd  jne 0x410711
+    jne .Lloc_00410711                               # 004106cd
     cmp byte ptr [ebx + ecx + 2], 0x40               # 004106cf
-    jne . + 0x3d                                     # 004106d4  jne 0x410711
+    jne .Lloc_00410711                               # 004106d4
     movsx eax, di                                    # 004106d6
     mov ecx, 0x15                                    # 004106d9
     add esi, 3                                       # 004106de
     inc edi                                          # 004106e1
     mov word ptr [ebp + eax*2 - 0x44], cx            # 004106e2
-    jmp . + 0x2e6                                    # 004106e7  jmp 0x4109cd
+    {disp32} jmp loc_004109cd                        # 004106e7
+.globl loc_004106ec
+loc_004106ec:
+.Lloc_004106ec:
     cmp al, 0x2b                                     # 004106ec
-    jne . + 0x1f                                     # 004106ee  jne 0x41070d
+    jne .Lloc_0041070d                               # 004106ee
+.globl loc_004106f0
+loc_004106f0:
+.Lloc_004106f0:
     cmp byte ptr [ebx + ecx + 1], 0x40               # 004106f0
-    jne . + 0x3d                                     # 004106f5  jne 0x410732
+    jne .Lloc_00410732                               # 004106f5
     movsx eax, di                                    # 004106f7
     mov ecx, 0x12                                    # 004106fa
     add esi, 2                                       # 004106ff
     inc edi                                          # 00410702
     mov word ptr [ebp + eax*2 - 0x44], cx            # 00410703
-    jmp . + 0x2c5                                    # 00410708  jmp 0x4109cd
+    {disp32} jmp loc_004109cd                        # 00410708
+.globl loc_0041070d
+loc_0041070d:
+.Lloc_0041070d:
     cmp al, 0x2d                                     # 0041070d
-    jne . + 0x1f                                     # 0041070f  jne 0x41072e
+    jne .Lloc_0041072e                               # 0041070f
+.globl loc_00410711
+loc_00410711:
+.Lloc_00410711:
     cmp byte ptr [ebx + ecx + 1], 0x40               # 00410711
-    jne . + 0x5c                                     # 00410716  jne 0x410772
+    jne .Lloc_00410772                               # 00410716
     movsx eax, di                                    # 00410718
     mov ecx, 0x13                                    # 0041071b
     add esi, 2                                       # 00410720
     inc edi                                          # 00410723
     mov word ptr [ebp + eax*2 - 0x44], cx            # 00410724
-    jmp . + 0x2a4                                    # 00410729  jmp 0x4109cd
+    {disp32} jmp loc_004109cd                        # 00410729
+.globl loc_0041072e
+loc_0041072e:
+.Lloc_0041072e:
     cmp al, 0x2b                                     # 0041072e
-    jne . + 0x3e                                     # 00410730  jne 0x41076e
+    jne .Lloc_0041076e                               # 00410730
+.globl loc_00410732
+loc_00410732:
+.Lloc_00410732:
     mov al, byte ptr [ebx + ecx + 1]                 # 00410732
     cmp al, 0x2b                                     # 00410736
-    jne . + 0x18                                     # 00410738  jne 0x410750
+    jne .Lloc_00410750                               # 00410738
     movsx eax, di                                    # 0041073a
     mov ecx, 2                                       # 0041073d
     add esi, 2                                       # 00410742
     inc edi                                          # 00410745
     mov word ptr [ebp + eax*2 - 0x44], cx            # 00410746
-    jmp . + 0x282                                    # 0041074b  jmp 0x4109cd
+    {disp32} jmp loc_004109cd                        # 0041074b
+.globl loc_00410750
+loc_00410750:
+.Lloc_00410750:
     cmp al, 0x3d                                     # 00410750
-    jne . + 0x149                                    # 00410752  jne 0x41089b
+    {disp32} jne loc_0041089b                        # 00410752
     movsx eax, di                                    # 00410758
     mov ecx, 4                                       # 0041075b
     add esi, 2                                       # 00410760
     inc edi                                          # 00410763
     mov word ptr [ebp + eax*2 - 0x44], cx            # 00410764
-    jmp . + 0x264                                    # 00410769  jmp 0x4109cd
+    {disp32} jmp loc_004109cd                        # 00410769
+.globl loc_0041076e
+loc_0041076e:
+.Lloc_0041076e:
     cmp al, 0x2d                                     # 0041076e
-    jne . + 0x3e                                     # 00410770  jne 0x4107ae
+    jne .Lloc_004107ae                               # 00410770
+.globl loc_00410772
+loc_00410772:
+.Lloc_00410772:
     mov al, byte ptr [ebx + ecx + 1]                 # 00410772
     cmp al, 0x2d                                     # 00410776
-    jne . + 0x18                                     # 00410778  jne 0x410790
+    jne .Lloc_00410790                               # 00410778
     movsx eax, di                                    # 0041077a
     mov ecx, 3                                       # 0041077d
     add esi, 2                                       # 00410782
     inc edi                                          # 00410785
     mov word ptr [ebp + eax*2 - 0x44], cx            # 00410786
-    jmp . + 0x242                                    # 0041078b  jmp 0x4109cd
+    {disp32} jmp loc_004109cd                        # 0041078b
+.globl loc_00410790
+loc_00410790:
+.Lloc_00410790:
     cmp al, 0x3d                                     # 00410790
-    jne . + 0xd9                                     # 00410792  jne 0x41086b
+    {disp32} jne loc_0041086b                        # 00410792
     movsx eax, di                                    # 00410798
     mov ecx, 5                                       # 0041079b
     add esi, 2                                       # 004107a0
     inc edi                                          # 004107a3
     mov word ptr [ebp + eax*2 - 0x44], cx            # 004107a4
-    jmp . + 0x224                                    # 004107a9  jmp 0x4109cd
+    {disp32} jmp loc_004109cd                        # 004107a9
+.globl loc_004107ae
+loc_004107ae:
+.Lloc_004107ae:
     cmp al, 0x2a                                     # 004107ae
-    jne . + 0x23                                     # 004107b0  jne 0x4107d3
+    jne .Lloc_004107d3                               # 004107b0
     cmp byte ptr [ebx + ecx + 1], 0x3d               # 004107b2
-    jne . + 0xfc                                     # 004107b7  jne 0x4108b3
+    {disp32} jne loc_004108b3                        # 004107b7
     movsx eax, di                                    # 004107bd
     mov ecx, 8                                       # 004107c0
     add esi, 2                                       # 004107c5
     inc edi                                          # 004107c8
     mov word ptr [ebp + eax*2 - 0x44], cx            # 004107c9
-    jmp . + 0x1ff                                    # 004107ce  jmp 0x4109cd
+    {disp32} jmp loc_004109cd                        # 004107ce
+.globl loc_004107d3
+loc_004107d3:
+.Lloc_004107d3:
     cmp al, 0x2f                                     # 004107d3
-    jne . + 0x23                                     # 004107d5  jne 0x4107f8
+    jne .Lloc_004107f8                               # 004107d5
     cmp byte ptr [ebx + ecx + 1], 0x3d               # 004107d7
-    jne . + 0xef                                     # 004107dc  jne 0x4108cb
+    {disp32} jne loc_004108cb                        # 004107dc
     movsx eax, di                                    # 004107e2
     mov ecx, 0xa                                     # 004107e5
     add esi, 2                                       # 004107ea
     inc edi                                          # 004107ed
     mov word ptr [ebp + eax*2 - 0x44], cx            # 004107ee
-    jmp . + 0x1da                                    # 004107f3  jmp 0x4109cd
+    {disp32} jmp loc_004109cd                        # 004107f3
+.globl loc_004107f8
+loc_004107f8:
+.Lloc_004107f8:
     cmp al, 0x3c                                     # 004107f8
-    jne . + 0x23                                     # 004107fa  jne 0x41081d
+    jne .Lloc_0041081d                               # 004107fa
     cmp byte ptr [ebx + ecx + 1], 0x3d               # 004107fc
-    jne . + 0xfa                                     # 00410801  jne 0x4108fb
+    {disp32} jne loc_004108fb                        # 00410801
     movsx eax, di                                    # 00410807
     mov ecx, 0xf                                     # 0041080a
     add esi, 2                                       # 0041080f
     inc edi                                          # 00410812
     mov word ptr [ebp + eax*2 - 0x44], cx            # 00410813
-    jmp . + 0x1b5                                    # 00410818  jmp 0x4109cd
+    {disp32} jmp loc_004109cd                        # 00410818
+.globl loc_0041081d
+loc_0041081d:
+.Lloc_0041081d:
     cmp al, 0x3e                                     # 0041081d
-    jne . + 0x23                                     # 0041081f  jne 0x410842
+    jne .Lloc_00410842                               # 0041081f
     cmp byte ptr [ebx + ecx + 1], 0x3d               # 00410821
-    jne . + 0xed                                     # 00410826  jne 0x410913
+    {disp32} jne loc_00410913                        # 00410826
     movsx eax, di                                    # 0041082c
     mov ecx, 0x10                                    # 0041082f
     add esi, 2                                       # 00410834
     inc edi                                          # 00410837
     mov word ptr [ebp + eax*2 - 0x44], cx            # 00410838
-    jmp . + 0x190                                    # 0041083d  jmp 0x4109cd
+    {disp32} jmp loc_004109cd                        # 0041083d
+.globl loc_00410842
+loc_00410842:
+.Lloc_00410842:
     cmp al, 0x3d                                     # 00410842
-    jne . + 0x23                                     # 00410844  jne 0x410867
+    jne .Lloc_00410867                               # 00410844
     cmp byte ptr [ebx + ecx + 1], 0x23               # 00410846
-    jne . + 0x98                                     # 0041084b  jne 0x4108e3
+    {disp32} jne loc_004108e3                        # 0041084b
     movsx eax, di                                    # 00410851
     mov ecx, 0x11                                    # 00410854
     add esi, 2                                       # 00410859
     inc edi                                          # 0041085c
     mov word ptr [ebp + eax*2 - 0x44], cx            # 0041085d
-    jmp . + 0x16b                                    # 00410862  jmp 0x4109cd
+    {disp32} jmp loc_004109cd                        # 00410862
+.globl loc_00410867
+loc_00410867:
+.Lloc_00410867:
     cmp al, 0x2d                                     # 00410867
-    jne . + 0x2e                                     # 00410869  jne 0x410897
+    jne .Lloc_00410897                               # 00410869
+.globl loc_0041086b
+loc_0041086b:
     mov al, byte ptr [ebx + ecx + 1]                 # 0041086b
     cmp al, 0x30                                     # 0041086f
-    jl . + 0xa                                       # 00410871  jl 0x41087b
+    jl .Lloc_0041087b                                # 00410871
     cmp al, 0x39                                     # 00410873
-    jle . + 0xb2                                     # 00410875  jle 0x410927
+    {disp32} jle loc_00410927                        # 00410875
+.globl loc_0041087b
+loc_0041087b:
+.Lloc_0041087b:
     cmp al, 0x2e                                     # 0041087b
-    je . + 0xaa                                      # 0041087d  je 0x410927
+    {disp32} je loc_00410927                         # 0041087d
     movsx eax, di                                    # 00410883
     mov ecx, 0xc                                     # 00410886
     inc esi                                          # 0041088b
     inc edi                                          # 0041088c
     mov word ptr [ebp + eax*2 - 0x44], cx            # 0041088d
-    jmp . + 0x13b                                    # 00410892  jmp 0x4109cd
+    {disp32} jmp loc_004109cd                        # 00410892
+.globl loc_00410897
+loc_00410897:
+.Lloc_00410897:
     cmp al, 0x2b                                     # 00410897
-    jne . + 0x16                                     # 00410899  jne 0x4108af
+    jne .Lloc_004108af                               # 00410899
+.globl loc_0041089b
+loc_0041089b:
     movsx eax, di                                    # 0041089b
     mov ecx, 0xb                                     # 0041089e
     inc esi                                          # 004108a3
     inc edi                                          # 004108a4
     mov word ptr [ebp + eax*2 - 0x44], cx            # 004108a5
-    jmp . + 0x123                                    # 004108aa  jmp 0x4109cd
+    {disp32} jmp loc_004109cd                        # 004108aa
+.globl loc_004108af
+loc_004108af:
+.Lloc_004108af:
     cmp al, 0x2a                                     # 004108af
-    jne . + 0x16                                     # 004108b1  jne 0x4108c7
+    jne .Lloc_004108c7                               # 004108b1
+.globl loc_004108b3
+loc_004108b3:
     movsx eax, di                                    # 004108b3
     mov ecx, 7                                       # 004108b6
     inc esi                                          # 004108bb
     inc edi                                          # 004108bc
     mov word ptr [ebp + eax*2 - 0x44], cx            # 004108bd
-    jmp . + 0x10b                                    # 004108c2  jmp 0x4109cd
+    {disp32} jmp loc_004109cd                        # 004108c2
+.globl loc_004108c7
+loc_004108c7:
+.Lloc_004108c7:
     cmp al, 0x2f                                     # 004108c7
-    jne . + 0x16                                     # 004108c9  jne 0x4108df
+    jne .Lloc_004108df                               # 004108c9
+.globl loc_004108cb
+loc_004108cb:
     movsx eax, di                                    # 004108cb
     mov ecx, 9                                       # 004108ce
     inc esi                                          # 004108d3
     inc edi                                          # 004108d4
     mov word ptr [ebp + eax*2 - 0x44], cx            # 004108d5
-    jmp . + 0xf3                                     # 004108da  jmp 0x4109cd
+    {disp32} jmp loc_004109cd                        # 004108da
+.globl loc_004108df
+loc_004108df:
+.Lloc_004108df:
     cmp al, 0x3d                                     # 004108df
-    jne . + 0x16                                     # 004108e1  jne 0x4108f7
+    jne .Lloc_004108f7                               # 004108e1
+.globl loc_004108e3
+loc_004108e3:
     movsx eax, di                                    # 004108e3
     mov ecx, 6                                       # 004108e6
     inc esi                                          # 004108eb
     inc edi                                          # 004108ec
     mov word ptr [ebp + eax*2 - 0x44], cx            # 004108ed
-    jmp . + 0xdb                                     # 004108f2  jmp 0x4109cd
+    {disp32} jmp loc_004109cd                        # 004108f2
+.globl loc_004108f7
+loc_004108f7:
+.Lloc_004108f7:
     cmp al, 0x3c                                     # 004108f7
-    jne . + 0x16                                     # 004108f9  jne 0x41090f
+    jne .Lloc_0041090f                               # 004108f9
+.globl loc_004108fb
+loc_004108fb:
     movsx eax, di                                    # 004108fb
     mov ecx, 0xd                                     # 004108fe
     inc esi                                          # 00410903
     inc edi                                          # 00410904
     mov word ptr [ebp + eax*2 - 0x44], cx            # 00410905
-    jmp . + 0xc3                                     # 0041090a  jmp 0x4109cd
+    {disp32} jmp loc_004109cd                        # 0041090a
+.globl loc_0041090f
+loc_0041090f:
+.Lloc_0041090f:
     cmp al, 0x3e                                     # 0041090f
-    jne . + 0x16                                     # 00410911  jne 0x410927
+    jne .Lloc_00410927                               # 00410911
+.globl loc_00410913
+loc_00410913:
     movsx eax, di                                    # 00410913
     mov ecx, 0xe                                     # 00410916
     inc esi                                          # 0041091b
     inc edi                                          # 0041091c
     mov word ptr [ebp + eax*2 - 0x44], cx            # 0041091d
-    jmp . + 0xab                                     # 00410922  jmp 0x4109cd
+    {disp32} jmp loc_004109cd                        # 00410922
+.globl loc_00410927
+loc_00410927:
+.Lloc_00410927:
     movzx edx, si                                    # 00410927
     {load} xor eax, eax                              # 0041092a
     mov dword ptr [ebp - 0x1050], edx                # 0041092c
     mov dl, byte ptr [ecx + ebx]                     # 00410932
     mov dword ptr [ebp - 0x104c], eax                # 00410935
     {disp8} nop dword ptr [eax + eax]                # 0041093b
+.globl loc_00410940
+loc_00410940:
+.Lloc_00410940:
     cmp dl, 9                                        # 00410940
-    je . + 0x5d                                      # 00410943  je 0x4109a0
+    je .Lloc_004109a0                                # 00410943
     test dl, dl                                      # 00410945
-    je . + 0x59                                      # 00410947  je 0x4109a0
+    je .Lloc_004109a0                                # 00410947
     cmp dl, 0x2b                                     # 00410949
-    je . + 0x54                                      # 0041094c  je 0x4109a0
+    je .Lloc_004109a0                                # 0041094c
     cmp dl, 0x2d                                     # 0041094e
-    jne . + 0xd                                      # 00410951  jne 0x41095e
+    jne .Lloc_0041095e                               # 00410951
     cmp word ptr [ebp - 0x1050], si                  # 00410953
-    jne . + 0x46                                     # 0041095a  jne 0x4109a0
-    jmp . + 0x1b                                     # 0041095c  jmp 0x410977
+    jne .Lloc_004109a0                               # 0041095a
+    jmp .Lloc_00410977                               # 0041095c
+.globl loc_0041095e
+loc_0041095e:
+.Lloc_0041095e:
     cmp dl, 0x2a                                     # 0041095e
-    je . + 0x3f                                      # 00410961  je 0x4109a0
+    je .Lloc_004109a0                                # 00410961
     cmp dl, 0x2f                                     # 00410963
-    je . + 0x3a                                      # 00410966  je 0x4109a0
+    je .Lloc_004109a0                                # 00410966
     cmp dl, 0x3d                                     # 00410968
-    je . + 0x35                                      # 0041096b  je 0x4109a0
+    je .Lloc_004109a0                                # 0041096b
     cmp dl, 0x3c                                     # 0041096d
-    je . + 0x30                                      # 00410970  je 0x4109a0
+    je .Lloc_004109a0                                # 00410970
     cmp dl, 0x3e                                     # 00410972
-    je . + 0x2b                                      # 00410975  je 0x4109a0
+    je .Lloc_004109a0                                # 00410975
+.globl loc_00410977
+loc_00410977:
+.Lloc_00410977:
     inc dword ptr [ebp - 0x104c]                     # 00410977
     inc esi                                          # 0041097d
     cwde                                             # 0041097e
@@ -276,7 +395,10 @@
     mov dl, byte ptr [eax + ebx]                     # 00410992
     mov eax, dword ptr [ebp - 0x104c]                # 00410995
     cmp dl, 0x20                                     # 0041099b
-    jne . - 0x5e                                     # 0041099e  jne 0x410940
+    jne .Lloc_00410940                               # 0041099e
+.globl loc_004109a0
+loc_004109a0:
+.Lloc_004109a0:
     movsx edx, di                                    # 004109a0
     {load} mov ecx, edx                              # 004109a3
     cwde                                             # 004109a5
@@ -284,128 +406,198 @@
     lea eax, [ebp + eax - 0x1044]                    # 004109a9
     mov byte ptr [eax + ecx], 0                      # 004109b0
     cmp si, word ptr [ebp - 0x1050]                  # 004109b4
-    je . + 0xd                                       # 004109bb  je 0x4109c8
+    je .Lloc_004109c8                                # 004109bb
     mov eax, 1                                       # 004109bd
     inc edi                                          # 004109c2
     mov word ptr [ebp + edx*2 - 0x44], ax            # 004109c3
+.globl loc_004109c8
+loc_004109c8:
+.Lloc_004109c8:
     mov edx, 0x14                                    # 004109c8
+.globl loc_004109cd
+loc_004109cd:
     movsx eax, si                                    # 004109cd
     cmp byte ptr [eax + ebx], 0                      # 004109d0
-    jne . - 0x344                                    # 004109d4  jne 0x410690
+    {disp32} jne loc_00410690                        # 004109d4
+.globl loc_004109da
+loc_004109da:
     mov ax, word ptr [ebp - 0x44]                    # 004109da
     mov byte ptr [ebp - 0x1046], 0                   # 004109de
     cmp ax, 1                                        # 004109e5
-    jne . + 0x195                                    # 004109e9  jne 0x410b7e
-    mov ecx, 0x44f86c                                # 004109ef
+    {disp32} jne loc_00410b7e                        # 004109e9
+    mov ecx, OFFSET FLAT:data_0044f86c               # 004109ef
     lea eax, [ebp - 0x1044]                          # 004109f4
     {disp8} nop word ptr [eax + eax]                 # 004109fa
+.globl loc_00410a00
+loc_00410a00:
+.Lloc_00410a00:
     mov dl, byte ptr [eax]                           # 00410a00
     cmp dl, byte ptr [ecx]                           # 00410a02
-    jne . + 0x1c                                     # 00410a04  jne 0x410a20
+    jne .Lloc_00410a20                               # 00410a04
     test dl, dl                                      # 00410a06
-    je . + 0x14                                      # 00410a08  je 0x410a1c
+    je .Lloc_00410a1c                                # 00410a08
     mov dl, byte ptr [eax + 1]                       # 00410a0a
     cmp dl, byte ptr [ecx + 1]                       # 00410a0d
-    jne . + 0x10                                     # 00410a10  jne 0x410a20
+    jne .Lloc_00410a20                               # 00410a10
     add eax, 2                                       # 00410a12
     add ecx, 2                                       # 00410a15
     test dl, dl                                      # 00410a18
-    jne . - 0x1a                                     # 00410a1a  jne 0x410a00
+    jne .Lloc_00410a00                               # 00410a1a
+.globl loc_00410a1c
+loc_00410a1c:
+.Lloc_00410a1c:
     {load} xor eax, eax                              # 00410a1c
-    jmp . + 0x7                                      # 00410a1e  jmp 0x410a25
+    jmp .Lloc_00410a25                               # 00410a1e
+.globl loc_00410a20
+loc_00410a20:
+.Lloc_00410a20:
     {load} sbb eax, eax                              # 00410a20
     or eax, 1                                        # 00410a22
+.globl loc_00410a25
+loc_00410a25:
+.Lloc_00410a25:
     test eax, eax                                    # 00410a25
-    je . + 0xaa                                      # 00410a27  je 0x410ad1
-    mov ecx, 0x44f870                                # 00410a2d
+    {disp32} je loc_00410ad1                         # 00410a27
+    mov ecx, OFFSET FLAT:data_0044f870               # 00410a2d
     lea eax, [ebp - 0x1044]                          # 00410a32
+.globl loc_00410a38
+loc_00410a38:
+.Lloc_00410a38:
     mov dl, byte ptr [eax]                           # 00410a38
     cmp dl, byte ptr [ecx]                           # 00410a3a
-    jne . + 0x1c                                     # 00410a3c  jne 0x410a58
+    jne .Lloc_00410a58                               # 00410a3c
     test dl, dl                                      # 00410a3e
-    je . + 0x14                                      # 00410a40  je 0x410a54
+    je .Lloc_00410a54                                # 00410a40
     mov dl, byte ptr [eax + 1]                       # 00410a42
     cmp dl, byte ptr [ecx + 1]                       # 00410a45
-    jne . + 0x10                                     # 00410a48  jne 0x410a58
+    jne .Lloc_00410a58                               # 00410a48
     add eax, 2                                       # 00410a4a
     add ecx, 2                                       # 00410a4d
     test dl, dl                                      # 00410a50
-    jne . - 0x1a                                     # 00410a52  jne 0x410a38
+    jne .Lloc_00410a38                               # 00410a52
+.globl loc_00410a54
+loc_00410a54:
+.Lloc_00410a54:
     {load} xor eax, eax                              # 00410a54
-    jmp . + 0x7                                      # 00410a56  jmp 0x410a5d
+    jmp .Lloc_00410a5d                               # 00410a56
+.globl loc_00410a58
+loc_00410a58:
+.Lloc_00410a58:
     {load} sbb eax, eax                              # 00410a58
     or eax, 1                                        # 00410a5a
+.globl loc_00410a5d
+loc_00410a5d:
+.Lloc_00410a5d:
     test eax, eax                                    # 00410a5d
-    je . + 0x72                                      # 00410a5f  je 0x410ad1
-    mov ecx, 0x44f878                                # 00410a61
+    je .Lloc_00410ad1                                # 00410a5f
+    mov ecx, OFFSET FLAT:data_0044f878               # 00410a61
     lea eax, [ebp - 0x1044]                          # 00410a66
     {disp8} nop dword ptr [eax]                      # 00410a6c
+.globl loc_00410a70
+loc_00410a70:
+.Lloc_00410a70:
     mov dl, byte ptr [eax]                           # 00410a70
     cmp dl, byte ptr [ecx]                           # 00410a72
-    jne . + 0x1c                                     # 00410a74  jne 0x410a90
+    jne .Lloc_00410a90                               # 00410a74
     test dl, dl                                      # 00410a76
-    je . + 0x14                                      # 00410a78  je 0x410a8c
+    je .Lloc_00410a8c                                # 00410a78
     mov dl, byte ptr [eax + 1]                       # 00410a7a
     cmp dl, byte ptr [ecx + 1]                       # 00410a7d
-    jne . + 0x10                                     # 00410a80  jne 0x410a90
+    jne .Lloc_00410a90                               # 00410a80
     add eax, 2                                       # 00410a82
     add ecx, 2                                       # 00410a85
     test dl, dl                                      # 00410a88
-    jne . - 0x1a                                     # 00410a8a  jne 0x410a70
+    jne .Lloc_00410a70                               # 00410a8a
+.globl loc_00410a8c
+loc_00410a8c:
+.Lloc_00410a8c:
     {load} xor eax, eax                              # 00410a8c
-    jmp . + 0x7                                      # 00410a8e  jmp 0x410a95
+    jmp .Lloc_00410a95                               # 00410a8e
+.globl loc_00410a90
+loc_00410a90:
+.Lloc_00410a90:
     {load} sbb eax, eax                              # 00410a90
     or eax, 1                                        # 00410a92
+.globl loc_00410a95
+loc_00410a95:
+.Lloc_00410a95:
     test eax, eax                                    # 00410a95
-    je . + 0x3a                                      # 00410a97  je 0x410ad1
-    mov ecx, 0x44f880                                # 00410a99
+    je .Lloc_00410ad1                                # 00410a97
+    mov ecx, OFFSET FLAT:data_0044f880               # 00410a99
     lea eax, [ebp - 0x1044]                          # 00410a9e
+.globl loc_00410aa4
+loc_00410aa4:
+.Lloc_00410aa4:
     mov dl, byte ptr [eax]                           # 00410aa4
     cmp dl, byte ptr [ecx]                           # 00410aa6
-    jne . + 0x1c                                     # 00410aa8  jne 0x410ac4
+    jne .Lloc_00410ac4                               # 00410aa8
     test dl, dl                                      # 00410aaa
-    je . + 0x14                                      # 00410aac  je 0x410ac0
+    je .Lloc_00410ac0                                # 00410aac
     mov dl, byte ptr [eax + 1]                       # 00410aae
     cmp dl, byte ptr [ecx + 1]                       # 00410ab1
-    jne . + 0x10                                     # 00410ab4  jne 0x410ac4
+    jne .Lloc_00410ac4                               # 00410ab4
     add eax, 2                                       # 00410ab6
     add ecx, 2                                       # 00410ab9
     test dl, dl                                      # 00410abc
-    jne . - 0x1a                                     # 00410abe  jne 0x410aa4
+    jne .Lloc_00410aa4                               # 00410abe
+.globl loc_00410ac0
+loc_00410ac0:
+.Lloc_00410ac0:
     {load} xor eax, eax                              # 00410ac0
-    jmp . + 0x7                                      # 00410ac2  jmp 0x410ac9
+    jmp .Lloc_00410ac9                               # 00410ac2
+.globl loc_00410ac4
+loc_00410ac4:
+.Lloc_00410ac4:
     {load} sbb eax, eax                              # 00410ac4
     or eax, 1                                        # 00410ac6
+.globl loc_00410ac9
+loc_00410ac9:
+.Lloc_00410ac9:
     test eax, eax                                    # 00410ac9
-    jne . + 0xf6                                     # 00410acb  jne 0x410bc1
+    {disp32} jne loc_00410bc1                        # 00410acb
+.globl loc_00410ad1
+loc_00410ad1:
+.Lloc_00410ad1:
     mov dx, word ptr [ebp - 0x42]                    # 00410ad1
     cmp dx, 1                                        # 00410ad5
-    jne . + 0xec                                     # 00410ad9  jne 0x410bc5
-    mov ecx, 0x44f88c                                # 00410adf
+    {disp32} jne loc_00410bc5                        # 00410ad9
+    mov ecx, OFFSET FLAT:data_0044f88c               # 00410adf
     lea eax, [ebp - 0xfc4]                           # 00410ae4
     {disp8} nop word ptr [eax + eax]                 # 00410aea
+.globl loc_00410af0
+loc_00410af0:
+.Lloc_00410af0:
     mov dl, byte ptr [eax]                           # 00410af0
     cmp dl, byte ptr [ecx]                           # 00410af2
     mov byte ptr [ebp - 0x1045], dl                  # 00410af4
     mov dx, word ptr [ebp - 0x42]                    # 00410afa
-    jne . + 0x30                                     # 00410afe  jne 0x410b2e
+    jne .Lloc_00410b2e                               # 00410afe
     cmp byte ptr [ebp - 0x1045], 0                   # 00410b00
-    je . + 0x23                                      # 00410b07  je 0x410b2a
+    je .Lloc_00410b2a                                # 00410b07
     mov dl, byte ptr [eax + 1]                       # 00410b09
     cmp dl, byte ptr [ecx + 1]                       # 00410b0c
     mov byte ptr [ebp - 0x1045], dl                  # 00410b0f
     mov dx, word ptr [ebp - 0x42]                    # 00410b15
-    jne . + 0x15                                     # 00410b19  jne 0x410b2e
+    jne .Lloc_00410b2e                               # 00410b19
     add eax, 2                                       # 00410b1b
     add ecx, 2                                       # 00410b1e
     cmp byte ptr [ebp - 0x1045], 0                   # 00410b21
-    jne . - 0x38                                     # 00410b28  jne 0x410af0
+    jne .Lloc_00410af0                               # 00410b28
+.globl loc_00410b2a
+loc_00410b2a:
+.Lloc_00410b2a:
     {load} xor eax, eax                              # 00410b2a
-    jmp . + 0x7                                      # 00410b2c  jmp 0x410b33
+    jmp .Lloc_00410b33                               # 00410b2c
+.globl loc_00410b2e
+loc_00410b2e:
+.Lloc_00410b2e:
     {load} sbb eax, eax                              # 00410b2e
     or eax, 1                                        # 00410b30
+.globl loc_00410b33
+loc_00410b33:
+.Lloc_00410b33:
     test eax, eax                                    # 00410b33
-    jne . + 0x147                                    # 00410b35  jne 0x410c7c
+    {disp32} jne loc_00410c7c                        # 00410b35
     mov ecx, 0x1e                                    # 00410b3b
     mov byte ptr [ebp - 0x1046], 1                   # 00410b40
     lea esi, [ebp - 0x40]                            # 00410b47
@@ -414,1245 +606,1786 @@
     lea edx, [ebp - 0xf44]                           # 00410b50
     lea esi, [eax + 0x1e]                            # 00410b56
     {disp32} nop dword ptr [eax]                     # 00410b59
+.globl loc_00410b60
+loc_00410b60:
+.Lloc_00410b60:
     {load} mov ecx, edx                              # 00410b60
+.globl loc_00410b62
+loc_00410b62:
+.Lloc_00410b62:
     mov al, byte ptr [ecx]                           # 00410b62
     mov byte ptr [ecx - 0x80], al                    # 00410b64
     inc ecx                                          # 00410b67
     test al, al                                      # 00410b68
-    jne . - 0x8                                      # 00410b6a  jne 0x410b62
+    jne .Lloc_00410b62                               # 00410b6a
     sub edx, -0x80                                   # 00410b6c
     sub esi, 1                                       # 00410b6f
-    jne . - 0x12                                     # 00410b72  jne 0x410b60
+    jne .Lloc_00410b60                               # 00410b72
     mov byte ptr [ebp - 0xc4], al                    # 00410b74
     mov ax, word ptr [ebp - 0x44]                    # 00410b7a
+.globl loc_00410b7e
+loc_00410b7e:
     cmp ax, 3                                        # 00410b7e
-    jne . + 0x35                                     # 00410b82  jne 0x410bb7
+    jne .Lloc_00410bb7                               # 00410b82
     mov dx, word ptr [ebp - 0x42]                    # 00410b84
     cmp dx, 1                                        # 00410b88
-    jne . + 0x4a18                                   # 00410b8c  jne 0x4155a4
+    {disp32} jne loc_004155a4                        # 00410b8c
     cmp word ptr [ebp - 0x40], 0                     # 00410b92
-    jne . + 0x4ac9                                   # 00410b97  jne 0x415660
+    {disp32} jne loc_00415660                        # 00410b97
     lea eax, [ebp - 0xfc4]                           # 00410b9d
     push eax                                         # 00410ba3
-    push 0x44f890                                    # 00410ba4
+    push OFFSET FLAT:data_0044f890                   # 00410ba4
     push ebx                                         # 00410ba9
-    call . - 0x759a                                  # 00410baa  call 0x409610
+    call sc_sprintf                                  # 00410baa
     add esp, 0xc                                     # 00410baf
-    jmp . + 0x4aae                                   # 00410bb2  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00410bb2
+.globl loc_00410bb7
+loc_00410bb7:
+.Lloc_00410bb7:
     cmp ax, 1                                        # 00410bb7
-    jne . + 0x49b4                                   # 00410bbb  jne 0x41556f
+    {disp32} jne loc_0041556f                        # 00410bbb
+.globl loc_00410bc1
+loc_00410bc1:
     mov dx, word ptr [ebp - 0x42]                    # 00410bc1
+.globl loc_00410bc5
+loc_00410bc5:
     cmp dx, 3                                        # 00410bc5
-    jne . + 0x27                                     # 00410bc9  jne 0x410bf0
+    jne .Lloc_00410bf0                               # 00410bc9
     cmp word ptr [ebp - 0x40], 0                     # 00410bcb
-    jne . + 0xac                                     # 00410bd0  jne 0x410c7c
+    {disp32} jne loc_00410c7c                        # 00410bd0
     lea eax, [ebp - 0x1044]                          # 00410bd6
     push eax                                         # 00410bdc
-    push 0x44f890                                    # 00410bdd
+    push OFFSET FLAT:data_0044f890                   # 00410bdd
     push ebx                                         # 00410be2
-    call . - 0x75d3                                  # 00410be3  call 0x409610
+    call sc_sprintf                                  # 00410be3
     add esp, 0xc                                     # 00410be8
-    jmp . + 0x4a75                                   # 00410beb  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00410beb
+.globl loc_00410bf0
+loc_00410bf0:
+.Lloc_00410bf0:
     cmp dx, 2                                        # 00410bf0
-    jne . + 0x23                                     # 00410bf4  jne 0x410c17
+    jne .Lloc_00410c17                               # 00410bf4
     cmp word ptr [ebp - 0x40], 0                     # 00410bf6
-    jne . + 0x81                                     # 00410bfb  jne 0x410c7c
+    jne .Lloc_00410c7c                               # 00410bfb
     lea eax, [ebp - 0x1044]                          # 00410bfd
     push eax                                         # 00410c03
-    push 0x44f8ac                                    # 00410c04
+    push OFFSET FLAT:data_0044f8ac                   # 00410c04
     push ebx                                         # 00410c09
-    call . - 0x75fa                                  # 00410c0a  call 0x409610
+    call sc_sprintf                                  # 00410c0a
     add esp, 0xc                                     # 00410c0f
-    jmp . + 0x4a4e                                   # 00410c12  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00410c12
+.globl loc_00410c17
+loc_00410c17:
+.Lloc_00410c17:
     cmp dx, 6                                        # 00410c17
-    jne . + 0x35                                     # 00410c1b  jne 0x410c50
+    jne .Lloc_00410c50                               # 00410c1b
     cmp word ptr [ebp - 0x40], 1                     # 00410c1d
-    jne . + 0x5a                                     # 00410c22  jne 0x410c7c
+    jne .Lloc_00410c7c                               # 00410c22
     cmp word ptr [ebp - 0x3e], 0                     # 00410c24
-    jne . + 0x53                                     # 00410c29  jne 0x410c7c
+    jne .Lloc_00410c7c                               # 00410c29
+.globl loc_00410c2b
+loc_00410c2b:
     cmp byte ptr [ebp + 0x10], 0                     # 00410c2b
     lea eax, [ebp - 0xf44]                           # 00410c2f
     push eax                                         # 00410c35
     lea eax, [ebp - 0x1044]                          # 00410c36
-    mov ecx, 0x44f8c4                                # 00410c3c
+    mov ecx, OFFSET FLAT:data_0044f8c4               # 00410c3c
     push eax                                         # 00410c41
-    mov eax, 0x44f8e4                                # 00410c42
+    mov eax, OFFSET FLAT:data_0044f8e4               # 00410c42
     cmovne eax, ecx                                  # 00410c47
     push eax                                         # 00410c4a
-    jmp . + 0x4a0c                                   # 00410c4b  jmp 0x415657
+    {disp32} jmp loc_00415657                        # 00410c4b
+.globl loc_00410c50
+loc_00410c50:
+.Lloc_00410c50:
     cmp dx, 0x11                                     # 00410c50
-    jne . + 0x28                                     # 00410c54  jne 0x410c7c
+    jne .Lloc_00410c7c                               # 00410c54
     cmp word ptr [ebp - 0x40], 1                     # 00410c56
-    jne . + 0x21                                     # 00410c5b  jne 0x410c7c
+    jne .Lloc_00410c7c                               # 00410c5b
     cmp word ptr [ebp - 0x3e], 0                     # 00410c5d
-    jne . + 0x1a                                     # 00410c62  jne 0x410c7c
+    jne .Lloc_00410c7c                               # 00410c62
     lea eax, [ebp - 0xf44]                           # 00410c64
     push eax                                         # 00410c6a
     lea eax, [ebp - 0x1044]                          # 00410c6b
     push eax                                         # 00410c71
-    push 0x44f8f0                                    # 00410c72
-    jmp . + 0x49e0                                   # 00410c77  jmp 0x415657
+    push OFFSET FLAT:data_0044f8f0                   # 00410c72
+    {disp32} jmp loc_00415657                        # 00410c77
+.globl loc_00410c7c
+loc_00410c7c:
+.Lloc_00410c7c:
     mov cl, byte ptr [ebp - 0x1044]                  # 00410c7c
     cmp cl, 0x61                                     # 00410c82
-    jl . + 0x7                                       # 00410c85  jl 0x410c8c
+    jl .Lloc_00410c8c                                # 00410c85
     cmp cl, 0x7a                                     # 00410c87
-    jle . + 0x1a                                     # 00410c8a  jle 0x410ca4
+    jle .Lloc_00410ca4                               # 00410c8a
+.globl loc_00410c8c
+loc_00410c8c:
+.Lloc_00410c8c:
     cmp cl, 0x41                                     # 00410c8c
-    jl . + 0x7                                       # 00410c8f  jl 0x410c96
+    jl .Lloc_00410c96                                # 00410c8f
     cmp cl, 0x5a                                     # 00410c91
-    jle . + 0x10                                     # 00410c94  jle 0x410ca4
+    jle .Lloc_00410ca4                               # 00410c94
+.globl loc_00410c96
+loc_00410c96:
+.Lloc_00410c96:
     cmp cl, 0x24                                     # 00410c96
-    je . + 0xb                                       # 00410c99  je 0x410ca4
+    je .Lloc_00410ca4                                # 00410c99
     cmp cl, 0x26                                     # 00410c9b
-    jne . + 0x10a                                    # 00410c9e  jne 0x410da8
+    {disp32} jne loc_00410da8                        # 00410c9e
+.globl loc_00410ca4
+loc_00410ca4:
+.Lloc_00410ca4:
     lea esi, [ebp - 0x1044]                          # 00410ca4
     lea edi, [esi + 1]                               # 00410caa
     nop dword ptr [eax]                              # 00410cad
+.globl loc_00410cb0
+loc_00410cb0:
+.Lloc_00410cb0:
     mov al, byte ptr [esi]                           # 00410cb0
     inc esi                                          # 00410cb2
     test al, al                                      # 00410cb3
-    jne . - 0x5                                      # 00410cb5  jne 0x410cb0
+    jne .Lloc_00410cb0                               # 00410cb5
     {load} sub esi, edi                              # 00410cb7
     cmp byte ptr [ebp + esi - 0x1045], 0x3a          # 00410cb9
-    je . + 0xe7                                      # 00410cc1  je 0x410da8
+    {disp32} je loc_00410da8                         # 00410cc1
     cmp dx, 6                                        # 00410cc7
-    jne . + 0xdd                                     # 00410ccb  jne 0x410da8
+    {disp32} jne loc_00410da8                        # 00410ccb
     cmp word ptr [ebp - 0x40], 1                     # 00410cd1
-    jne . + 0xd2                                     # 00410cd6  jne 0x410da8
+    {disp32} jne loc_00410da8                        # 00410cd6
     cmp word ptr [ebp - 0x3e], 0xb                   # 00410cdc
-    jne . + 0xc7                                     # 00410ce1  jne 0x410da8
+    {disp32} jne loc_00410da8                        # 00410ce1
     cmp word ptr [ebp - 0x3c], 1                     # 00410ce7
-    jne . + 0xbc                                     # 00410cec  jne 0x410da8
+    {disp32} jne loc_00410da8                        # 00410cec
     cmp word ptr [ebp - 0x3a], 0                     # 00410cf2
-    jne . + 0xb1                                     # 00410cf7  jne 0x410da8
+    {disp32} jne loc_00410da8                        # 00410cf7
     lea ecx, [ebp - 0xf44]                           # 00410cfd
     lea eax, [ebp - 0x1044]                          # 00410d03
     {disp32} nop dword ptr [eax]                     # 00410d09
+.globl loc_00410d10
+loc_00410d10:
+.Lloc_00410d10:
     mov dl, byte ptr [eax]                           # 00410d10
     cmp dl, byte ptr [ecx]                           # 00410d12
-    jne . + 0x1c                                     # 00410d14  jne 0x410d30
+    jne .Lloc_00410d30                               # 00410d14
     test dl, dl                                      # 00410d16
-    je . + 0x14                                      # 00410d18  je 0x410d2c
+    je .Lloc_00410d2c                                # 00410d18
     mov dl, byte ptr [eax + 1]                       # 00410d1a
     cmp dl, byte ptr [ecx + 1]                       # 00410d1d
-    jne . + 0x10                                     # 00410d20  jne 0x410d30
+    jne .Lloc_00410d30                               # 00410d20
     add eax, 2                                       # 00410d22
     add ecx, 2                                       # 00410d25
     test dl, dl                                      # 00410d28
-    jne . - 0x1a                                     # 00410d2a  jne 0x410d10
+    jne .Lloc_00410d10                               # 00410d2a
+.globl loc_00410d2c
+loc_00410d2c:
+.Lloc_00410d2c:
     {load} xor eax, eax                              # 00410d2c
-    jmp . + 0x7                                      # 00410d2e  jmp 0x410d35
+    jmp .Lloc_00410d35                               # 00410d2e
+.globl loc_00410d30
+loc_00410d30:
+.Lloc_00410d30:
     {load} sbb eax, eax                              # 00410d30
     or eax, 1                                        # 00410d32
+.globl loc_00410d35
+loc_00410d35:
+.Lloc_00410d35:
     test eax, eax                                    # 00410d35
-    je . + 0x59                                      # 00410d37  je 0x410d90
+    je .Lloc_00410d90                                # 00410d37
     lea ecx, [ebp - 0xe44]                           # 00410d39
     lea eax, [ebp - 0x1044]                          # 00410d3f
+.globl loc_00410d45
+loc_00410d45:
+.Lloc_00410d45:
     mov dl, byte ptr [eax]                           # 00410d45
     cmp dl, byte ptr [ecx]                           # 00410d47
-    jne . + 0x1c                                     # 00410d49  jne 0x410d65
+    jne .Lloc_00410d65                               # 00410d49
     test dl, dl                                      # 00410d4b
-    je . + 0x14                                      # 00410d4d  je 0x410d61
+    je .Lloc_00410d61                                # 00410d4d
     mov dl, byte ptr [eax + 1]                       # 00410d4f
     cmp dl, byte ptr [ecx + 1]                       # 00410d52
-    jne . + 0x10                                     # 00410d55  jne 0x410d65
+    jne .Lloc_00410d65                               # 00410d55
     add eax, 2                                       # 00410d57
     add ecx, 2                                       # 00410d5a
     test dl, dl                                      # 00410d5d
-    jne . - 0x1a                                     # 00410d5f  jne 0x410d45
+    jne .Lloc_00410d45                               # 00410d5f
+.globl loc_00410d61
+loc_00410d61:
+.Lloc_00410d61:
     {load} xor eax, eax                              # 00410d61
-    jmp . + 0x7                                      # 00410d63  jmp 0x410d6a
+    jmp .Lloc_00410d6a                               # 00410d63
+.globl loc_00410d65
+loc_00410d65:
+.Lloc_00410d65:
     {load} sbb eax, eax                              # 00410d65
     or eax, 1                                        # 00410d67
+.globl loc_00410d6a
+loc_00410d6a:
+.Lloc_00410d6a:
     test eax, eax                                    # 00410d6a
     lea eax, [ebp - 0xf44]                           # 00410d6c
-    je . + 0x24                                      # 00410d72  je 0x410d96
+    je .Lloc_00410d96                                # 00410d72
     push eax                                         # 00410d74
     lea eax, [ebp - 0x1044]                          # 00410d75
     push eax                                         # 00410d7b
-    push 0x44f8e4                                    # 00410d7c
+    push OFFSET FLAT:data_0044f8e4                   # 00410d7c
     push ebx                                         # 00410d81
-    call . - 0x7772                                  # 00410d82  call 0x409610
+    call sc_sprintf                                  # 00410d82
     add esp, 0x10                                    # 00410d87
     add ebx, 0x400                                   # 00410d8a
+.globl loc_00410d90
+loc_00410d90:
+.Lloc_00410d90:
     lea eax, [ebp - 0xe44]                           # 00410d90
+.globl loc_00410d96
+loc_00410d96:
+.Lloc_00410d96:
     push eax                                         # 00410d96
     lea eax, [ebp - 0x1044]                          # 00410d97
     push eax                                         # 00410d9d
-    push 0x44f8fc                                    # 00410d9e
-    jmp . + 0x48b4                                   # 00410da3  jmp 0x415657
+    push OFFSET FLAT:data_0044f8fc                   # 00410d9e
+    {disp32} jmp loc_00415657                        # 00410da3
+.globl loc_00410da8
+loc_00410da8:
     cmp cl, 0x61                                     # 00410da8
-    jl . + 0x7                                       # 00410dab  jl 0x410db2
+    jl .Lloc_00410db2                                # 00410dab
     cmp cl, 0x7a                                     # 00410dad
-    jle . + 0x1a                                     # 00410db0  jle 0x410dca
+    jle .Lloc_00410dca                               # 00410db0
+.globl loc_00410db2
+loc_00410db2:
+.Lloc_00410db2:
     cmp cl, 0x41                                     # 00410db2
-    jl . + 0x7                                       # 00410db5  jl 0x410dbc
+    jl .Lloc_00410dbc                                # 00410db5
     cmp cl, 0x5a                                     # 00410db7
-    jle . + 0x10                                     # 00410dba  jle 0x410dca
+    jle .Lloc_00410dca                               # 00410dba
+.globl loc_00410dbc
+loc_00410dbc:
+.Lloc_00410dbc:
     cmp cl, 0x24                                     # 00410dbc
-    je . + 0xb                                       # 00410dbf  je 0x410dca
+    je .Lloc_00410dca                                # 00410dbf
     cmp cl, 0x26                                     # 00410dc1
-    jne . + 0x151                                    # 00410dc4  jne 0x410f15
+    {disp32} jne loc_00410f15                        # 00410dc4
+.globl loc_00410dca
+loc_00410dca:
+.Lloc_00410dca:
     lea esi, [ebp - 0x1044]                          # 00410dca
     lea edi, [esi + 1]                               # 00410dd0
+.globl loc_00410dd3
+loc_00410dd3:
+.Lloc_00410dd3:
     mov al, byte ptr [esi]                           # 00410dd3
     inc esi                                          # 00410dd5
     test al, al                                      # 00410dd6
-    jne . - 0x5                                      # 00410dd8  jne 0x410dd3
+    jne .Lloc_00410dd3                               # 00410dd8
     {load} sub esi, edi                              # 00410dda
     cmp byte ptr [ebp + esi - 0x1045], 0x3a          # 00410ddc
-    je . + 0x131                                     # 00410de4  je 0x410f15
+    {disp32} je loc_00410f15                         # 00410de4
     cmp dx, 6                                        # 00410dea
-    jne . + 0x127                                    # 00410dee  jne 0x410f15
+    {disp32} jne loc_00410f15                        # 00410dee
     cmp word ptr [ebp - 0x40], 1                     # 00410df4
-    jne . + 0x11c                                    # 00410df9  jne 0x410f15
+    {disp32} jne loc_00410f15                        # 00410df9
     cmp word ptr [ebp - 0x3e], 0xc                   # 00410dff
-    jne . + 0x111                                    # 00410e04  jne 0x410f15
+    {disp32} jne loc_00410f15                        # 00410e04
     cmp word ptr [ebp - 0x3c], 1                     # 00410e0a
-    jne . + 0x106                                    # 00410e0f  jne 0x410f15
+    {disp32} jne loc_00410f15                        # 00410e0f
     cmp word ptr [ebp - 0x3a], 0                     # 00410e15
-    jne . + 0xfb                                     # 00410e1a  jne 0x410f15
+    {disp32} jne loc_00410f15                        # 00410e1a
     lea ecx, [ebp - 0xf44]                           # 00410e20
     lea eax, [ebp - 0x1044]                          # 00410e26
     {disp8} nop dword ptr [eax]                      # 00410e2c
+.globl loc_00410e30
+loc_00410e30:
+.Lloc_00410e30:
     mov dl, byte ptr [eax]                           # 00410e30
     cmp dl, byte ptr [ecx]                           # 00410e32
-    jne . + 0x1c                                     # 00410e34  jne 0x410e50
+    jne .Lloc_00410e50                               # 00410e34
     test dl, dl                                      # 00410e36
-    je . + 0x14                                      # 00410e38  je 0x410e4c
+    je .Lloc_00410e4c                                # 00410e38
     mov dl, byte ptr [eax + 1]                       # 00410e3a
     cmp dl, byte ptr [ecx + 1]                       # 00410e3d
-    jne . + 0x10                                     # 00410e40  jne 0x410e50
+    jne .Lloc_00410e50                               # 00410e40
     add eax, 2                                       # 00410e42
     add ecx, 2                                       # 00410e45
     test dl, dl                                      # 00410e48
-    jne . - 0x1a                                     # 00410e4a  jne 0x410e30
+    jne .Lloc_00410e30                               # 00410e4a
+.globl loc_00410e4c
+loc_00410e4c:
+.Lloc_00410e4c:
     {load} xor eax, eax                              # 00410e4c
-    jmp . + 0x7                                      # 00410e4e  jmp 0x410e55
+    jmp .Lloc_00410e55                               # 00410e4e
+.globl loc_00410e50
+loc_00410e50:
+.Lloc_00410e50:
     {load} sbb eax, eax                              # 00410e50
     or eax, 1                                        # 00410e52
+.globl loc_00410e55
+loc_00410e55:
+.Lloc_00410e55:
     lea ecx, [ebp - 0xe44]                           # 00410e55
     test eax, eax                                    # 00410e5b
-    je . + 0xa5                                      # 00410e5d  je 0x410f02
+    {disp32} je loc_00410f02                         # 00410e5d
     lea eax, [ebp - 0x1044]                          # 00410e63
     {disp32} nop dword ptr [eax]                     # 00410e69
+.globl loc_00410e70
+loc_00410e70:
+.Lloc_00410e70:
     mov dl, byte ptr [eax]                           # 00410e70
     cmp dl, byte ptr [ecx]                           # 00410e72
-    jne . + 0x1c                                     # 00410e74  jne 0x410e90
+    jne .Lloc_00410e90                               # 00410e74
     test dl, dl                                      # 00410e76
-    je . + 0x14                                      # 00410e78  je 0x410e8c
+    je .Lloc_00410e8c                                # 00410e78
     mov dl, byte ptr [eax + 1]                       # 00410e7a
     cmp dl, byte ptr [ecx + 1]                       # 00410e7d
-    jne . + 0x10                                     # 00410e80  jne 0x410e90
+    jne .Lloc_00410e90                               # 00410e80
     add eax, 2                                       # 00410e82
     add ecx, 2                                       # 00410e85
     test dl, dl                                      # 00410e88
-    jne . - 0x1a                                     # 00410e8a  jne 0x410e70
+    jne .Lloc_00410e70                               # 00410e8a
+.globl loc_00410e8c
+loc_00410e8c:
+.Lloc_00410e8c:
     {load} xor eax, eax                              # 00410e8c
-    jmp . + 0x7                                      # 00410e8e  jmp 0x410e95
+    jmp .Lloc_00410e95                               # 00410e8e
+.globl loc_00410e90
+loc_00410e90:
+.Lloc_00410e90:
     {load} sbb eax, eax                              # 00410e90
     or eax, 1                                        # 00410e92
+.globl loc_00410e95
+loc_00410e95:
+.Lloc_00410e95:
     test eax, eax                                    # 00410e95
-    jne . + 0x43                                     # 00410e97  jne 0x410eda
+    jne .Lloc_00410eda                               # 00410e97
     push dword ptr [ebp + 0xc]                       # 00410e99
-    push 0x44f934                                    # 00410e9c
-    call . - 0x75a1                                  # 00410ea1  call 0x409900
+    push OFFSET FLAT:data_0044f934                   # 00410e9c
+    call sc_ReportCompilationError                   # 00410ea1
     lea eax, [ebp - 0x1044]                          # 00410ea6
     push eax                                         # 00410eac
-    push 0x44f958                                    # 00410ead
+    push OFFSET FLAT:data_0044f958                   # 00410ead
     push ebx                                         # 00410eb2
-    call . - 0x78a3                                  # 00410eb3  call 0x409610
+    call sc_sprintf                                  # 00410eb3
     add esp, 0x14                                    # 00410eb8
     lea ecx, [ebp - 0xf44]                           # 00410ebb
-    mov eax, 0x44f8fc                                # 00410ec1
+    mov eax, OFFSET FLAT:data_0044f8fc               # 00410ec1
     add ebx, 0x400                                   # 00410ec6
     push ecx                                         # 00410ecc
     lea ecx, [ebp - 0x1044]                          # 00410ecd
     push ecx                                         # 00410ed3
     push eax                                         # 00410ed4
-    jmp . + 0x4782                                   # 00410ed5  jmp 0x415657
+    {disp32} jmp loc_00415657                        # 00410ed5
+.globl loc_00410eda
+loc_00410eda:
+.Lloc_00410eda:
     lea eax, [ebp - 0xf44]                           # 00410eda
     push eax                                         # 00410ee0
     lea eax, [ebp - 0x1044]                          # 00410ee1
     push eax                                         # 00410ee7
-    push 0x44f8e4                                    # 00410ee8
+    push OFFSET FLAT:data_0044f8e4                   # 00410ee8
     push ebx                                         # 00410eed
-    call . - 0x78de                                  # 00410eee  call 0x409610
+    call sc_sprintf                                  # 00410eee
     add esp, 0x10                                    # 00410ef3
     lea ecx, [ebp - 0xe44]                           # 00410ef6
     add ebx, 0x400                                   # 00410efc
+.globl loc_00410f02
+loc_00410f02:
     push ecx                                         # 00410f02
     lea ecx, [ebp - 0x1044]                          # 00410f03
-    mov eax, 0x44f918                                # 00410f09
+    mov eax, OFFSET FLAT:data_0044f918               # 00410f09
     push ecx                                         # 00410f0e
     push eax                                         # 00410f0f
-    jmp . + 0x4747                                   # 00410f10  jmp 0x415657
+    {disp32} jmp loc_00415657                        # 00410f10
+.globl loc_00410f15
+loc_00410f15:
     cmp cl, 0x61                                     # 00410f15
-    jl . + 0x7                                       # 00410f18  jl 0x410f1f
+    jl .Lloc_00410f1f                                # 00410f18
     cmp cl, 0x7a                                     # 00410f1a
-    jle . + 0x1a                                     # 00410f1d  jle 0x410f37
+    jle .Lloc_00410f37                               # 00410f1d
+.globl loc_00410f1f
+loc_00410f1f:
+.Lloc_00410f1f:
     cmp cl, 0x41                                     # 00410f1f
-    jl . + 0x7                                       # 00410f22  jl 0x410f29
+    jl .Lloc_00410f29                                # 00410f22
     cmp cl, 0x5a                                     # 00410f24
-    jle . + 0x10                                     # 00410f27  jle 0x410f37
+    jle .Lloc_00410f37                               # 00410f27
+.globl loc_00410f29
+loc_00410f29:
+.Lloc_00410f29:
     cmp cl, 0x24                                     # 00410f29
-    je . + 0xb                                       # 00410f2c  je 0x410f37
+    je .Lloc_00410f37                                # 00410f2c
     cmp cl, 0x26                                     # 00410f2e
-    jne . + 0x13d                                    # 00410f31  jne 0x41106e
+    {disp32} jne loc_0041106e                        # 00410f31
+.globl loc_00410f37
+loc_00410f37:
+.Lloc_00410f37:
     lea esi, [ebp - 0x1044]                          # 00410f37
     lea edi, [esi + 1]                               # 00410f3d
+.globl loc_00410f40
+loc_00410f40:
+.Lloc_00410f40:
     mov al, byte ptr [esi]                           # 00410f40
     inc esi                                          # 00410f42
     test al, al                                      # 00410f43
-    jne . - 0x5                                      # 00410f45  jne 0x410f40
+    jne .Lloc_00410f40                               # 00410f45
     {load} sub esi, edi                              # 00410f47
     cmp byte ptr [ebp + esi - 0x1045], 0x3a          # 00410f49
-    je . + 0x11d                                     # 00410f51  je 0x41106e
+    {disp32} je loc_0041106e                         # 00410f51
     cmp dx, 6                                        # 00410f57
-    jne . + 0x113                                    # 00410f5b  jne 0x41106e
+    {disp32} jne loc_0041106e                        # 00410f5b
     cmp word ptr [ebp - 0x40], 1                     # 00410f61
-    jne . + 0x108                                    # 00410f66  jne 0x41106e
+    {disp32} jne loc_0041106e                        # 00410f66
     cmp word ptr [ebp - 0x3e], 0x12                  # 00410f6c
-    jne . + 0xfd                                     # 00410f71  jne 0x41106e
+    {disp32} jne loc_0041106e                        # 00410f71
     cmp word ptr [ebp - 0x3c], 1                     # 00410f77
-    jne . + 0xf2                                     # 00410f7c  jne 0x41106e
+    {disp32} jne loc_0041106e                        # 00410f7c
     cmp word ptr [ebp - 0x3a], 0                     # 00410f82
-    jne . + 0xe7                                     # 00410f87  jne 0x41106e
+    {disp32} jne loc_0041106e                        # 00410f87
     lea ecx, [ebp - 0xf44]                           # 00410f8d
     lea eax, [ebp - 0x1044]                          # 00410f93
     {disp32} nop dword ptr [eax]                     # 00410f99
+.globl loc_00410fa0
+loc_00410fa0:
+.Lloc_00410fa0:
     mov dl, byte ptr [eax]                           # 00410fa0
     cmp dl, byte ptr [ecx]                           # 00410fa2
-    jne . + 0x1c                                     # 00410fa4  jne 0x410fc0
+    jne .Lloc_00410fc0                               # 00410fa4
     test dl, dl                                      # 00410fa6
-    je . + 0x14                                      # 00410fa8  je 0x410fbc
+    je .Lloc_00410fbc                                # 00410fa8
     mov dl, byte ptr [eax + 1]                       # 00410faa
     cmp dl, byte ptr [ecx + 1]                       # 00410fad
-    jne . + 0x10                                     # 00410fb0  jne 0x410fc0
+    jne .Lloc_00410fc0                               # 00410fb0
     add eax, 2                                       # 00410fb2
     add ecx, 2                                       # 00410fb5
     test dl, dl                                      # 00410fb8
-    jne . - 0x1a                                     # 00410fba  jne 0x410fa0
+    jne .Lloc_00410fa0                               # 00410fba
+.globl loc_00410fbc
+loc_00410fbc:
+.Lloc_00410fbc:
     {load} xor eax, eax                              # 00410fbc
-    jmp . + 0x7                                      # 00410fbe  jmp 0x410fc5
+    jmp .Lloc_00410fc5                               # 00410fbe
+.globl loc_00410fc0
+loc_00410fc0:
+.Lloc_00410fc0:
     {load} sbb eax, eax                              # 00410fc0
     or eax, 1                                        # 00410fc2
+.globl loc_00410fc5
+loc_00410fc5:
+.Lloc_00410fc5:
     test eax, eax                                    # 00410fc5
-    jne . + 0x1a                                     # 00410fc7  jne 0x410fe1
+    jne .Lloc_00410fe1                               # 00410fc7
     lea eax, [ebp - 0xe44]                           # 00410fc9
     push eax                                         # 00410fcf
     lea eax, [ebp - 0x1044]                          # 00410fd0
     push eax                                         # 00410fd6
-    push 0x44f964                                    # 00410fd7
-    jmp . + 0x467b                                   # 00410fdc  jmp 0x415657
+    push OFFSET FLAT:data_0044f964                   # 00410fd7
+    {disp32} jmp loc_00415657                        # 00410fdc
+.globl loc_00410fe1
+loc_00410fe1:
+.Lloc_00410fe1:
     lea ecx, [ebp - 0xe44]                           # 00410fe1
     lea eax, [ebp - 0x1044]                          # 00410fe7
     nop dword ptr [eax]                              # 00410fed
+.globl loc_00410ff0
+loc_00410ff0:
+.Lloc_00410ff0:
     mov dl, byte ptr [eax]                           # 00410ff0
     cmp dl, byte ptr [ecx]                           # 00410ff2
-    jne . + 0x1c                                     # 00410ff4  jne 0x411010
+    jne .Lloc_00411010                               # 00410ff4
     test dl, dl                                      # 00410ff6
-    je . + 0x14                                      # 00410ff8  je 0x41100c
+    je .Lloc_0041100c                                # 00410ff8
     mov dl, byte ptr [eax + 1]                       # 00410ffa
     cmp dl, byte ptr [ecx + 1]                       # 00410ffd
-    jne . + 0x10                                     # 00411000  jne 0x411010
+    jne .Lloc_00411010                               # 00411000
     add eax, 2                                       # 00411002
     add ecx, 2                                       # 00411005
     test dl, dl                                      # 00411008
-    jne . - 0x1a                                     # 0041100a  jne 0x410ff0
+    jne .Lloc_00410ff0                               # 0041100a
+.globl loc_0041100c
+loc_0041100c:
+.Lloc_0041100c:
     {load} xor eax, eax                              # 0041100c
-    jmp . + 0x7                                      # 0041100e  jmp 0x411015
+    jmp .Lloc_00411015                               # 0041100e
+.globl loc_00411010
+loc_00411010:
+.Lloc_00411010:
     {load} sbb eax, eax                              # 00411010
     or eax, 1                                        # 00411012
+.globl loc_00411015
+loc_00411015:
+.Lloc_00411015:
     test eax, eax                                    # 00411015
-    jne . + 0x17                                     # 00411017  jne 0x41102e
+    jne .Lloc_0041102e                               # 00411017
     push dword ptr [ebp + 0xc]                       # 00411019
-    push 0x44f984                                    # 0041101c
-    call . - 0x7721                                  # 00411021  call 0x409900
+    push OFFSET FLAT:data_0044f984                   # 0041101c
+    call sc_ReportCompilationError                   # 00411021
     add esp, 8                                       # 00411026
-    jmp . + 0x4637                                   # 00411029  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00411029
+.globl loc_0041102e
+loc_0041102e:
+.Lloc_0041102e:
     lea eax, [ebp - 0xf44]                           # 0041102e
     push eax                                         # 00411034
     lea eax, [ebp - 0x1044]                          # 00411035
     push eax                                         # 0041103b
-    push 0x44f8e4                                    # 0041103c
+    push OFFSET FLAT:data_0044f8e4                   # 0041103c
     push ebx                                         # 00411041
-    call . - 0x7a32                                  # 00411042  call 0x409610
+    call sc_sprintf                                  # 00411042
     lea eax, [ebp - 0xe44]                           # 00411047
     push eax                                         # 0041104d
     lea eax, [ebp - 0x1044]                          # 0041104e
     push eax                                         # 00411054
     lea eax, [ebx + 0x400]                           # 00411055
-    push 0x44f964                                    # 0041105b
+    push OFFSET FLAT:data_0044f964                   # 0041105b
     push eax                                         # 00411060
-    call . - 0x7a51                                  # 00411061  call 0x409610
+    call sc_sprintf                                  # 00411061
     add esp, 0x20                                    # 00411066
-    jmp . + 0x45f7                                   # 00411069  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00411069
+.globl loc_0041106e
+loc_0041106e:
     cmp cl, 0x61                                     # 0041106e
-    jl . + 0x7                                       # 00411071  jl 0x411078
+    jl .Lloc_00411078                                # 00411071
     cmp cl, 0x7a                                     # 00411073
-    jle . + 0x1a                                     # 00411076  jle 0x411090
+    jle .Lloc_00411090                               # 00411076
+.globl loc_00411078
+loc_00411078:
+.Lloc_00411078:
     cmp cl, 0x41                                     # 00411078
-    jl . + 0x7                                       # 0041107b  jl 0x411082
+    jl .Lloc_00411082                                # 0041107b
     cmp cl, 0x5a                                     # 0041107d
-    jle . + 0x10                                     # 00411080  jle 0x411090
+    jle .Lloc_00411090                               # 00411080
+.globl loc_00411082
+loc_00411082:
+.Lloc_00411082:
     cmp cl, 0x24                                     # 00411082
-    je . + 0xb                                       # 00411085  je 0x411090
+    je .Lloc_00411090                                # 00411085
     cmp cl, 0x26                                     # 00411087
-    jne . + 0x144                                    # 0041108a  jne 0x4111ce
+    {disp32} jne loc_004111ce                        # 0041108a
+.globl loc_00411090
+loc_00411090:
+.Lloc_00411090:
     lea esi, [ebp - 0x1044]                          # 00411090
     lea edi, [esi + 1]                               # 00411096
     {disp32} nop dword ptr [eax]                     # 00411099
+.globl loc_004110a0
+loc_004110a0:
+.Lloc_004110a0:
     mov al, byte ptr [esi]                           # 004110a0
     inc esi                                          # 004110a2
     test al, al                                      # 004110a3
-    jne . - 0x5                                      # 004110a5  jne 0x4110a0
+    jne .Lloc_004110a0                               # 004110a5
     {load} sub esi, edi                              # 004110a7
     cmp byte ptr [ebp + esi - 0x1045], 0x3a          # 004110a9
-    je . + 0x11d                                     # 004110b1  je 0x4111ce
+    {disp32} je loc_004111ce                         # 004110b1
     cmp dx, 6                                        # 004110b7
-    jne . + 0x113                                    # 004110bb  jne 0x4111ce
+    {disp32} jne loc_004111ce                        # 004110bb
     cmp word ptr [ebp - 0x40], 1                     # 004110c1
-    jne . + 0x108                                    # 004110c6  jne 0x4111ce
+    {disp32} jne loc_004111ce                        # 004110c6
     cmp word ptr [ebp - 0x3e], 0x13                  # 004110cc
-    jne . + 0xfd                                     # 004110d1  jne 0x4111ce
+    {disp32} jne loc_004111ce                        # 004110d1
     cmp word ptr [ebp - 0x3c], 1                     # 004110d7
-    jne . + 0xf2                                     # 004110dc  jne 0x4111ce
+    {disp32} jne loc_004111ce                        # 004110dc
     cmp word ptr [ebp - 0x3a], 0                     # 004110e2
-    jne . + 0xe7                                     # 004110e7  jne 0x4111ce
+    {disp32} jne loc_004111ce                        # 004110e7
     lea ecx, [ebp - 0xf44]                           # 004110ed
     lea eax, [ebp - 0x1044]                          # 004110f3
     {disp32} nop dword ptr [eax]                     # 004110f9
+.globl loc_00411100
+loc_00411100:
+.Lloc_00411100:
     mov dl, byte ptr [eax]                           # 00411100
     cmp dl, byte ptr [ecx]                           # 00411102
-    jne . + 0x1c                                     # 00411104  jne 0x411120
+    jne .Lloc_00411120                               # 00411104
     test dl, dl                                      # 00411106
-    je . + 0x14                                      # 00411108  je 0x41111c
+    je .Lloc_0041111c                                # 00411108
     mov dl, byte ptr [eax + 1]                       # 0041110a
     cmp dl, byte ptr [ecx + 1]                       # 0041110d
-    jne . + 0x10                                     # 00411110  jne 0x411120
+    jne .Lloc_00411120                               # 00411110
     add eax, 2                                       # 00411112
     add ecx, 2                                       # 00411115
     test dl, dl                                      # 00411118
-    jne . - 0x1a                                     # 0041111a  jne 0x411100
+    jne .Lloc_00411100                               # 0041111a
+.globl loc_0041111c
+loc_0041111c:
+.Lloc_0041111c:
     {load} xor eax, eax                              # 0041111c
-    jmp . + 0x7                                      # 0041111e  jmp 0x411125
+    jmp .Lloc_00411125                               # 0041111e
+.globl loc_00411120
+loc_00411120:
+.Lloc_00411120:
     {load} sbb eax, eax                              # 00411120
     or eax, 1                                        # 00411122
+.globl loc_00411125
+loc_00411125:
+.Lloc_00411125:
     test eax, eax                                    # 00411125
-    jne . + 0x1a                                     # 00411127  jne 0x411141
+    jne .Lloc_00411141                               # 00411127
     lea eax, [ebp - 0xe44]                           # 00411129
     push eax                                         # 0041112f
     lea eax, [ebp - 0x1044]                          # 00411130
     push eax                                         # 00411136
-    push 0x44f9a8                                    # 00411137
-    jmp . + 0x451b                                   # 0041113c  jmp 0x415657
+    push OFFSET FLAT:data_0044f9a8                   # 00411137
+    {disp32} jmp loc_00415657                        # 0041113c
+.globl loc_00411141
+loc_00411141:
+.Lloc_00411141:
     lea ecx, [ebp - 0xe44]                           # 00411141
     lea eax, [ebp - 0x1044]                          # 00411147
     nop dword ptr [eax]                              # 0041114d
+.globl loc_00411150
+loc_00411150:
+.Lloc_00411150:
     mov dl, byte ptr [eax]                           # 00411150
     cmp dl, byte ptr [ecx]                           # 00411152
-    jne . + 0x1c                                     # 00411154  jne 0x411170
+    jne .Lloc_00411170                               # 00411154
     test dl, dl                                      # 00411156
-    je . + 0x14                                      # 00411158  je 0x41116c
+    je .Lloc_0041116c                                # 00411158
     mov dl, byte ptr [eax + 1]                       # 0041115a
     cmp dl, byte ptr [ecx + 1]                       # 0041115d
-    jne . + 0x10                                     # 00411160  jne 0x411170
+    jne .Lloc_00411170                               # 00411160
     add eax, 2                                       # 00411162
     add ecx, 2                                       # 00411165
     test dl, dl                                      # 00411168
-    jne . - 0x1a                                     # 0041116a  jne 0x411150
+    jne .Lloc_00411150                               # 0041116a
+.globl loc_0041116c
+loc_0041116c:
+.Lloc_0041116c:
     {load} xor eax, eax                              # 0041116c
-    jmp . + 0x7                                      # 0041116e  jmp 0x411175
+    jmp .Lloc_00411175                               # 0041116e
+.globl loc_00411170
+loc_00411170:
+.Lloc_00411170:
     {load} sbb eax, eax                              # 00411170
     or eax, 1                                        # 00411172
+.globl loc_00411175
+loc_00411175:
+.Lloc_00411175:
     test eax, eax                                    # 00411175
-    jne . + 0x17                                     # 00411177  jne 0x41118e
+    jne .Lloc_0041118e                               # 00411177
     push dword ptr [ebp + 0xc]                       # 00411179
-    push 0x44f9cc                                    # 0041117c
-    call . - 0x7881                                  # 00411181  call 0x409900
+    push OFFSET FLAT:data_0044f9cc                   # 0041117c
+    call sc_ReportCompilationError                   # 00411181
     add esp, 8                                       # 00411186
-    jmp . + 0x44d7                                   # 00411189  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00411189
+.globl loc_0041118e
+loc_0041118e:
+.Lloc_0041118e:
     lea eax, [ebp - 0xf44]                           # 0041118e
     push eax                                         # 00411194
     lea eax, [ebp - 0x1044]                          # 00411195
     push eax                                         # 0041119b
-    push 0x44f8e4                                    # 0041119c
+    push OFFSET FLAT:data_0044f8e4                   # 0041119c
     push ebx                                         # 004111a1
-    call . - 0x7b92                                  # 004111a2  call 0x409610
+    call sc_sprintf                                  # 004111a2
     lea eax, [ebp - 0xe44]                           # 004111a7
     push eax                                         # 004111ad
     lea eax, [ebp - 0x1044]                          # 004111ae
     push eax                                         # 004111b4
     lea eax, [ebx + 0x400]                           # 004111b5
-    push 0x44f9a8                                    # 004111bb
+    push OFFSET FLAT:data_0044f9a8                   # 004111bb
     push eax                                         # 004111c0
-    call . - 0x7bb1                                  # 004111c1  call 0x409610
+    call sc_sprintf                                  # 004111c1
     add esp, 0x20                                    # 004111c6
-    jmp . + 0x4497                                   # 004111c9  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 004111c9
+.globl loc_004111ce
+loc_004111ce:
     cmp cl, 0x61                                     # 004111ce
-    jl . + 0x7                                       # 004111d1  jl 0x4111d8
+    jl .Lloc_004111d8                                # 004111d1
     cmp cl, 0x7a                                     # 004111d3
-    jle . + 0x1a                                     # 004111d6  jle 0x4111f0
+    jle .Lloc_004111f0                               # 004111d6
+.globl loc_004111d8
+loc_004111d8:
+.Lloc_004111d8:
     cmp cl, 0x41                                     # 004111d8
-    jl . + 0x7                                       # 004111db  jl 0x4111e2
+    jl .Lloc_004111e2                                # 004111db
     cmp cl, 0x5a                                     # 004111dd
-    jle . + 0x10                                     # 004111e0  jle 0x4111f0
+    jle .Lloc_004111f0                               # 004111e0
+.globl loc_004111e2
+loc_004111e2:
+.Lloc_004111e2:
     cmp cl, 0x24                                     # 004111e2
-    je . + 0xb                                       # 004111e5  je 0x4111f0
+    je .Lloc_004111f0                                # 004111e5
     cmp cl, 0x26                                     # 004111e7
-    jne . + 0x10e                                    # 004111ea  jne 0x4112f8
+    {disp32} jne loc_004112f8                        # 004111ea
+.globl loc_004111f0
+loc_004111f0:
+.Lloc_004111f0:
     lea esi, [ebp - 0x1044]                          # 004111f0
     lea edi, [esi + 1]                               # 004111f6
     {disp32} nop dword ptr [eax]                     # 004111f9
+.globl loc_00411200
+loc_00411200:
+.Lloc_00411200:
     mov al, byte ptr [esi]                           # 00411200
     inc esi                                          # 00411202
     test al, al                                      # 00411203
-    jne . - 0x5                                      # 00411205  jne 0x411200
+    jne .Lloc_00411200                               # 00411205
     {load} sub esi, edi                              # 00411207
     cmp byte ptr [ebp + esi - 0x1045], 0x3a          # 00411209
-    je . + 0xe7                                      # 00411211  je 0x4112f8
+    {disp32} je loc_004112f8                         # 00411211
     cmp dx, 6                                        # 00411217
-    jne . + 0xdd                                     # 0041121b  jne 0x4112f8
+    {disp32} jne loc_004112f8                        # 0041121b
     cmp word ptr [ebp - 0x40], 1                     # 00411221
-    jne . + 0xd2                                     # 00411226  jne 0x4112f8
+    {disp32} jne loc_004112f8                        # 00411226
     cmp word ptr [ebp - 0x3e], 7                     # 0041122c
-    jne . + 0xc7                                     # 00411231  jne 0x4112f8
+    {disp32} jne loc_004112f8                        # 00411231
     cmp word ptr [ebp - 0x3c], 1                     # 00411237
-    jne . + 0xbc                                     # 0041123c  jne 0x4112f8
+    {disp32} jne loc_004112f8                        # 0041123c
     cmp word ptr [ebp - 0x3a], 0                     # 00411242
-    jne . + 0xb1                                     # 00411247  jne 0x4112f8
+    {disp32} jne loc_004112f8                        # 00411247
     lea ecx, [ebp - 0xf44]                           # 0041124d
     lea eax, [ebp - 0x1044]                          # 00411253
     {disp32} nop dword ptr [eax]                     # 00411259
+.globl loc_00411260
+loc_00411260:
+.Lloc_00411260:
     mov dl, byte ptr [eax]                           # 00411260
     cmp dl, byte ptr [ecx]                           # 00411262
-    jne . + 0x1c                                     # 00411264  jne 0x411280
+    jne .Lloc_00411280                               # 00411264
     test dl, dl                                      # 00411266
-    je . + 0x14                                      # 00411268  je 0x41127c
+    je .Lloc_0041127c                                # 00411268
     mov dl, byte ptr [eax + 1]                       # 0041126a
     cmp dl, byte ptr [ecx + 1]                       # 0041126d
-    jne . + 0x10                                     # 00411270  jne 0x411280
+    jne .Lloc_00411280                               # 00411270
     add eax, 2                                       # 00411272
     add ecx, 2                                       # 00411275
     test dl, dl                                      # 00411278
-    jne . - 0x1a                                     # 0041127a  jne 0x411260
+    jne .Lloc_00411260                               # 0041127a
+.globl loc_0041127c
+loc_0041127c:
+.Lloc_0041127c:
     {load} xor eax, eax                              # 0041127c
-    jmp . + 0x7                                      # 0041127e  jmp 0x411285
+    jmp .Lloc_00411285                               # 0041127e
+.globl loc_00411280
+loc_00411280:
+.Lloc_00411280:
     {load} sbb eax, eax                              # 00411280
     or eax, 1                                        # 00411282
+.globl loc_00411285
+loc_00411285:
+.Lloc_00411285:
     test eax, eax                                    # 00411285
-    je . + 0x59                                      # 00411287  je 0x4112e0
+    je .Lloc_004112e0                                # 00411287
     lea ecx, [ebp - 0xe44]                           # 00411289
     lea eax, [ebp - 0x1044]                          # 0041128f
+.globl loc_00411295
+loc_00411295:
+.Lloc_00411295:
     mov dl, byte ptr [eax]                           # 00411295
     cmp dl, byte ptr [ecx]                           # 00411297
-    jne . + 0x1c                                     # 00411299  jne 0x4112b5
+    jne .Lloc_004112b5                               # 00411299
     test dl, dl                                      # 0041129b
-    je . + 0x14                                      # 0041129d  je 0x4112b1
+    je .Lloc_004112b1                                # 0041129d
     mov dl, byte ptr [eax + 1]                       # 0041129f
     cmp dl, byte ptr [ecx + 1]                       # 004112a2
-    jne . + 0x10                                     # 004112a5  jne 0x4112b5
+    jne .Lloc_004112b5                               # 004112a5
     add eax, 2                                       # 004112a7
     add ecx, 2                                       # 004112aa
     test dl, dl                                      # 004112ad
-    jne . - 0x1a                                     # 004112af  jne 0x411295
+    jne .Lloc_00411295                               # 004112af
+.globl loc_004112b1
+loc_004112b1:
+.Lloc_004112b1:
     {load} xor eax, eax                              # 004112b1
-    jmp . + 0x7                                      # 004112b3  jmp 0x4112ba
+    jmp .Lloc_004112ba                               # 004112b3
+.globl loc_004112b5
+loc_004112b5:
+.Lloc_004112b5:
     {load} sbb eax, eax                              # 004112b5
     or eax, 1                                        # 004112b7
+.globl loc_004112ba
+loc_004112ba:
+.Lloc_004112ba:
     test eax, eax                                    # 004112ba
     lea eax, [ebp - 0xf44]                           # 004112bc
-    je . + 0x24                                      # 004112c2  je 0x4112e6
+    je .Lloc_004112e6                                # 004112c2
     push eax                                         # 004112c4
     lea eax, [ebp - 0x1044]                          # 004112c5
     push eax                                         # 004112cb
-    push 0x44f8e4                                    # 004112cc
+    push OFFSET FLAT:data_0044f8e4                   # 004112cc
     push ebx                                         # 004112d1
-    call . - 0x7cc2                                  # 004112d2  call 0x409610
+    call sc_sprintf                                  # 004112d2
     add esp, 0x10                                    # 004112d7
     add ebx, 0x400                                   # 004112da
+.globl loc_004112e0
+loc_004112e0:
+.Lloc_004112e0:
     lea eax, [ebp - 0xe44]                           # 004112e0
+.globl loc_004112e6
+loc_004112e6:
+.Lloc_004112e6:
     push eax                                         # 004112e6
     lea eax, [ebp - 0x1044]                          # 004112e7
     push eax                                         # 004112ed
-    push 0x44f9f0                                    # 004112ee
-    jmp . + 0x4364                                   # 004112f3  jmp 0x415657
+    push OFFSET FLAT:data_0044f9f0                   # 004112ee
+    {disp32} jmp loc_00415657                        # 004112f3
+.globl loc_004112f8
+loc_004112f8:
     cmp cl, 0x61                                     # 004112f8
-    jl . + 0x7                                       # 004112fb  jl 0x411302
+    jl .Lloc_00411302                                # 004112fb
     cmp cl, 0x7a                                     # 004112fd
-    jle . + 0x1a                                     # 00411300  jle 0x41131a
+    jle .Lloc_0041131a                               # 00411300
+.globl loc_00411302
+loc_00411302:
+.Lloc_00411302:
     cmp cl, 0x41                                     # 00411302
-    jl . + 0x7                                       # 00411305  jl 0x41130c
+    jl .Lloc_0041130c                                # 00411305
     cmp cl, 0x5a                                     # 00411307
-    jle . + 0x10                                     # 0041130a  jle 0x41131a
+    jle .Lloc_0041131a                               # 0041130a
+.globl loc_0041130c
+loc_0041130c:
+.Lloc_0041130c:
     cmp cl, 0x24                                     # 0041130c
-    je . + 0xb                                       # 0041130f  je 0x41131a
+    je .Lloc_0041131a                                # 0041130f
     cmp cl, 0x26                                     # 00411311
-    jne . + 0x151                                    # 00411314  jne 0x411465
+    {disp32} jne loc_00411465                        # 00411314
+.globl loc_0041131a
+loc_0041131a:
+.Lloc_0041131a:
     lea esi, [ebp - 0x1044]                          # 0041131a
     lea edi, [esi + 1]                               # 00411320
+.globl loc_00411323
+loc_00411323:
+.Lloc_00411323:
     mov al, byte ptr [esi]                           # 00411323
     inc esi                                          # 00411325
     test al, al                                      # 00411326
-    jne . - 0x5                                      # 00411328  jne 0x411323
+    jne .Lloc_00411323                               # 00411328
     {load} sub esi, edi                              # 0041132a
     cmp byte ptr [ebp + esi - 0x1045], 0x3a          # 0041132c
-    je . + 0x131                                     # 00411334  je 0x411465
+    {disp32} je loc_00411465                         # 00411334
     cmp dx, 6                                        # 0041133a
-    jne . + 0x127                                    # 0041133e  jne 0x411465
+    {disp32} jne loc_00411465                        # 0041133e
     cmp word ptr [ebp - 0x40], 1                     # 00411344
-    jne . + 0x11c                                    # 00411349  jne 0x411465
+    {disp32} jne loc_00411465                        # 00411349
     cmp word ptr [ebp - 0x3e], 9                     # 0041134f
-    jne . + 0x111                                    # 00411354  jne 0x411465
+    {disp32} jne loc_00411465                        # 00411354
     cmp word ptr [ebp - 0x3c], 1                     # 0041135a
-    jne . + 0x106                                    # 0041135f  jne 0x411465
+    {disp32} jne loc_00411465                        # 0041135f
     cmp word ptr [ebp - 0x3a], 0                     # 00411365
-    jne . + 0xfb                                     # 0041136a  jne 0x411465
+    {disp32} jne loc_00411465                        # 0041136a
     lea ecx, [ebp - 0xf44]                           # 00411370
     lea eax, [ebp - 0x1044]                          # 00411376
     {disp8} nop dword ptr [eax]                      # 0041137c
+.globl loc_00411380
+loc_00411380:
+.Lloc_00411380:
     mov dl, byte ptr [eax]                           # 00411380
     cmp dl, byte ptr [ecx]                           # 00411382
-    jne . + 0x1c                                     # 00411384  jne 0x4113a0
+    jne .Lloc_004113a0                               # 00411384
     test dl, dl                                      # 00411386
-    je . + 0x14                                      # 00411388  je 0x41139c
+    je .Lloc_0041139c                                # 00411388
     mov dl, byte ptr [eax + 1]                       # 0041138a
     cmp dl, byte ptr [ecx + 1]                       # 0041138d
-    jne . + 0x10                                     # 00411390  jne 0x4113a0
+    jne .Lloc_004113a0                               # 00411390
     add eax, 2                                       # 00411392
     add ecx, 2                                       # 00411395
     test dl, dl                                      # 00411398
-    jne . - 0x1a                                     # 0041139a  jne 0x411380
+    jne .Lloc_00411380                               # 0041139a
+.globl loc_0041139c
+loc_0041139c:
+.Lloc_0041139c:
     {load} xor eax, eax                              # 0041139c
-    jmp . + 0x7                                      # 0041139e  jmp 0x4113a5
+    jmp .Lloc_004113a5                               # 0041139e
+.globl loc_004113a0
+loc_004113a0:
+.Lloc_004113a0:
     {load} sbb eax, eax                              # 004113a0
     or eax, 1                                        # 004113a2
+.globl loc_004113a5
+loc_004113a5:
+.Lloc_004113a5:
     lea ecx, [ebp - 0xe44]                           # 004113a5
     test eax, eax                                    # 004113ab
-    je . + 0xa5                                      # 004113ad  je 0x411452
+    {disp32} je loc_00411452                         # 004113ad
     lea eax, [ebp - 0x1044]                          # 004113b3
     {disp32} nop dword ptr [eax]                     # 004113b9
+.globl loc_004113c0
+loc_004113c0:
+.Lloc_004113c0:
     mov dl, byte ptr [eax]                           # 004113c0
     cmp dl, byte ptr [ecx]                           # 004113c2
-    jne . + 0x1c                                     # 004113c4  jne 0x4113e0
+    jne .Lloc_004113e0                               # 004113c4
     test dl, dl                                      # 004113c6
-    je . + 0x14                                      # 004113c8  je 0x4113dc
+    je .Lloc_004113dc                                # 004113c8
     mov dl, byte ptr [eax + 1]                       # 004113ca
     cmp dl, byte ptr [ecx + 1]                       # 004113cd
-    jne . + 0x10                                     # 004113d0  jne 0x4113e0
+    jne .Lloc_004113e0                               # 004113d0
     add eax, 2                                       # 004113d2
     add ecx, 2                                       # 004113d5
     test dl, dl                                      # 004113d8
-    jne . - 0x1a                                     # 004113da  jne 0x4113c0
+    jne .Lloc_004113c0                               # 004113da
+.globl loc_004113dc
+loc_004113dc:
+.Lloc_004113dc:
     {load} xor eax, eax                              # 004113dc
-    jmp . + 0x7                                      # 004113de  jmp 0x4113e5
+    jmp .Lloc_004113e5                               # 004113de
+.globl loc_004113e0
+loc_004113e0:
+.Lloc_004113e0:
     {load} sbb eax, eax                              # 004113e0
     or eax, 1                                        # 004113e2
+.globl loc_004113e5
+loc_004113e5:
+.Lloc_004113e5:
     test eax, eax                                    # 004113e5
-    jne . + 0x43                                     # 004113e7  jne 0x41142a
+    jne .Lloc_0041142a                               # 004113e7
     push dword ptr [ebp + 0xc]                       # 004113e9
-    push 0x44fa28                                    # 004113ec
-    call . - 0x7af1                                  # 004113f1  call 0x409900
+    push OFFSET FLAT:data_0044fa28                   # 004113ec
+    call sc_ReportCompilationError                   # 004113f1
     lea eax, [ebp - 0x1044]                          # 004113f6
     push eax                                         # 004113fc
-    push 0x44fa4c                                    # 004113fd
+    push OFFSET FLAT:data_0044fa4c                   # 004113fd
     push ebx                                         # 00411402
-    call . - 0x7df3                                  # 00411403  call 0x409610
+    call sc_sprintf                                  # 00411403
     add esp, 0x14                                    # 00411408
     lea ecx, [ebp - 0xf44]                           # 0041140b
-    mov eax, 0x44f9f0                                # 00411411
+    mov eax, OFFSET FLAT:data_0044f9f0               # 00411411
     add ebx, 0x400                                   # 00411416
     push ecx                                         # 0041141c
     lea ecx, [ebp - 0x1044]                          # 0041141d
     push ecx                                         # 00411423
     push eax                                         # 00411424
-    jmp . + 0x4232                                   # 00411425  jmp 0x415657
+    {disp32} jmp loc_00415657                        # 00411425
+.globl loc_0041142a
+loc_0041142a:
+.Lloc_0041142a:
     lea eax, [ebp - 0xf44]                           # 0041142a
     push eax                                         # 00411430
     lea eax, [ebp - 0x1044]                          # 00411431
     push eax                                         # 00411437
-    push 0x44f8e4                                    # 00411438
+    push OFFSET FLAT:data_0044f8e4                   # 00411438
     push ebx                                         # 0041143d
-    call . - 0x7e2e                                  # 0041143e  call 0x409610
+    call sc_sprintf                                  # 0041143e
     add esp, 0x10                                    # 00411443
     lea ecx, [ebp - 0xe44]                           # 00411446
     add ebx, 0x400                                   # 0041144c
+.globl loc_00411452
+loc_00411452:
     push ecx                                         # 00411452
     lea ecx, [ebp - 0x1044]                          # 00411453
-    mov eax, 0x44fa0c                                # 00411459
+    mov eax, OFFSET FLAT:data_0044fa0c               # 00411459
     push ecx                                         # 0041145e
     push eax                                         # 0041145f
-    jmp . + 0x41f7                                   # 00411460  jmp 0x415657
+    {disp32} jmp loc_00415657                        # 00411460
+.globl loc_00411465
+loc_00411465:
     cmp cl, 0x61                                     # 00411465
-    jl . + 0x7                                       # 00411468  jl 0x41146f
+    jl .Lloc_0041146f                                # 00411468
     cmp cl, 0x7a                                     # 0041146a
-    jle . + 0x16                                     # 0041146d  jle 0x411483
+    jle .Lloc_00411483                               # 0041146d
+.globl loc_0041146f
+loc_0041146f:
+.Lloc_0041146f:
     cmp cl, 0x41                                     # 0041146f
-    jl . + 0x7                                       # 00411472  jl 0x411479
+    jl .Lloc_00411479                                # 00411472
     cmp cl, 0x5a                                     # 00411474
-    jle . + 0xc                                      # 00411477  jle 0x411483
+    jle .Lloc_00411483                               # 00411477
+.globl loc_00411479
+loc_00411479:
+.Lloc_00411479:
     cmp cl, 0x24                                     # 00411479
-    je . + 0x7                                       # 0041147c  je 0x411483
+    je .Lloc_00411483                                # 0041147c
     cmp cl, 0x26                                     # 0041147e
-    jne . + 0x4e                                     # 00411481  jne 0x4114cf
+    jne .Lloc_004114cf                               # 00411481
+.globl loc_00411483
+loc_00411483:
+.Lloc_00411483:
     lea esi, [ebp - 0x1044]                          # 00411483
     lea edi, [esi + 1]                               # 00411489
     {disp8} nop dword ptr [eax]                      # 0041148c
+.globl loc_00411490
+loc_00411490:
+.Lloc_00411490:
     mov al, byte ptr [esi]                           # 00411490
     inc esi                                          # 00411492
     test al, al                                      # 00411493
-    jne . - 0x5                                      # 00411495  jne 0x411490
+    jne .Lloc_00411490                               # 00411495
     {load} sub esi, edi                              # 00411497
     cmp byte ptr [ebp + esi - 0x1045], 0x3a          # 00411499
-    je . + 0x2e                                      # 004114a1  je 0x4114cf
+    je .Lloc_004114cf                                # 004114a1
     cmp dx, 4                                        # 004114a3
-    jne . + 0x28                                     # 004114a7  jne 0x4114cf
+    jne .Lloc_004114cf                               # 004114a7
     cmp word ptr [ebp - 0x40], 1                     # 004114a9
-    jne . + 0x21                                     # 004114ae  jne 0x4114cf
+    jne .Lloc_004114cf                               # 004114ae
     cmp word ptr [ebp - 0x3e], 0                     # 004114b0
-    jne . + 0x1a                                     # 004114b5  jne 0x4114cf
+    jne .Lloc_004114cf                               # 004114b5
     lea eax, [ebp - 0xf44]                           # 004114b7
     push eax                                         # 004114bd
     lea eax, [ebp - 0x1044]                          # 004114be
     push eax                                         # 004114c4
-    push 0x44f8fc                                    # 004114c5
-    jmp . + 0x418d                                   # 004114ca  jmp 0x415657
+    push OFFSET FLAT:data_0044f8fc                   # 004114c5
+    {disp32} jmp loc_00415657                        # 004114ca
+.globl loc_004114cf
+loc_004114cf:
+.Lloc_004114cf:
     cmp cl, 0x61                                     # 004114cf
-    jl . + 0x7                                       # 004114d2  jl 0x4114d9
+    jl .Lloc_004114d9                                # 004114d2
     cmp cl, 0x7a                                     # 004114d4
-    jle . + 0x16                                     # 004114d7  jle 0x4114ed
+    jle .Lloc_004114ed                               # 004114d7
+.globl loc_004114d9
+loc_004114d9:
+.Lloc_004114d9:
     cmp cl, 0x41                                     # 004114d9
-    jl . + 0x7                                       # 004114dc  jl 0x4114e3
+    jl .Lloc_004114e3                                # 004114dc
     cmp cl, 0x5a                                     # 004114de
-    jle . + 0xc                                      # 004114e1  jle 0x4114ed
+    jle .Lloc_004114ed                               # 004114e1
+.globl loc_004114e3
+loc_004114e3:
+.Lloc_004114e3:
     cmp cl, 0x24                                     # 004114e3
-    je . + 0x7                                       # 004114e6  je 0x4114ed
+    je .Lloc_004114ed                                # 004114e6
     cmp cl, 0x26                                     # 004114e8
-    jne . + 0x4a                                     # 004114eb  jne 0x411535
+    jne .Lloc_00411535                               # 004114eb
+.globl loc_004114ed
+loc_004114ed:
+.Lloc_004114ed:
     lea esi, [ebp - 0x1044]                          # 004114ed
     lea edi, [esi + 1]                               # 004114f3
+.globl loc_004114f6
+loc_004114f6:
+.Lloc_004114f6:
     mov al, byte ptr [esi]                           # 004114f6
     inc esi                                          # 004114f8
     test al, al                                      # 004114f9
-    jne . - 0x5                                      # 004114fb  jne 0x4114f6
+    jne .Lloc_004114f6                               # 004114fb
     {load} sub esi, edi                              # 004114fd
     cmp byte ptr [ebp + esi - 0x1045], 0x3a          # 004114ff
-    je . + 0x2e                                      # 00411507  je 0x411535
+    je .Lloc_00411535                                # 00411507
     cmp dx, 5                                        # 00411509
-    jne . + 0x28                                     # 0041150d  jne 0x411535
+    jne .Lloc_00411535                               # 0041150d
     cmp word ptr [ebp - 0x40], 1                     # 0041150f
-    jne . + 0x21                                     # 00411514  jne 0x411535
+    jne .Lloc_00411535                               # 00411514
     cmp word ptr [ebp - 0x3e], 0                     # 00411516
-    jne . + 0x1a                                     # 0041151b  jne 0x411535
+    jne .Lloc_00411535                               # 0041151b
     lea eax, [ebp - 0xf44]                           # 0041151d
     push eax                                         # 00411523
     lea eax, [ebp - 0x1044]                          # 00411524
     push eax                                         # 0041152a
-    push 0x44f918                                    # 0041152b
-    jmp . + 0x4127                                   # 00411530  jmp 0x415657
+    push OFFSET FLAT:data_0044f918                   # 0041152b
+    {disp32} jmp loc_00415657                        # 00411530
+.globl loc_00411535
+loc_00411535:
+.Lloc_00411535:
     cmp cl, 0x61                                     # 00411535
-    jl . + 0x7                                       # 00411538  jl 0x41153f
+    jl .Lloc_0041153f                                # 00411538
     cmp cl, 0x7a                                     # 0041153a
-    jle . + 0x16                                     # 0041153d  jle 0x411553
+    jle .Lloc_00411553                               # 0041153d
+.globl loc_0041153f
+loc_0041153f:
+.Lloc_0041153f:
     cmp cl, 0x41                                     # 0041153f
-    jl . + 0x7                                       # 00411542  jl 0x411549
+    jl .Lloc_00411549                                # 00411542
     cmp cl, 0x5a                                     # 00411544
-    jle . + 0xc                                      # 00411547  jle 0x411553
+    jle .Lloc_00411553                               # 00411547
+.globl loc_00411549
+loc_00411549:
+.Lloc_00411549:
     cmp cl, 0x24                                     # 00411549
-    je . + 0x7                                       # 0041154c  je 0x411553
+    je .Lloc_00411553                                # 0041154c
     cmp cl, 0x26                                     # 0041154e
-    jne . + 0x4e                                     # 00411551  jne 0x41159f
+    jne .Lloc_0041159f                               # 00411551
+.globl loc_00411553
+loc_00411553:
+.Lloc_00411553:
     lea esi, [ebp - 0x1044]                          # 00411553
     lea edi, [esi + 1]                               # 00411559
     {disp8} nop dword ptr [eax]                      # 0041155c
+.globl loc_00411560
+loc_00411560:
+.Lloc_00411560:
     mov al, byte ptr [esi]                           # 00411560
     inc esi                                          # 00411562
     test al, al                                      # 00411563
-    jne . - 0x5                                      # 00411565  jne 0x411560
+    jne .Lloc_00411560                               # 00411565
     {load} sub esi, edi                              # 00411567
     cmp byte ptr [ebp + esi - 0x1045], 0x3a          # 00411569
-    je . + 0x2e                                      # 00411571  je 0x41159f
+    je .Lloc_0041159f                                # 00411571
     cmp dx, 0x14                                     # 00411573
-    jne . + 0x28                                     # 00411577  jne 0x41159f
+    jne .Lloc_0041159f                               # 00411577
     cmp word ptr [ebp - 0x40], 1                     # 00411579
-    jne . + 0x21                                     # 0041157e  jne 0x41159f
+    jne .Lloc_0041159f                               # 0041157e
     cmp word ptr [ebp - 0x3e], 0                     # 00411580
-    jne . + 0x1a                                     # 00411585  jne 0x41159f
+    jne .Lloc_0041159f                               # 00411585
     lea eax, [ebp - 0xf44]                           # 00411587
     push eax                                         # 0041158d
     lea eax, [ebp - 0x1044]                          # 0041158e
     push eax                                         # 00411594
-    push 0x44f964                                    # 00411595
-    jmp . + 0x40bd                                   # 0041159a  jmp 0x415657
+    push OFFSET FLAT:data_0044f964                   # 00411595
+    {disp32} jmp loc_00415657                        # 0041159a
+.globl loc_0041159f
+loc_0041159f:
+.Lloc_0041159f:
     cmp cl, 0x61                                     # 0041159f
-    jl . + 0x7                                       # 004115a2  jl 0x4115a9
+    jl .Lloc_004115a9                                # 004115a2
     cmp cl, 0x7a                                     # 004115a4
-    jle . + 0x16                                     # 004115a7  jle 0x4115bd
+    jle .Lloc_004115bd                               # 004115a7
+.globl loc_004115a9
+loc_004115a9:
+.Lloc_004115a9:
     cmp cl, 0x41                                     # 004115a9
-    jl . + 0x7                                       # 004115ac  jl 0x4115b3
+    jl .Lloc_004115b3                                # 004115ac
     cmp cl, 0x5a                                     # 004115ae
-    jle . + 0xc                                      # 004115b1  jle 0x4115bd
+    jle .Lloc_004115bd                               # 004115b1
+.globl loc_004115b3
+loc_004115b3:
+.Lloc_004115b3:
     cmp cl, 0x24                                     # 004115b3
-    je . + 0x7                                       # 004115b6  je 0x4115bd
+    je .Lloc_004115bd                                # 004115b6
     cmp cl, 0x26                                     # 004115b8
-    jne . + 0x4a                                     # 004115bb  jne 0x411605
+    jne .Lloc_00411605                               # 004115bb
+.globl loc_004115bd
+loc_004115bd:
+.Lloc_004115bd:
     lea esi, [ebp - 0x1044]                          # 004115bd
     lea edi, [esi + 1]                               # 004115c3
+.globl loc_004115c6
+loc_004115c6:
+.Lloc_004115c6:
     mov al, byte ptr [esi]                           # 004115c6
     inc esi                                          # 004115c8
     test al, al                                      # 004115c9
-    jne . - 0x5                                      # 004115cb  jne 0x4115c6
+    jne .Lloc_004115c6                               # 004115cb
     {load} sub esi, edi                              # 004115cd
     cmp byte ptr [ebp + esi - 0x1045], 0x3a          # 004115cf
-    je . + 0x2e                                      # 004115d7  je 0x411605
+    je .Lloc_00411605                                # 004115d7
     cmp dx, 0x15                                     # 004115d9
-    jne . + 0x28                                     # 004115dd  jne 0x411605
+    jne .Lloc_00411605                               # 004115dd
     cmp word ptr [ebp - 0x40], 1                     # 004115df
-    jne . + 0x21                                     # 004115e4  jne 0x411605
+    jne .Lloc_00411605                               # 004115e4
     cmp word ptr [ebp - 0x3e], 0                     # 004115e6
-    jne . + 0x1a                                     # 004115eb  jne 0x411605
+    jne .Lloc_00411605                               # 004115eb
     lea eax, [ebp - 0xf44]                           # 004115ed
     push eax                                         # 004115f3
     lea eax, [ebp - 0x1044]                          # 004115f4
     push eax                                         # 004115fa
-    push 0x44f9a8                                    # 004115fb
-    jmp . + 0x4057                                   # 00411600  jmp 0x415657
+    push OFFSET FLAT:data_0044f9a8                   # 004115fb
+    {disp32} jmp loc_00415657                        # 00411600
+.globl loc_00411605
+loc_00411605:
+.Lloc_00411605:
     cmp cl, 0x61                                     # 00411605
-    jl . + 0x7                                       # 00411608  jl 0x41160f
+    jl .Lloc_0041160f                                # 00411608
     cmp cl, 0x7a                                     # 0041160a
-    jle . + 0x16                                     # 0041160d  jle 0x411623
+    jle .Lloc_00411623                               # 0041160d
+.globl loc_0041160f
+loc_0041160f:
+.Lloc_0041160f:
     cmp cl, 0x41                                     # 0041160f
-    jl . + 0x7                                       # 00411612  jl 0x411619
+    jl .Lloc_00411619                                # 00411612
     cmp cl, 0x5a                                     # 00411614
-    jle . + 0xc                                      # 00411617  jle 0x411623
+    jle .Lloc_00411623                               # 00411617
+.globl loc_00411619
+loc_00411619:
+.Lloc_00411619:
     cmp cl, 0x24                                     # 00411619
-    je . + 0x7                                       # 0041161c  je 0x411623
+    je .Lloc_00411623                                # 0041161c
     cmp cl, 0x26                                     # 0041161e
-    jne . + 0x4e                                     # 00411621  jne 0x41166f
+    jne .Lloc_0041166f                               # 00411621
+.globl loc_00411623
+loc_00411623:
+.Lloc_00411623:
     lea esi, [ebp - 0x1044]                          # 00411623
     lea edi, [esi + 1]                               # 00411629
     {disp8} nop dword ptr [eax]                      # 0041162c
+.globl loc_00411630
+loc_00411630:
+.Lloc_00411630:
     mov al, byte ptr [esi]                           # 00411630
     inc esi                                          # 00411632
     test al, al                                      # 00411633
-    jne . - 0x5                                      # 00411635  jne 0x411630
+    jne .Lloc_00411630                               # 00411635
     {load} sub esi, edi                              # 00411637
     cmp byte ptr [ebp + esi - 0x1045], 0x3a          # 00411639
-    je . + 0x2e                                      # 00411641  je 0x41166f
+    je .Lloc_0041166f                                # 00411641
     cmp dx, 8                                        # 00411643
-    jne . + 0x28                                     # 00411647  jne 0x41166f
+    jne .Lloc_0041166f                               # 00411647
     cmp word ptr [ebp - 0x40], 1                     # 00411649
-    jne . + 0x21                                     # 0041164e  jne 0x41166f
+    jne .Lloc_0041166f                               # 0041164e
     cmp word ptr [ebp - 0x3e], 0                     # 00411650
-    jne . + 0x1a                                     # 00411655  jne 0x41166f
+    jne .Lloc_0041166f                               # 00411655
     lea eax, [ebp - 0xf44]                           # 00411657
     push eax                                         # 0041165d
     lea eax, [ebp - 0x1044]                          # 0041165e
     push eax                                         # 00411664
-    push 0x44f9f0                                    # 00411665
-    jmp . + 0x3fed                                   # 0041166a  jmp 0x415657
+    push OFFSET FLAT:data_0044f9f0                   # 00411665
+    {disp32} jmp loc_00415657                        # 0041166a
+.globl loc_0041166f
+loc_0041166f:
+.Lloc_0041166f:
     cmp cl, 0x61                                     # 0041166f
-    jl . + 0x7                                       # 00411672  jl 0x411679
+    jl .Lloc_00411679                                # 00411672
     cmp cl, 0x7a                                     # 00411674
-    jle . + 0x16                                     # 00411677  jle 0x41168d
+    jle .Lloc_0041168d                               # 00411677
+.globl loc_00411679
+loc_00411679:
+.Lloc_00411679:
     cmp cl, 0x41                                     # 00411679
-    jl . + 0x7                                       # 0041167c  jl 0x411683
+    jl .Lloc_00411683                                # 0041167c
     cmp cl, 0x5a                                     # 0041167e
-    jle . + 0xc                                      # 00411681  jle 0x41168d
+    jle .Lloc_0041168d                               # 00411681
+.globl loc_00411683
+loc_00411683:
+.Lloc_00411683:
     cmp cl, 0x24                                     # 00411683
-    je . + 0x7                                       # 00411686  je 0x41168d
+    je .Lloc_0041168d                                # 00411686
     cmp cl, 0x26                                     # 00411688
-    jne . + 0x4d                                     # 0041168b  jne 0x4116d8
+    jne .Lloc_004116d8                               # 0041168b
+.globl loc_0041168d
+loc_0041168d:
+.Lloc_0041168d:
     lea esi, [ebp - 0x1044]                          # 0041168d
     lea edi, [esi + 1]                               # 00411693
+.globl loc_00411696
+loc_00411696:
+.Lloc_00411696:
     mov al, byte ptr [esi]                           # 00411696
     inc esi                                          # 00411698
     test al, al                                      # 00411699
-    jne . - 0x5                                      # 0041169b  jne 0x411696
+    jne .Lloc_00411696                               # 0041169b
     {load} sub esi, edi                              # 0041169d
     mov di, word ptr [ebp - 0x40]                    # 0041169f
     cmp byte ptr [ebp + esi - 0x1045], 0x3a          # 004116a3
-    je . + 0x31                                      # 004116ab  je 0x4116dc
+    je .Lloc_004116dc                                # 004116ab
     cmp dx, 0xa                                      # 004116ad
-    jne . + 0x2b                                     # 004116b1  jne 0x4116dc
+    jne .Lloc_004116dc                               # 004116b1
     cmp di, 1                                        # 004116b3
-    jne . + 0x25                                     # 004116b7  jne 0x4116dc
+    jne .Lloc_004116dc                               # 004116b7
     cmp word ptr [ebp - 0x3e], 0                     # 004116b9
-    jne . + 0x1e                                     # 004116be  jne 0x4116dc
+    jne .Lloc_004116dc                               # 004116be
     lea eax, [ebp - 0xf44]                           # 004116c0
     push eax                                         # 004116c6
     lea eax, [ebp - 0x1044]                          # 004116c7
     push eax                                         # 004116cd
-    push 0x44fa0c                                    # 004116ce
-    jmp . + 0x3f84                                   # 004116d3  jmp 0x415657
+    push OFFSET FLAT:data_0044fa0c                   # 004116ce
+    {disp32} jmp loc_00415657                        # 004116d3
+.globl loc_004116d8
+loc_004116d8:
+.Lloc_004116d8:
     mov di, word ptr [ebp - 0x40]                    # 004116d8
+.globl loc_004116dc
+loc_004116dc:
+.Lloc_004116dc:
     cmp cl, 0x61                                     # 004116dc
-    jl . + 0x7                                       # 004116df  jl 0x4116e6
+    jl .Lloc_004116e6                                # 004116df
     cmp cl, 0x7a                                     # 004116e1
-    jle . + 0x16                                     # 004116e4  jle 0x4116fa
+    jle .Lloc_004116fa                               # 004116e4
+.globl loc_004116e6
+loc_004116e6:
+.Lloc_004116e6:
     cmp cl, 0x41                                     # 004116e6
-    jl . + 0x7                                       # 004116e9  jl 0x4116f0
+    jl .Lloc_004116f0                                # 004116e9
     cmp cl, 0x5a                                     # 004116eb
-    jle . + 0xc                                      # 004116ee  jle 0x4116fa
+    jle .Lloc_004116fa                               # 004116ee
+.globl loc_004116f0
+loc_004116f0:
+.Lloc_004116f0:
     cmp cl, 0x24                                     # 004116f0
-    je . + 0x7                                       # 004116f3  je 0x4116fa
+    je .Lloc_004116fa                                # 004116f3
     cmp cl, 0x26                                     # 004116f5
-    jne . + 0x38                                     # 004116f8  jne 0x411730
+    jne .Lloc_00411730                               # 004116f8
+.globl loc_004116fa
+loc_004116fa:
+.Lloc_004116fa:
     lea ecx, [ebp - 0x1044]                          # 004116fa
     lea esi, [ecx + 1]                               # 00411700
+.globl loc_00411703
+loc_00411703:
+.Lloc_00411703:
     mov al, byte ptr [ecx]                           # 00411703
     inc ecx                                          # 00411705
     test al, al                                      # 00411706
-    jne . - 0x5                                      # 00411708  jne 0x411703
+    jne .Lloc_00411703                               # 00411708
     {load} sub ecx, esi                              # 0041170a
     mov si, word ptr [ebp - 0x3e]                    # 0041170c
     cmp byte ptr [ebp + ecx - 0x1045], 0x3a          # 00411710
-    je . + 0x1c                                      # 00411718  je 0x411734
+    je .Lloc_00411734                                # 00411718
     cmp dx, 6                                        # 0041171a
-    jne . + 0x16                                     # 0041171e  jne 0x411734
+    jne .Lloc_00411734                               # 0041171e
     cmp di, 1                                        # 00411720
-    jne . + 0x10                                     # 00411724  jne 0x411734
+    jne .Lloc_00411734                               # 00411724
     test si, si                                      # 00411726
-    jne . + 0xb                                      # 00411729  jne 0x411734
-    jmp . - 0xb00                                    # 0041172b  jmp 0x410c2b
+    jne .Lloc_00411734                               # 00411729
+    {disp32} jmp loc_00410c2b                        # 0041172b
+.globl loc_00411730
+loc_00411730:
+.Lloc_00411730:
     mov si, word ptr [ebp - 0x3e]                    # 00411730
-    mov ecx, 0x44f86c                                # 00411734
+.globl loc_00411734
+loc_00411734:
+.Lloc_00411734:
+    mov ecx, OFFSET FLAT:data_0044f86c               # 00411734
     lea eax, [ebp - 0x1044]                          # 00411739
     nop                                              # 0041173f
+.globl loc_00411740
+loc_00411740:
+.Lloc_00411740:
     mov dl, byte ptr [eax]                           # 00411740
     cmp dl, byte ptr [ecx]                           # 00411742
     mov byte ptr [ebp - 0x1045], dl                  # 00411744
     mov dx, word ptr [ebp - 0x42]                    # 0041174a
-    jne . + 0x30                                     # 0041174e  jne 0x41177e
+    jne .Lloc_0041177e                               # 0041174e
     cmp byte ptr [ebp - 0x1045], 0                   # 00411750
-    je . + 0x23                                      # 00411757  je 0x41177a
+    je .Lloc_0041177a                                # 00411757
     mov dl, byte ptr [eax + 1]                       # 00411759
     cmp dl, byte ptr [ecx + 1]                       # 0041175c
     mov byte ptr [ebp - 0x1045], dl                  # 0041175f
     mov dx, word ptr [ebp - 0x42]                    # 00411765
-    jne . + 0x15                                     # 00411769  jne 0x41177e
+    jne .Lloc_0041177e                               # 00411769
     add eax, 2                                       # 0041176b
     add ecx, 2                                       # 0041176e
     cmp byte ptr [ebp - 0x1045], 0                   # 00411771
-    jne . - 0x38                                     # 00411778  jne 0x411740
+    jne .Lloc_00411740                               # 00411778
+.globl loc_0041177a
+loc_0041177a:
+.Lloc_0041177a:
     {load} xor eax, eax                              # 0041177a
-    jmp . + 0x7                                      # 0041177c  jmp 0x411783
+    jmp .Lloc_00411783                               # 0041177c
+.globl loc_0041177e
+loc_0041177e:
+.Lloc_0041177e:
     {load} sbb eax, eax                              # 0041177e
     or eax, 1                                        # 00411780
+.globl loc_00411783
+loc_00411783:
+.Lloc_00411783:
     test eax, eax                                    # 00411783
-    jne . + 0x16ef                                   # 00411785  jne 0x412e74
+    {disp32} jne loc_00412e74                        # 00411785
     mov si, word ptr [ebp - 0x38]                    # 0041178b
     cmp di, 0xe                                      # 0041178f
     mov di, word ptr [ebp - 0x36]                    # 00411793
-    jne . + 0x7d                                     # 00411797  jne 0x411814
+    jne .Lloc_00411814                               # 00411797
     cmp word ptr [ebp - 0x3c], 1                     # 00411799
-    jne . + 0x31f                                    # 0041179e  jne 0x411abd
-    mov ecx, 0x44fa58                                # 004117a4
+    {disp32} jne loc_00411abd                        # 0041179e
+    mov ecx, OFFSET FLAT:data_0044fa58               # 004117a4
     lea eax, [ebp - 0xe44]                           # 004117a9
     nop                                              # 004117af
+.globl loc_004117b0
+loc_004117b0:
+.Lloc_004117b0:
     mov dl, byte ptr [eax]                           # 004117b0
     cmp dl, byte ptr [ecx]                           # 004117b2
-    jne . + 0x1c                                     # 004117b4  jne 0x4117d0
+    jne .Lloc_004117d0                               # 004117b4
     test dl, dl                                      # 004117b6
-    je . + 0x14                                      # 004117b8  je 0x4117cc
+    je .Lloc_004117cc                                # 004117b8
     mov dl, byte ptr [eax + 1]                       # 004117ba
     cmp dl, byte ptr [ecx + 1]                       # 004117bd
-    jne . + 0x10                                     # 004117c0  jne 0x4117d0
+    jne .Lloc_004117d0                               # 004117c0
     add eax, 2                                       # 004117c2
     add ecx, 2                                       # 004117c5
     test dl, dl                                      # 004117c8
-    jne . - 0x1a                                     # 004117ca  jne 0x4117b0
+    jne .Lloc_004117b0                               # 004117ca
+.globl loc_004117cc
+loc_004117cc:
+.Lloc_004117cc:
     {load} xor eax, eax                              # 004117cc
-    jmp . + 0x7                                      # 004117ce  jmp 0x4117d5
+    jmp .Lloc_004117d5                               # 004117ce
+.globl loc_004117d0
+loc_004117d0:
+.Lloc_004117d0:
     {load} sbb eax, eax                              # 004117d0
     or eax, 1                                        # 004117d2
+.globl loc_004117d5
+loc_004117d5:
+.Lloc_004117d5:
     test eax, eax                                    # 004117d5
-    jne . + 0x2e6                                    # 004117d7  jne 0x411abd
+    {disp32} jne loc_00411abd                        # 004117d7
     cmp word ptr [ebp - 0x3a], 1                     # 004117dd
-    jne . + 0x2db                                    # 004117e2  jne 0x411abd
+    {disp32} jne loc_00411abd                        # 004117e2
     test si, si                                      # 004117e8
-    jne . + 0x2d2                                    # 004117eb  jne 0x411abd
-    push 0x44fa60                                    # 004117f1
+    {disp32} jne loc_00411abd                        # 004117eb
+    push OFFSET FLAT:data_0044fa60                   # 004117f1
     push ebx                                         # 004117f6
-    call . - 0x81e7                                  # 004117f7  call 0x409610
+    call sc_sprintf                                  # 004117f7
     lea eax, [ebp - 0xec4]                           # 004117fc
     push eax                                         # 00411802
     lea eax, [ebp - 0xfc4]                           # 00411803
     push eax                                         # 00411809
-    push 0x44fa68                                    # 0041180a
-    jmp . + 0x205                                    # 0041180f  jmp 0x411a14
+    push OFFSET FLAT:data_0044fa68                   # 0041180a
+    {disp32} jmp loc_00411a14                        # 0041180f
+.globl loc_00411814
+loc_00411814:
+.Lloc_00411814:
     mov ax, word ptr [ebp - 0x40]                    # 00411814
     cmp ax, 0x10                                     # 00411818
-    jne . + 0x7c                                     # 0041181c  jne 0x411898
+    jne .Lloc_00411898                               # 0041181c
     cmp word ptr [ebp - 0x3c], 1                     # 0041181e
-    jne . + 0x29a                                    # 00411823  jne 0x411abd
-    mov ecx, 0x44fa58                                # 00411829
+    {disp32} jne loc_00411abd                        # 00411823
+    mov ecx, OFFSET FLAT:data_0044fa58               # 00411829
     lea eax, [ebp - 0xe44]                           # 0041182e
+.globl loc_00411834
+loc_00411834:
+.Lloc_00411834:
     mov dl, byte ptr [eax]                           # 00411834
     cmp dl, byte ptr [ecx]                           # 00411836
-    jne . + 0x1c                                     # 00411838  jne 0x411854
+    jne .Lloc_00411854                               # 00411838
     test dl, dl                                      # 0041183a
-    je . + 0x14                                      # 0041183c  je 0x411850
+    je .Lloc_00411850                                # 0041183c
     mov dl, byte ptr [eax + 1]                       # 0041183e
     cmp dl, byte ptr [ecx + 1]                       # 00411841
-    jne . + 0x10                                     # 00411844  jne 0x411854
+    jne .Lloc_00411854                               # 00411844
     add eax, 2                                       # 00411846
     add ecx, 2                                       # 00411849
     test dl, dl                                      # 0041184c
-    jne . - 0x1a                                     # 0041184e  jne 0x411834
+    jne .Lloc_00411834                               # 0041184e
+.globl loc_00411850
+loc_00411850:
+.Lloc_00411850:
     {load} xor eax, eax                              # 00411850
-    jmp . + 0x7                                      # 00411852  jmp 0x411859
+    jmp .Lloc_00411859                               # 00411852
+.globl loc_00411854
+loc_00411854:
+.Lloc_00411854:
     {load} sbb eax, eax                              # 00411854
     or eax, 1                                        # 00411856
+.globl loc_00411859
+loc_00411859:
+.Lloc_00411859:
     test eax, eax                                    # 00411859
-    jne . + 0x262                                    # 0041185b  jne 0x411abd
+    {disp32} jne loc_00411abd                        # 0041185b
     cmp word ptr [ebp - 0x3a], 1                     # 00411861
-    jne . + 0x257                                    # 00411866  jne 0x411abd
+    {disp32} jne loc_00411abd                        # 00411866
     test si, si                                      # 0041186c
-    jne . + 0x24e                                    # 0041186f  jne 0x411abd
-    push 0x44fa60                                    # 00411875
+    {disp32} jne loc_00411abd                        # 0041186f
+    push OFFSET FLAT:data_0044fa60                   # 00411875
     push ebx                                         # 0041187a
-    call . - 0x826b                                  # 0041187b  call 0x409610
+    call sc_sprintf                                  # 0041187b
     lea eax, [ebp - 0xec4]                           # 00411880
     push eax                                         # 00411886
     lea eax, [ebp - 0xfc4]                           # 00411887
     push eax                                         # 0041188d
-    push 0x44fa9c                                    # 0041188e
-    jmp . + 0x181                                    # 00411893  jmp 0x411a14
+    push OFFSET FLAT:data_0044fa9c                   # 0041188e
+    {disp32} jmp loc_00411a14                        # 00411893
+.globl loc_00411898
+loc_00411898:
+.Lloc_00411898:
     cmp ax, 0xd                                      # 00411898
-    jne . + 0x7c                                     # 0041189c  jne 0x411918
+    jne .Lloc_00411918                               # 0041189c
     cmp word ptr [ebp - 0x3c], 1                     # 0041189e
-    jne . + 0x21a                                    # 004118a3  jne 0x411abd
-    mov ecx, 0x44fa58                                # 004118a9
+    {disp32} jne loc_00411abd                        # 004118a3
+    mov ecx, OFFSET FLAT:data_0044fa58               # 004118a9
     lea eax, [ebp - 0xe44]                           # 004118ae
+.globl loc_004118b4
+loc_004118b4:
+.Lloc_004118b4:
     mov dl, byte ptr [eax]                           # 004118b4
     cmp dl, byte ptr [ecx]                           # 004118b6
-    jne . + 0x1c                                     # 004118b8  jne 0x4118d4
+    jne .Lloc_004118d4                               # 004118b8
     test dl, dl                                      # 004118ba
-    je . + 0x14                                      # 004118bc  je 0x4118d0
+    je .Lloc_004118d0                                # 004118bc
     mov dl, byte ptr [eax + 1]                       # 004118be
     cmp dl, byte ptr [ecx + 1]                       # 004118c1
-    jne . + 0x10                                     # 004118c4  jne 0x4118d4
+    jne .Lloc_004118d4                               # 004118c4
     add eax, 2                                       # 004118c6
     add ecx, 2                                       # 004118c9
     test dl, dl                                      # 004118cc
-    jne . - 0x1a                                     # 004118ce  jne 0x4118b4
+    jne .Lloc_004118b4                               # 004118ce
+.globl loc_004118d0
+loc_004118d0:
+.Lloc_004118d0:
     {load} xor eax, eax                              # 004118d0
-    jmp . + 0x7                                      # 004118d2  jmp 0x4118d9
+    jmp .Lloc_004118d9                               # 004118d2
+.globl loc_004118d4
+loc_004118d4:
+.Lloc_004118d4:
     {load} sbb eax, eax                              # 004118d4
     or eax, 1                                        # 004118d6
+.globl loc_004118d9
+loc_004118d9:
+.Lloc_004118d9:
     test eax, eax                                    # 004118d9
-    jne . + 0x1e2                                    # 004118db  jne 0x411abd
+    {disp32} jne loc_00411abd                        # 004118db
     cmp word ptr [ebp - 0x3a], 1                     # 004118e1
-    jne . + 0x1d7                                    # 004118e6  jne 0x411abd
+    {disp32} jne loc_00411abd                        # 004118e6
     test si, si                                      # 004118ec
-    jne . + 0x1ce                                    # 004118ef  jne 0x411abd
-    push 0x44fa60                                    # 004118f5
+    {disp32} jne loc_00411abd                        # 004118ef
+    push OFFSET FLAT:data_0044fa60                   # 004118f5
     push ebx                                         # 004118fa
-    call . - 0x82eb                                  # 004118fb  call 0x409610
+    call sc_sprintf                                  # 004118fb
     lea eax, [ebp - 0xfc4]                           # 00411900
     push eax                                         # 00411906
     lea eax, [ebp - 0xec4]                           # 00411907
     push eax                                         # 0041190d
-    push 0x44fa68                                    # 0041190e
-    jmp . + 0x101                                    # 00411913  jmp 0x411a14
+    push OFFSET FLAT:data_0044fa68                   # 0041190e
+    {disp32} jmp loc_00411a14                        # 00411913
+.globl loc_00411918
+loc_00411918:
+.Lloc_00411918:
     cmp ax, 0xf                                      # 00411918
-    jne . + 0x79                                     # 0041191c  jne 0x411995
+    jne .Lloc_00411995                               # 0041191c
     cmp word ptr [ebp - 0x3c], 1                     # 0041191e
-    jne . + 0x19a                                    # 00411923  jne 0x411abd
-    mov ecx, 0x44fa58                                # 00411929
+    {disp32} jne loc_00411abd                        # 00411923
+    mov ecx, OFFSET FLAT:data_0044fa58               # 00411929
     lea eax, [ebp - 0xe44]                           # 0041192e
+.globl loc_00411934
+loc_00411934:
+.Lloc_00411934:
     mov dl, byte ptr [eax]                           # 00411934
     cmp dl, byte ptr [ecx]                           # 00411936
-    jne . + 0x1c                                     # 00411938  jne 0x411954
+    jne .Lloc_00411954                               # 00411938
     test dl, dl                                      # 0041193a
-    je . + 0x14                                      # 0041193c  je 0x411950
+    je .Lloc_00411950                                # 0041193c
     mov dl, byte ptr [eax + 1]                       # 0041193e
     cmp dl, byte ptr [ecx + 1]                       # 00411941
-    jne . + 0x10                                     # 00411944  jne 0x411954
+    jne .Lloc_00411954                               # 00411944
     add eax, 2                                       # 00411946
     add ecx, 2                                       # 00411949
     test dl, dl                                      # 0041194c
-    jne . - 0x1a                                     # 0041194e  jne 0x411934
+    jne .Lloc_00411934                               # 0041194e
+.globl loc_00411950
+loc_00411950:
+.Lloc_00411950:
     {load} xor eax, eax                              # 00411950
-    jmp . + 0x7                                      # 00411952  jmp 0x411959
+    jmp .Lloc_00411959                               # 00411952
+.globl loc_00411954
+loc_00411954:
+.Lloc_00411954:
     {load} sbb eax, eax                              # 00411954
     or eax, 1                                        # 00411956
+.globl loc_00411959
+loc_00411959:
+.Lloc_00411959:
     test eax, eax                                    # 00411959
-    jne . + 0x162                                    # 0041195b  jne 0x411abd
+    {disp32} jne loc_00411abd                        # 0041195b
     cmp word ptr [ebp - 0x3a], 1                     # 00411961
-    jne . + 0x157                                    # 00411966  jne 0x411abd
+    {disp32} jne loc_00411abd                        # 00411966
     test si, si                                      # 0041196c
-    jne . + 0x14e                                    # 0041196f  jne 0x411abd
-    push 0x44fa60                                    # 00411975
+    {disp32} jne loc_00411abd                        # 0041196f
+    push OFFSET FLAT:data_0044fa60                   # 00411975
     push ebx                                         # 0041197a
-    call . - 0x836b                                  # 0041197b  call 0x409610
+    call sc_sprintf                                  # 0041197b
     lea eax, [ebp - 0xfc4]                           # 00411980
     push eax                                         # 00411986
     lea eax, [ebp - 0xec4]                           # 00411987
     push eax                                         # 0041198d
-    push 0x44fa9c                                    # 0041198e
-    jmp . + 0x81                                     # 00411993  jmp 0x411a14
+    push OFFSET FLAT:data_0044fa9c                   # 0041198e
+    jmp .Lloc_00411a14                               # 00411993
+.globl loc_00411995
+loc_00411995:
+.Lloc_00411995:
     cmp ax, 6                                        # 00411995
-    jne . + 0x92                                     # 00411999  jne 0x411a2b
+    {disp32} jne loc_00411a2b                        # 00411999
     cmp word ptr [ebp - 0x3c], 1                     # 0041199f
-    jne . + 0x119                                    # 004119a4  jne 0x411abd
-    mov ecx, 0x44fa58                                # 004119aa
+    {disp32} jne loc_00411abd                        # 004119a4
+    mov ecx, OFFSET FLAT:data_0044fa58               # 004119aa
     lea eax, [ebp - 0xe44]                           # 004119af
+.globl loc_004119b5
+loc_004119b5:
+.Lloc_004119b5:
     mov dl, byte ptr [eax]                           # 004119b5
     cmp dl, byte ptr [ecx]                           # 004119b7
-    jne . + 0x1c                                     # 004119b9  jne 0x4119d5
+    jne .Lloc_004119d5                               # 004119b9
     test dl, dl                                      # 004119bb
-    je . + 0x14                                      # 004119bd  je 0x4119d1
+    je .Lloc_004119d1                                # 004119bd
     mov dl, byte ptr [eax + 1]                       # 004119bf
     cmp dl, byte ptr [ecx + 1]                       # 004119c2
-    jne . + 0x10                                     # 004119c5  jne 0x4119d5
+    jne .Lloc_004119d5                               # 004119c5
     add eax, 2                                       # 004119c7
     add ecx, 2                                       # 004119ca
     test dl, dl                                      # 004119cd
-    jne . - 0x1a                                     # 004119cf  jne 0x4119b5
+    jne .Lloc_004119b5                               # 004119cf
+.globl loc_004119d1
+loc_004119d1:
+.Lloc_004119d1:
     {load} xor eax, eax                              # 004119d1
-    jmp . + 0x7                                      # 004119d3  jmp 0x4119da
+    jmp .Lloc_004119da                               # 004119d3
+.globl loc_004119d5
+loc_004119d5:
+.Lloc_004119d5:
     {load} sbb eax, eax                              # 004119d5
     or eax, 1                                        # 004119d7
+.globl loc_004119da
+loc_004119da:
+.Lloc_004119da:
     test eax, eax                                    # 004119da
-    jne . + 0xe1                                     # 004119dc  jne 0x411abd
+    {disp32} jne loc_00411abd                        # 004119dc
     cmp word ptr [ebp - 0x3a], 1                     # 004119e2
-    jne . + 0xd6                                     # 004119e7  jne 0x411abd
+    {disp32} jne loc_00411abd                        # 004119e7
     test si, si                                      # 004119ed
-    jne . + 0xcd                                     # 004119f0  jne 0x411abd
-    push 0x44fa60                                    # 004119f6
+    {disp32} jne loc_00411abd                        # 004119f0
+    push OFFSET FLAT:data_0044fa60                   # 004119f6
     push ebx                                         # 004119fb
-    call . - 0x83ec                                  # 004119fc  call 0x409610
+    call sc_sprintf                                  # 004119fc
     lea eax, [ebp - 0xec4]                           # 00411a01
     push eax                                         # 00411a07
     lea eax, [ebp - 0xfc4]                           # 00411a08
     push eax                                         # 00411a0e
-    push 0x44f8c4                                    # 00411a0f
+    push OFFSET FLAT:data_0044f8c4                   # 00411a0f
+.globl loc_00411a14
+loc_00411a14:
+.Lloc_00411a14:
     lea eax, [ebx + 0x400]                           # 00411a14
     push eax                                         # 00411a1a
-    call . - 0x840b                                  # 00411a1b  call 0x409610
+    call sc_sprintf                                  # 00411a1b
     lea eax, [ebp - 0xdc4]                           # 00411a20
-    jmp . + 0x117                                    # 00411a26  jmp 0x411b3d
+    {disp32} jmp loc_00411b3d                        # 00411a26
+.globl loc_00411a2b
+loc_00411a2b:
     cmp ax, 1                                        # 00411a2b
-    jne . + 0x8e                                     # 00411a2f  jne 0x411abd
-    mov ecx, 0x44fa58                                # 00411a35
+    {disp32} jne loc_00411abd                        # 00411a2f
+    mov ecx, OFFSET FLAT:data_0044fa58               # 00411a35
     lea eax, [ebp - 0xf44]                           # 00411a3a
+.globl loc_00411a40
+loc_00411a40:
+.Lloc_00411a40:
     mov dl, byte ptr [eax]                           # 00411a40
     cmp dl, byte ptr [ecx]                           # 00411a42
-    jne . + 0x1c                                     # 00411a44  jne 0x411a60
+    jne .Lloc_00411a60                               # 00411a44
     test dl, dl                                      # 00411a46
-    je . + 0x14                                      # 00411a48  je 0x411a5c
+    je .Lloc_00411a5c                                # 00411a48
     mov dl, byte ptr [eax + 1]                       # 00411a4a
     cmp dl, byte ptr [ecx + 1]                       # 00411a4d
-    jne . + 0x10                                     # 00411a50  jne 0x411a60
+    jne .Lloc_00411a60                               # 00411a50
     add eax, 2                                       # 00411a52
     add ecx, 2                                       # 00411a55
     test dl, dl                                      # 00411a58
-    jne . - 0x1a                                     # 00411a5a  jne 0x411a40
+    jne .Lloc_00411a40                               # 00411a5a
+.globl loc_00411a5c
+loc_00411a5c:
+.Lloc_00411a5c:
     {load} xor eax, eax                              # 00411a5c
-    jmp . + 0x7                                      # 00411a5e  jmp 0x411a65
+    jmp .Lloc_00411a65                               # 00411a5e
+.globl loc_00411a60
+loc_00411a60:
+.Lloc_00411a60:
     {load} sbb eax, eax                              # 00411a60
     or eax, 1                                        # 00411a62
+.globl loc_00411a65
+loc_00411a65:
+.Lloc_00411a65:
     test eax, eax                                    # 00411a65
-    jne . + 0x56                                     # 00411a67  jne 0x411abd
+    jne .Lloc_00411abd                               # 00411a67
     cmp word ptr [ebp - 0x3e], 1                     # 00411a69
-    jne . + 0xe9                                     # 00411a6e  jne 0x411b57
+    {disp32} jne loc_00411b57                        # 00411a6e
     cmp word ptr [ebp - 0x3c], ax                    # 00411a74
-    jne . + 0x50                                     # 00411a78  jne 0x411ac8
-    push 0x44fa60                                    # 00411a7a
+    jne .Lloc_00411ac8                               # 00411a78
+    push OFFSET FLAT:data_0044fa60                   # 00411a7a
     push ebx                                         # 00411a7f
-    call . - 0x8470                                  # 00411a80  call 0x409610
+    call sc_sprintf                                  # 00411a80
     lea eax, [ebp - 0xfc4]                           # 00411a85
     push eax                                         # 00411a8b
     lea eax, [ebx + 0x400]                           # 00411a8c
-    push 0x4445ac                                    # 00411a92
+    push OFFSET FLAT:data_004445ac                   # 00411a92
     push eax                                         # 00411a97
-    call . - 0x8488                                  # 00411a98  call 0x409610
+    call sc_sprintf                                  # 00411a98
     lea eax, [ebp - 0xec4]                           # 00411a9d
     push eax                                         # 00411aa3
     lea eax, [ebx + 0x800]                           # 00411aa4
-    push 0x44fa8c                                    # 00411aaa
+    push OFFSET FLAT:data_0044fa8c                   # 00411aaa
     push eax                                         # 00411aaf
-    call . - 0x84a0                                  # 00411ab0  call 0x409610
+    call sc_sprintf                                  # 00411ab0
     add esp, 0x20                                    # 00411ab5
-    jmp . + 0x3ba8                                   # 00411ab8  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00411ab8
+.globl loc_00411abd
+loc_00411abd:
+.Lloc_00411abd:
     cmp word ptr [ebp - 0x3e], 1                     # 00411abd
-    jne . + 0x95                                     # 00411ac2  jne 0x411b57
-    mov ecx, 0x44fa58                                # 00411ac8
+    {disp32} jne loc_00411b57                        # 00411ac2
+.globl loc_00411ac8
+loc_00411ac8:
+.Lloc_00411ac8:
+    mov ecx, OFFSET FLAT:data_0044fa58               # 00411ac8
     lea eax, [ebp - 0xec4]                           # 00411acd
+.globl loc_00411ad3
+loc_00411ad3:
+.Lloc_00411ad3:
     mov dl, byte ptr [eax]                           # 00411ad3
     cmp dl, byte ptr [ecx]                           # 00411ad5
-    jne . + 0x1c                                     # 00411ad7  jne 0x411af3
+    jne .Lloc_00411af3                               # 00411ad7
     test dl, dl                                      # 00411ad9
-    je . + 0x14                                      # 00411adb  je 0x411aef
+    je .Lloc_00411aef                                # 00411adb
     mov dl, byte ptr [eax + 1]                       # 00411add
     cmp dl, byte ptr [ecx + 1]                       # 00411ae0
-    jne . + 0x10                                     # 00411ae3  jne 0x411af3
+    jne .Lloc_00411af3                               # 00411ae3
     add eax, 2                                       # 00411ae5
     add ecx, 2                                       # 00411ae8
     test dl, dl                                      # 00411aeb
-    jne . - 0x1a                                     # 00411aed  jne 0x411ad3
+    jne .Lloc_00411ad3                               # 00411aed
+.globl loc_00411aef
+loc_00411aef:
+.Lloc_00411aef:
     {load} xor eax, eax                              # 00411aef
-    jmp . + 0x7                                      # 00411af1  jmp 0x411af8
+    jmp .Lloc_00411af8                               # 00411af1
+.globl loc_00411af3
+loc_00411af3:
+.Lloc_00411af3:
     {load} sbb eax, eax                              # 00411af3
     or eax, 1                                        # 00411af5
+.globl loc_00411af8
+loc_00411af8:
+.Lloc_00411af8:
     test eax, eax                                    # 00411af8
-    jne . + 0x5d                                     # 00411afa  jne 0x411b57
+    jne .Lloc_00411b57                               # 00411afa
     cmp word ptr [ebp - 0x3c], 1                     # 00411afc
-    jne . + 0xf9                                     # 00411b01  jne 0x411bfa
+    {disp32} jne loc_00411bfa                        # 00411b01
     cmp word ptr [ebp - 0x3a], ax                    # 00411b07
-    jne . + 0x57                                     # 00411b0b  jne 0x411b62
-    push 0x44fa60                                    # 00411b0d
+    jne .Lloc_00411b62                               # 00411b0b
+    push OFFSET FLAT:data_0044fa60                   # 00411b0d
     push ebx                                         # 00411b12
-    call . - 0x8503                                  # 00411b13  call 0x409610
+    call sc_sprintf                                  # 00411b13
     lea eax, [ebp - 0xf44]                           # 00411b18
     push eax                                         # 00411b1e
     lea eax, [ebp - 0xfc4]                           # 00411b1f
     push eax                                         # 00411b25
     lea eax, [ebx + 0x400]                           # 00411b26
-    push 0x44fac8                                    # 00411b2c
+    push OFFSET FLAT:data_0044fac8                   # 00411b2c
     push eax                                         # 00411b31
-    call . - 0x8522                                  # 00411b32  call 0x409610
+    call sc_sprintf                                  # 00411b32
     lea eax, [ebp - 0xe44]                           # 00411b37
+.globl loc_00411b3d
+loc_00411b3d:
     push eax                                         # 00411b3d
     lea eax, [ebx + 0x800]                           # 00411b3e
-    push 0x44fa8c                                    # 00411b44
+    push OFFSET FLAT:data_0044fa8c                   # 00411b44
     push eax                                         # 00411b49
-    call . - 0x853a                                  # 00411b4a  call 0x409610
+    call sc_sprintf                                  # 00411b4a
     add esp, 0x24                                    # 00411b4f
-    jmp . + 0x3b0e                                   # 00411b52  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00411b52
+.globl loc_00411b57
+loc_00411b57:
+.Lloc_00411b57:
     cmp word ptr [ebp - 0x3c], 1                     # 00411b57
-    jne . + 0x9e                                     # 00411b5c  jne 0x411bfa
-    mov ecx, 0x44fa58                                # 00411b62
+    {disp32} jne loc_00411bfa                        # 00411b5c
+.globl loc_00411b62
+loc_00411b62:
+.Lloc_00411b62:
+    mov ecx, OFFSET FLAT:data_0044fa58               # 00411b62
     lea eax, [ebp - 0xe44]                           # 00411b67
     nop dword ptr [eax]                              # 00411b6d
+.globl loc_00411b70
+loc_00411b70:
+.Lloc_00411b70:
     mov dl, byte ptr [eax]                           # 00411b70
     cmp dl, byte ptr [ecx]                           # 00411b72
-    jne . + 0x1c                                     # 00411b74  jne 0x411b90
+    jne .Lloc_00411b90                               # 00411b74
     test dl, dl                                      # 00411b76
-    je . + 0x14                                      # 00411b78  je 0x411b8c
+    je .Lloc_00411b8c                                # 00411b78
     mov dl, byte ptr [eax + 1]                       # 00411b7a
     cmp dl, byte ptr [ecx + 1]                       # 00411b7d
-    jne . + 0x10                                     # 00411b80  jne 0x411b90
+    jne .Lloc_00411b90                               # 00411b80
     add eax, 2                                       # 00411b82
     add ecx, 2                                       # 00411b85
     test dl, dl                                      # 00411b88
-    jne . - 0x1a                                     # 00411b8a  jne 0x411b70
+    jne .Lloc_00411b70                               # 00411b8a
+.globl loc_00411b8c
+loc_00411b8c:
+.Lloc_00411b8c:
     {load} xor eax, eax                              # 00411b8c
-    jmp . + 0x7                                      # 00411b8e  jmp 0x411b95
+    jmp .Lloc_00411b95                               # 00411b8e
+.globl loc_00411b90
+loc_00411b90:
+.Lloc_00411b90:
     {load} sbb eax, eax                              # 00411b90
     or eax, 1                                        # 00411b92
+.globl loc_00411b95
+loc_00411b95:
+.Lloc_00411b95:
     test eax, eax                                    # 00411b95
-    jne . + 0x63                                     # 00411b97  jne 0x411bfa
+    jne .Lloc_00411bfa                               # 00411b97
     cmp word ptr [ebp - 0x3a], 1                     # 00411b99
-    jne . + 0x102                                    # 00411b9e  jne 0x411ca0
+    {disp32} jne loc_00411ca0                        # 00411b9e
     test si, si                                      # 00411ba4
-    jne . + 0x5e                                     # 00411ba7  jne 0x411c05
-    push 0x44fa60                                    # 00411ba9
+    jne .Lloc_00411c05                               # 00411ba7
+    push OFFSET FLAT:data_0044fa60                   # 00411ba9
     push ebx                                         # 00411bae
-    call . - 0x859f                                  # 00411baf  call 0x409610
+    call sc_sprintf                                  # 00411baf
     lea eax, [ebp - 0xec4]                           # 00411bb4
     push eax                                         # 00411bba
     lea eax, [ebp - 0xf44]                           # 00411bbb
@@ -1660,46 +2393,64 @@
     lea eax, [ebp - 0xfc4]                           # 00411bc2
     push eax                                         # 00411bc8
     lea eax, [ebx + 0x400]                           # 00411bc9
-    push 0x44fad0                                    # 00411bcf
+    push OFFSET FLAT:data_0044fad0                   # 00411bcf
     push eax                                         # 00411bd4
-    call . - 0x85c5                                  # 00411bd5  call 0x409610
+    call sc_sprintf                                  # 00411bd5
     lea eax, [ebp - 0xdc4]                           # 00411bda
     push eax                                         # 00411be0
     lea eax, [ebx + 0x800]                           # 00411be1
-    push 0x44fa8c                                    # 00411be7
+    push OFFSET FLAT:data_0044fa8c                   # 00411be7
     push eax                                         # 00411bec
-    call . - 0x85dd                                  # 00411bed  call 0x409610
+    call sc_sprintf                                  # 00411bed
     add esp, 0x28                                    # 00411bf2
-    jmp . + 0x3a6b                                   # 00411bf5  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00411bf5
+.globl loc_00411bfa
+loc_00411bfa:
+.Lloc_00411bfa:
     cmp word ptr [ebp - 0x3a], 1                     # 00411bfa
-    jne . + 0xa1                                     # 00411bff  jne 0x411ca0
-    mov ecx, 0x44fa58                                # 00411c05
+    {disp32} jne loc_00411ca0                        # 00411bff
+.globl loc_00411c05
+loc_00411c05:
+.Lloc_00411c05:
+    mov ecx, OFFSET FLAT:data_0044fa58               # 00411c05
     lea eax, [ebp - 0xdc4]                           # 00411c0a
+.globl loc_00411c10
+loc_00411c10:
+.Lloc_00411c10:
     mov dl, byte ptr [eax]                           # 00411c10
     cmp dl, byte ptr [ecx]                           # 00411c12
-    jne . + 0x1c                                     # 00411c14  jne 0x411c30
+    jne .Lloc_00411c30                               # 00411c14
     test dl, dl                                      # 00411c16
-    je . + 0x14                                      # 00411c18  je 0x411c2c
+    je .Lloc_00411c2c                                # 00411c18
     mov dl, byte ptr [eax + 1]                       # 00411c1a
     cmp dl, byte ptr [ecx + 1]                       # 00411c1d
-    jne . + 0x10                                     # 00411c20  jne 0x411c30
+    jne .Lloc_00411c30                               # 00411c20
     add eax, 2                                       # 00411c22
     add ecx, 2                                       # 00411c25
     test dl, dl                                      # 00411c28
-    jne . - 0x1a                                     # 00411c2a  jne 0x411c10
+    jne .Lloc_00411c10                               # 00411c2a
+.globl loc_00411c2c
+loc_00411c2c:
+.Lloc_00411c2c:
     {load} xor eax, eax                              # 00411c2c
-    jmp . + 0x7                                      # 00411c2e  jmp 0x411c35
+    jmp .Lloc_00411c35                               # 00411c2e
+.globl loc_00411c30
+loc_00411c30:
+.Lloc_00411c30:
     {load} sbb eax, eax                              # 00411c30
     or eax, 1                                        # 00411c32
+.globl loc_00411c35
+loc_00411c35:
+.Lloc_00411c35:
     test eax, eax                                    # 00411c35
-    jne . + 0x69                                     # 00411c37  jne 0x411ca0
+    jne .Lloc_00411ca0                               # 00411c37
     cmp si, 1                                        # 00411c39
-    jne . + 0x110                                    # 00411c3d  jne 0x411d4d
+    {disp32} jne loc_00411d4d                        # 00411c3d
     test di, di                                      # 00411c43
-    jne . + 0x64                                     # 00411c46  jne 0x411caa
-    push 0x44fa60                                    # 00411c48
+    jne .Lloc_00411caa                               # 00411c46
+    push OFFSET FLAT:data_0044fa60                   # 00411c48
     push ebx                                         # 00411c4d
-    call . - 0x863e                                  # 00411c4e  call 0x409610
+    call sc_sprintf                                  # 00411c4e
     lea eax, [ebp - 0xe44]                           # 00411c53
     push eax                                         # 00411c59
     lea eax, [ebp - 0xec4]                           # 00411c5a
@@ -1709,46 +2460,64 @@
     lea eax, [ebp - 0xfc4]                           # 00411c68
     push eax                                         # 00411c6e
     lea eax, [ebx + 0x400]                           # 00411c6f
-    push 0x44fadc                                    # 00411c75
+    push OFFSET FLAT:data_0044fadc                   # 00411c75
     push eax                                         # 00411c7a
-    call . - 0x866b                                  # 00411c7b  call 0x409610
+    call sc_sprintf                                  # 00411c7b
     lea eax, [ebp - 0xd44]                           # 00411c80
     push eax                                         # 00411c86
     lea eax, [ebx + 0x800]                           # 00411c87
-    push 0x44fa8c                                    # 00411c8d
+    push OFFSET FLAT:data_0044fa8c                   # 00411c8d
     push eax                                         # 00411c92
-    call . - 0x8683                                  # 00411c93  call 0x409610
+    call sc_sprintf                                  # 00411c93
     add esp, 0x2c                                    # 00411c98
-    jmp . + 0x39c5                                   # 00411c9b  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00411c9b
+.globl loc_00411ca0
+loc_00411ca0:
+.Lloc_00411ca0:
     cmp si, 1                                        # 00411ca0
-    jne . + 0xa9                                     # 00411ca4  jne 0x411d4d
-    mov ecx, 0x44fa58                                # 00411caa
+    {disp32} jne loc_00411d4d                        # 00411ca4
+.globl loc_00411caa
+loc_00411caa:
+.Lloc_00411caa:
+    mov ecx, OFFSET FLAT:data_0044fa58               # 00411caa
     lea eax, [ebp - 0xd44]                           # 00411caf
+.globl loc_00411cb5
+loc_00411cb5:
+.Lloc_00411cb5:
     mov dl, byte ptr [eax]                           # 00411cb5
     cmp dl, byte ptr [ecx]                           # 00411cb7
-    jne . + 0x1c                                     # 00411cb9  jne 0x411cd5
+    jne .Lloc_00411cd5                               # 00411cb9
     test dl, dl                                      # 00411cbb
-    je . + 0x14                                      # 00411cbd  je 0x411cd1
+    je .Lloc_00411cd1                                # 00411cbd
     mov dl, byte ptr [eax + 1]                       # 00411cbf
     cmp dl, byte ptr [ecx + 1]                       # 00411cc2
-    jne . + 0x10                                     # 00411cc5  jne 0x411cd5
+    jne .Lloc_00411cd5                               # 00411cc5
     add eax, 2                                       # 00411cc7
     add ecx, 2                                       # 00411cca
     test dl, dl                                      # 00411ccd
-    jne . - 0x1a                                     # 00411ccf  jne 0x411cb5
+    jne .Lloc_00411cb5                               # 00411ccf
+.globl loc_00411cd1
+loc_00411cd1:
+.Lloc_00411cd1:
     {load} xor eax, eax                              # 00411cd1
-    jmp . + 0x7                                      # 00411cd3  jmp 0x411cda
+    jmp .Lloc_00411cda                               # 00411cd3
+.globl loc_00411cd5
+loc_00411cd5:
+.Lloc_00411cd5:
     {load} sbb eax, eax                              # 00411cd5
     or eax, 1                                        # 00411cd7
+.globl loc_00411cda
+loc_00411cda:
+.Lloc_00411cda:
     test eax, eax                                    # 00411cda
-    jne . + 0x71                                     # 00411cdc  jne 0x411d4d
+    jne .Lloc_00411d4d                               # 00411cdc
     cmp di, 1                                        # 00411cde
-    jne . + 0x120                                    # 00411ce2  jne 0x411e02
+    {disp32} jne loc_00411e02                        # 00411ce2
     cmp word ptr [ebp - 0x34], ax                    # 00411ce8
-    jne . + 0x6b                                     # 00411cec  jne 0x411d57
-    push 0x44fa60                                    # 00411cee
+    jne .Lloc_00411d57                               # 00411cec
+    push OFFSET FLAT:data_0044fa60                   # 00411cee
     push ebx                                         # 00411cf3
-    call . - 0x86e4                                  # 00411cf4  call 0x409610
+    call sc_sprintf                                  # 00411cf4
     lea eax, [ebp - 0xdc4]                           # 00411cf9
     push eax                                         # 00411cff
     lea eax, [ebp - 0xe44]                           # 00411d00
@@ -1760,46 +2529,64 @@
     lea eax, [ebp - 0xfc4]                           # 00411d15
     push eax                                         # 00411d1b
     lea eax, [ebx + 0x400]                           # 00411d1c
-    push 0x44fae8                                    # 00411d22
+    push OFFSET FLAT:data_0044fae8                   # 00411d22
     push eax                                         # 00411d27
-    call . - 0x8718                                  # 00411d28  call 0x409610
+    call sc_sprintf                                  # 00411d28
     lea eax, [ebp - 0xcc4]                           # 00411d2d
     push eax                                         # 00411d33
     lea eax, [ebx + 0x800]                           # 00411d34
-    push 0x44fa8c                                    # 00411d3a
+    push OFFSET FLAT:data_0044fa8c                   # 00411d3a
     push eax                                         # 00411d3f
-    call . - 0x8730                                  # 00411d40  call 0x409610
+    call sc_sprintf                                  # 00411d40
     add esp, 0x30                                    # 00411d45
-    jmp . + 0x3918                                   # 00411d48  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00411d48
+.globl loc_00411d4d
+loc_00411d4d:
+.Lloc_00411d4d:
     cmp di, 1                                        # 00411d4d
-    jne . + 0xb1                                     # 00411d51  jne 0x411e02
-    mov ecx, 0x44fa58                                # 00411d57
+    {disp32} jne loc_00411e02                        # 00411d51
+.globl loc_00411d57
+loc_00411d57:
+.Lloc_00411d57:
+    mov ecx, OFFSET FLAT:data_0044fa58               # 00411d57
     lea eax, [ebp - 0xcc4]                           # 00411d5c
+.globl loc_00411d62
+loc_00411d62:
+.Lloc_00411d62:
     mov dl, byte ptr [eax]                           # 00411d62
     cmp dl, byte ptr [ecx]                           # 00411d64
-    jne . + 0x1c                                     # 00411d66  jne 0x411d82
+    jne .Lloc_00411d82                               # 00411d66
     test dl, dl                                      # 00411d68
-    je . + 0x14                                      # 00411d6a  je 0x411d7e
+    je .Lloc_00411d7e                                # 00411d6a
     mov dl, byte ptr [eax + 1]                       # 00411d6c
     cmp dl, byte ptr [ecx + 1]                       # 00411d6f
-    jne . + 0x10                                     # 00411d72  jne 0x411d82
+    jne .Lloc_00411d82                               # 00411d72
     add eax, 2                                       # 00411d74
     add ecx, 2                                       # 00411d77
     test dl, dl                                      # 00411d7a
-    jne . - 0x1a                                     # 00411d7c  jne 0x411d62
+    jne .Lloc_00411d62                               # 00411d7c
+.globl loc_00411d7e
+loc_00411d7e:
+.Lloc_00411d7e:
     {load} xor eax, eax                              # 00411d7e
-    jmp . + 0x7                                      # 00411d80  jmp 0x411d87
+    jmp .Lloc_00411d87                               # 00411d80
+.globl loc_00411d82
+loc_00411d82:
+.Lloc_00411d82:
     {load} sbb eax, eax                              # 00411d82
     or eax, 1                                        # 00411d84
+.globl loc_00411d87
+loc_00411d87:
+.Lloc_00411d87:
     test eax, eax                                    # 00411d87
-    jne . + 0x79                                     # 00411d89  jne 0x411e02
+    jne .Lloc_00411e02                               # 00411d89
     cmp word ptr [ebp - 0x34], 1                     # 00411d8b
-    jne . + 0x133                                    # 00411d90  jne 0x411ec3
+    {disp32} jne loc_00411ec3                        # 00411d90
     cmp word ptr [ebp - 0x32], ax                    # 00411d96
-    jne . + 0x73                                     # 00411d9a  jne 0x411e0d
-    push 0x44fa60                                    # 00411d9c
+    jne .Lloc_00411e0d                               # 00411d9a
+    push OFFSET FLAT:data_0044fa60                   # 00411d9c
     push ebx                                         # 00411da1
-    call . - 0x8792                                  # 00411da2  call 0x409610
+    call sc_sprintf                                  # 00411da2
     lea eax, [ebp - 0xd44]                           # 00411da7
     push eax                                         # 00411dad
     lea eax, [ebp - 0xdc4]                           # 00411dae
@@ -1813,46 +2600,64 @@
     lea eax, [ebp - 0xfc4]                           # 00411dca
     push eax                                         # 00411dd0
     lea eax, [ebx + 0x400]                           # 00411dd1
-    push 0x44faf8                                    # 00411dd7
+    push OFFSET FLAT:data_0044faf8                   # 00411dd7
     push eax                                         # 00411ddc
-    call . - 0x87cd                                  # 00411ddd  call 0x409610
+    call sc_sprintf                                  # 00411ddd
     lea eax, [ebp - 0xc44]                           # 00411de2
     push eax                                         # 00411de8
     lea eax, [ebx + 0x800]                           # 00411de9
-    push 0x44fa8c                                    # 00411def
+    push OFFSET FLAT:data_0044fa8c                   # 00411def
     push eax                                         # 00411df4
-    call . - 0x87e5                                  # 00411df5  call 0x409610
+    call sc_sprintf                                  # 00411df5
     add esp, 0x34                                    # 00411dfa
-    jmp . + 0x3863                                   # 00411dfd  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00411dfd
+.globl loc_00411e02
+loc_00411e02:
+.Lloc_00411e02:
     cmp word ptr [ebp - 0x34], 1                     # 00411e02
-    jne . + 0xbc                                     # 00411e07  jne 0x411ec3
-    mov ecx, 0x44fa58                                # 00411e0d
+    {disp32} jne loc_00411ec3                        # 00411e07
+.globl loc_00411e0d
+loc_00411e0d:
+.Lloc_00411e0d:
+    mov ecx, OFFSET FLAT:data_0044fa58               # 00411e0d
     lea eax, [ebp - 0xc44]                           # 00411e12
+.globl loc_00411e18
+loc_00411e18:
+.Lloc_00411e18:
     mov dl, byte ptr [eax]                           # 00411e18
     cmp dl, byte ptr [ecx]                           # 00411e1a
-    jne . + 0x1c                                     # 00411e1c  jne 0x411e38
+    jne .Lloc_00411e38                               # 00411e1c
     test dl, dl                                      # 00411e1e
-    je . + 0x14                                      # 00411e20  je 0x411e34
+    je .Lloc_00411e34                                # 00411e20
     mov dl, byte ptr [eax + 1]                       # 00411e22
     cmp dl, byte ptr [ecx + 1]                       # 00411e25
-    jne . + 0x10                                     # 00411e28  jne 0x411e38
+    jne .Lloc_00411e38                               # 00411e28
     add eax, 2                                       # 00411e2a
     add ecx, 2                                       # 00411e2d
     test dl, dl                                      # 00411e30
-    jne . - 0x1a                                     # 00411e32  jne 0x411e18
+    jne .Lloc_00411e18                               # 00411e32
+.globl loc_00411e34
+loc_00411e34:
+.Lloc_00411e34:
     {load} xor eax, eax                              # 00411e34
-    jmp . + 0x7                                      # 00411e36  jmp 0x411e3d
+    jmp .Lloc_00411e3d                               # 00411e36
+.globl loc_00411e38
+loc_00411e38:
+.Lloc_00411e38:
     {load} sbb eax, eax                              # 00411e38
     or eax, 1                                        # 00411e3a
+.globl loc_00411e3d
+loc_00411e3d:
+.Lloc_00411e3d:
     test eax, eax                                    # 00411e3d
-    jne . + 0x84                                     # 00411e3f  jne 0x411ec3
+    {disp32} jne loc_00411ec3                        # 00411e3f
     cmp word ptr [ebp - 0x32], 1                     # 00411e45
-    jne . + 0x148                                    # 00411e4a  jne 0x411f92
+    {disp32} jne loc_00411f92                        # 00411e4a
     cmp word ptr [ebp - 0x30], ax                    # 00411e50
-    jne . + 0x7a                                     # 00411e54  jne 0x411ece
-    push 0x44fa60                                    # 00411e56
+    jne .Lloc_00411ece                               # 00411e54
+    push OFFSET FLAT:data_0044fa60                   # 00411e56
     push ebx                                         # 00411e5b
-    call . - 0x884c                                  # 00411e5c  call 0x409610
+    call sc_sprintf                                  # 00411e5c
     lea eax, [ebp - 0xcc4]                           # 00411e61
     push eax                                         # 00411e67
     lea eax, [ebp - 0xd44]                           # 00411e68
@@ -1868,47 +2673,64 @@
     lea eax, [ebp - 0xfc4]                           # 00411e8b
     push eax                                         # 00411e91
     lea eax, [ebx + 0x400]                           # 00411e92
-    push 0x44fb0c                                    # 00411e98
+    push OFFSET FLAT:data_0044fb0c                   # 00411e98
     push eax                                         # 00411e9d
-    call . - 0x888e                                  # 00411e9e  call 0x409610
+    call sc_sprintf                                  # 00411e9e
     lea eax, [ebp - 0xbc4]                           # 00411ea3
     push eax                                         # 00411ea9
     lea eax, [ebx + 0x800]                           # 00411eaa
-    push 0x44fa8c                                    # 00411eb0
+    push OFFSET FLAT:data_0044fa8c                   # 00411eb0
     push eax                                         # 00411eb5
-    call . - 0x88a6                                  # 00411eb6  call 0x409610
+    call sc_sprintf                                  # 00411eb6
     add esp, 0x38                                    # 00411ebb
-    jmp . + 0x37a2                                   # 00411ebe  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00411ebe
+.globl loc_00411ec3
+loc_00411ec3:
     cmp word ptr [ebp - 0x32], 1                     # 00411ec3
-    jne . + 0xca                                     # 00411ec8  jne 0x411f92
-    mov ecx, 0x44fa58                                # 00411ece
+    {disp32} jne loc_00411f92                        # 00411ec8
+.globl loc_00411ece
+loc_00411ece:
+.Lloc_00411ece:
+    mov ecx, OFFSET FLAT:data_0044fa58               # 00411ece
     lea eax, [ebp - 0xbc4]                           # 00411ed3
     {disp32} nop dword ptr [eax]                     # 00411ed9
+.globl loc_00411ee0
+loc_00411ee0:
+.Lloc_00411ee0:
     mov dl, byte ptr [eax]                           # 00411ee0
     cmp dl, byte ptr [ecx]                           # 00411ee2
-    jne . + 0x1c                                     # 00411ee4  jne 0x411f00
+    jne .Lloc_00411f00                               # 00411ee4
     test dl, dl                                      # 00411ee6
-    je . + 0x14                                      # 00411ee8  je 0x411efc
+    je .Lloc_00411efc                                # 00411ee8
     mov dl, byte ptr [eax + 1]                       # 00411eea
     cmp dl, byte ptr [ecx + 1]                       # 00411eed
-    jne . + 0x10                                     # 00411ef0  jne 0x411f00
+    jne .Lloc_00411f00                               # 00411ef0
     add eax, 2                                       # 00411ef2
     add ecx, 2                                       # 00411ef5
     test dl, dl                                      # 00411ef8
-    jne . - 0x1a                                     # 00411efa  jne 0x411ee0
+    jne .Lloc_00411ee0                               # 00411efa
+.globl loc_00411efc
+loc_00411efc:
+.Lloc_00411efc:
     {load} xor eax, eax                              # 00411efc
-    jmp . + 0x7                                      # 00411efe  jmp 0x411f05
+    jmp .Lloc_00411f05                               # 00411efe
+.globl loc_00411f00
+loc_00411f00:
+.Lloc_00411f00:
     {load} sbb eax, eax                              # 00411f00
     or eax, 1                                        # 00411f02
+.globl loc_00411f05
+loc_00411f05:
+.Lloc_00411f05:
     test eax, eax                                    # 00411f05
-    jne . + 0x8b                                     # 00411f07  jne 0x411f92
+    {disp32} jne loc_00411f92                        # 00411f07
     cmp word ptr [ebp - 0x30], 1                     # 00411f0d
-    jne . + 0x153                                    # 00411f12  jne 0x412065
+    {disp32} jne loc_00412065                        # 00411f12
     cmp word ptr [ebp - 0x2e], ax                    # 00411f18
-    jne . + 0x81                                     # 00411f1c  jne 0x411f9d
-    push 0x44fa60                                    # 00411f1e
+    jne .Lloc_00411f9d                               # 00411f1c
+    push OFFSET FLAT:data_0044fa60                   # 00411f1e
     push ebx                                         # 00411f23
-    call . - 0x8914                                  # 00411f24  call 0x409610
+    call sc_sprintf                                  # 00411f24
     lea eax, [ebp - 0xc44]                           # 00411f29
     push eax                                         # 00411f2f
     lea eax, [ebp - 0xcc4]                           # 00411f30
@@ -1926,46 +2748,63 @@
     lea eax, [ebp - 0xfc4]                           # 00411f5a
     push eax                                         # 00411f60
     lea eax, [ebx + 0x400]                           # 00411f61
-    push 0x44fb24                                    # 00411f67
+    push OFFSET FLAT:data_0044fb24                   # 00411f67
     push eax                                         # 00411f6c
-    call . - 0x895d                                  # 00411f6d  call 0x409610
+    call sc_sprintf                                  # 00411f6d
     lea eax, [ebp - 0xb44]                           # 00411f72
     push eax                                         # 00411f78
     lea eax, [ebx + 0x800]                           # 00411f79
-    push 0x44fa8c                                    # 00411f7f
+    push OFFSET FLAT:data_0044fa8c                   # 00411f7f
     push eax                                         # 00411f84
-    call . - 0x8975                                  # 00411f85  call 0x409610
+    call sc_sprintf                                  # 00411f85
     add esp, 0x3c                                    # 00411f8a
-    jmp . + 0x36d3                                   # 00411f8d  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00411f8d
+.globl loc_00411f92
+loc_00411f92:
     cmp word ptr [ebp - 0x30], 1                     # 00411f92
-    jne . + 0xce                                     # 00411f97  jne 0x412065
-    mov ecx, 0x44fa58                                # 00411f9d
+    {disp32} jne loc_00412065                        # 00411f97
+.globl loc_00411f9d
+loc_00411f9d:
+.Lloc_00411f9d:
+    mov ecx, OFFSET FLAT:data_0044fa58               # 00411f9d
     lea eax, [ebp - 0xb44]                           # 00411fa2
+.globl loc_00411fa8
+loc_00411fa8:
+.Lloc_00411fa8:
     mov dl, byte ptr [eax]                           # 00411fa8
     cmp dl, byte ptr [ecx]                           # 00411faa
-    jne . + 0x1c                                     # 00411fac  jne 0x411fc8
+    jne .Lloc_00411fc8                               # 00411fac
     test dl, dl                                      # 00411fae
-    je . + 0x14                                      # 00411fb0  je 0x411fc4
+    je .Lloc_00411fc4                                # 00411fb0
     mov dl, byte ptr [eax + 1]                       # 00411fb2
     cmp dl, byte ptr [ecx + 1]                       # 00411fb5
-    jne . + 0x10                                     # 00411fb8  jne 0x411fc8
+    jne .Lloc_00411fc8                               # 00411fb8
     add eax, 2                                       # 00411fba
     add ecx, 2                                       # 00411fbd
     test dl, dl                                      # 00411fc0
-    jne . - 0x1a                                     # 00411fc2  jne 0x411fa8
+    jne .Lloc_00411fa8                               # 00411fc2
+.globl loc_00411fc4
+loc_00411fc4:
+.Lloc_00411fc4:
     {load} xor eax, eax                              # 00411fc4
-    jmp . + 0x7                                      # 00411fc6  jmp 0x411fcd
+    jmp .Lloc_00411fcd                               # 00411fc6
+.globl loc_00411fc8
+loc_00411fc8:
+.Lloc_00411fc8:
     {load} sbb eax, eax                              # 00411fc8
     or eax, 1                                        # 00411fca
+.globl loc_00411fcd
+loc_00411fcd:
+.Lloc_00411fcd:
     test eax, eax                                    # 00411fcd
-    jne . + 0x96                                     # 00411fcf  jne 0x412065
+    {disp32} jne loc_00412065                        # 00411fcf
     cmp word ptr [ebp - 0x2e], 1                     # 00411fd5
-    jne . + 0x16a                                    # 00411fda  jne 0x412144
+    {disp32} jne loc_00412144                        # 00411fda
     cmp word ptr [ebp - 0x2c], ax                    # 00411fe0
-    jne . + 0x8c                                     # 00411fe4  jne 0x412070
-    push 0x44fa60                                    # 00411fea
+    {disp32} jne loc_00412070                        # 00411fe4
+    push OFFSET FLAT:data_0044fa60                   # 00411fea
     push ebx                                         # 00411fef
-    call . - 0x89e0                                  # 00411ff0  call 0x409610
+    call sc_sprintf                                  # 00411ff0
     lea eax, [ebp - 0xbc4]                           # 00411ff5
     push eax                                         # 00411ffb
     lea eax, [ebp - 0xc44]                           # 00411ffc
@@ -1985,47 +2824,63 @@
     lea eax, [ebp - 0xfc4]                           # 0041202d
     push eax                                         # 00412033
     lea eax, [ebx + 0x400]                           # 00412034
-    push 0x44fb3c                                    # 0041203a
+    push OFFSET FLAT:data_0044fb3c                   # 0041203a
     push eax                                         # 0041203f
-    call . - 0x8a30                                  # 00412040  call 0x409610
+    call sc_sprintf                                  # 00412040
     lea eax, [ebp - 0xac4]                           # 00412045
     push eax                                         # 0041204b
     lea eax, [ebx + 0x800]                           # 0041204c
-    push 0x44fa8c                                    # 00412052
+    push OFFSET FLAT:data_0044fa8c                   # 00412052
     push eax                                         # 00412057
-    call . - 0x8a48                                  # 00412058  call 0x409610
+    call sc_sprintf                                  # 00412058
     add esp, 0x40                                    # 0041205d
-    jmp . + 0x3600                                   # 00412060  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00412060
+.globl loc_00412065
+loc_00412065:
     cmp word ptr [ebp - 0x2e], 1                     # 00412065
-    jne . + 0xda                                     # 0041206a  jne 0x412144
-    mov ecx, 0x44fa58                                # 00412070
+    {disp32} jne loc_00412144                        # 0041206a
+.globl loc_00412070
+loc_00412070:
+    mov ecx, OFFSET FLAT:data_0044fa58               # 00412070
     lea eax, [ebp - 0xac4]                           # 00412075
     {disp8} nop dword ptr [eax + eax]                # 0041207b
+.globl loc_00412080
+loc_00412080:
+.Lloc_00412080:
     mov dl, byte ptr [eax]                           # 00412080
     cmp dl, byte ptr [ecx]                           # 00412082
-    jne . + 0x1c                                     # 00412084  jne 0x4120a0
+    jne .Lloc_004120a0                               # 00412084
     test dl, dl                                      # 00412086
-    je . + 0x14                                      # 00412088  je 0x41209c
+    je .Lloc_0041209c                                # 00412088
     mov dl, byte ptr [eax + 1]                       # 0041208a
     cmp dl, byte ptr [ecx + 1]                       # 0041208d
-    jne . + 0x10                                     # 00412090  jne 0x4120a0
+    jne .Lloc_004120a0                               # 00412090
     add eax, 2                                       # 00412092
     add ecx, 2                                       # 00412095
     test dl, dl                                      # 00412098
-    jne . - 0x1a                                     # 0041209a  jne 0x412080
+    jne .Lloc_00412080                               # 0041209a
+.globl loc_0041209c
+loc_0041209c:
+.Lloc_0041209c:
     {load} xor eax, eax                              # 0041209c
-    jmp . + 0x7                                      # 0041209e  jmp 0x4120a5
+    jmp .Lloc_004120a5                               # 0041209e
+.globl loc_004120a0
+loc_004120a0:
+.Lloc_004120a0:
     {load} sbb eax, eax                              # 004120a0
     or eax, 1                                        # 004120a2
+.globl loc_004120a5
+loc_004120a5:
+.Lloc_004120a5:
     test eax, eax                                    # 004120a5
-    jne . + 0x9d                                     # 004120a7  jne 0x412144
+    {disp32} jne loc_00412144                        # 004120a7
     cmp word ptr [ebp - 0x2c], 1                     # 004120ad
-    jne . + 0x179                                    # 004120b2  jne 0x41222b
+    {disp32} jne loc_0041222b                        # 004120b2
     cmp word ptr [ebp - 0x2a], ax                    # 004120b8
-    jne . + 0x93                                     # 004120bc  jne 0x41214f
-    push 0x44fa60                                    # 004120c2
+    {disp32} jne loc_0041214f                        # 004120bc
+    push OFFSET FLAT:data_0044fa60                   # 004120c2
     push ebx                                         # 004120c7
-    call . - 0x8ab8                                  # 004120c8  call 0x409610
+    call sc_sprintf                                  # 004120c8
     lea eax, [ebp - 0xb44]                           # 004120cd
     push eax                                         # 004120d3
     lea eax, [ebp - 0xbc4]                           # 004120d4
@@ -2047,47 +2902,63 @@
     lea eax, [ebp - 0xfc4]                           # 0041210c
     push eax                                         # 00412112
     lea eax, [ebx + 0x400]                           # 00412113
-    push 0x44fb58                                    # 00412119
+    push OFFSET FLAT:data_0044fb58                   # 00412119
     push eax                                         # 0041211e
-    call . - 0x8b0f                                  # 0041211f  call 0x409610
+    call sc_sprintf                                  # 0041211f
     lea eax, [ebp - 0xa44]                           # 00412124
     push eax                                         # 0041212a
     lea eax, [ebx + 0x800]                           # 0041212b
-    push 0x44fa8c                                    # 00412131
+    push OFFSET FLAT:data_0044fa8c                   # 00412131
     push eax                                         # 00412136
-    call . - 0x8b27                                  # 00412137  call 0x409610
+    call sc_sprintf                                  # 00412137
     add esp, 0x44                                    # 0041213c
-    jmp . + 0x3521                                   # 0041213f  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 0041213f
+.globl loc_00412144
+loc_00412144:
     cmp word ptr [ebp - 0x2c], 1                     # 00412144
-    jne . + 0xe2                                     # 00412149  jne 0x41222b
-    mov ecx, 0x44fa58                                # 0041214f
+    {disp32} jne loc_0041222b                        # 00412149
+.globl loc_0041214f
+loc_0041214f:
+    mov ecx, OFFSET FLAT:data_0044fa58               # 0041214f
     lea eax, [ebp - 0xa44]                           # 00412154
     {disp8} nop word ptr [eax + eax]                 # 0041215a
+.globl loc_00412160
+loc_00412160:
+.Lloc_00412160:
     mov dl, byte ptr [eax]                           # 00412160
     cmp dl, byte ptr [ecx]                           # 00412162
-    jne . + 0x1c                                     # 00412164  jne 0x412180
+    jne .Lloc_00412180                               # 00412164
     test dl, dl                                      # 00412166
-    je . + 0x14                                      # 00412168  je 0x41217c
+    je .Lloc_0041217c                                # 00412168
     mov dl, byte ptr [eax + 1]                       # 0041216a
     cmp dl, byte ptr [ecx + 1]                       # 0041216d
-    jne . + 0x10                                     # 00412170  jne 0x412180
+    jne .Lloc_00412180                               # 00412170
     add eax, 2                                       # 00412172
     add ecx, 2                                       # 00412175
     test dl, dl                                      # 00412178
-    jne . - 0x1a                                     # 0041217a  jne 0x412160
+    jne .Lloc_00412160                               # 0041217a
+.globl loc_0041217c
+loc_0041217c:
+.Lloc_0041217c:
     {load} xor eax, eax                              # 0041217c
-    jmp . + 0x7                                      # 0041217e  jmp 0x412185
+    jmp .Lloc_00412185                               # 0041217e
+.globl loc_00412180
+loc_00412180:
+.Lloc_00412180:
     {load} sbb eax, eax                              # 00412180
     or eax, 1                                        # 00412182
+.globl loc_00412185
+loc_00412185:
+.Lloc_00412185:
     test eax, eax                                    # 00412185
-    jne . + 0xa4                                     # 00412187  jne 0x41222b
+    {disp32} jne loc_0041222b                        # 00412187
     cmp word ptr [ebp - 0x2a], 1                     # 0041218d
-    jne . + 0x16f                                    # 00412192  jne 0x412301
+    {disp32} jne loc_00412301                        # 00412192
     cmp word ptr [ebp - 0x28], ax                    # 00412198
-    jne . + 0x9a                                     # 0041219c  jne 0x412236
-    push 0x44fa60                                    # 004121a2
+    {disp32} jne loc_00412236                        # 0041219c
+    push OFFSET FLAT:data_0044fa60                   # 004121a2
     push ebx                                         # 004121a7
-    call . - 0x8b98                                  # 004121a8  call 0x409610
+    call sc_sprintf                                  # 004121a8
     lea eax, [ebp - 0xac4]                           # 004121ad
     push eax                                         # 004121b3
     lea eax, [ebp - 0xb44]                           # 004121b4
@@ -2111,46 +2982,62 @@
     lea eax, [ebp - 0xfc4]                           # 004121f3
     push eax                                         # 004121f9
     lea eax, [ebx + 0x400]                           # 004121fa
-    push 0x44fb78                                    # 00412200
+    push OFFSET FLAT:data_0044fb78                   # 00412200
     push eax                                         # 00412205
-    call . - 0x8bf6                                  # 00412206  call 0x409610
+    call sc_sprintf                                  # 00412206
     lea eax, [ebp - 0x9c4]                           # 0041220b
     push eax                                         # 00412211
     lea eax, [ebx + 0x800]                           # 00412212
-    push 0x44fa8c                                    # 00412218
+    push OFFSET FLAT:data_0044fa8c                   # 00412218
     push eax                                         # 0041221d
-    call . - 0x8c0e                                  # 0041221e  call 0x409610
+    call sc_sprintf                                  # 0041221e
     add esp, 0x48                                    # 00412223
-    jmp . + 0x343a                                   # 00412226  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00412226
+.globl loc_0041222b
+loc_0041222b:
     cmp word ptr [ebp - 0x2a], 1                     # 0041222b
-    jne . + 0xd1                                     # 00412230  jne 0x412301
-    mov ecx, 0x44fa58                                # 00412236
+    {disp32} jne loc_00412301                        # 00412230
+.globl loc_00412236
+loc_00412236:
+    mov ecx, OFFSET FLAT:data_0044fa58               # 00412236
     lea eax, [ebp - 0x9c4]                           # 0041223b
+.globl loc_00412241
+loc_00412241:
+.Lloc_00412241:
     mov dl, byte ptr [eax]                           # 00412241
     cmp dl, byte ptr [ecx]                           # 00412243
-    jne . + 0x1c                                     # 00412245  jne 0x412261
+    jne .Lloc_00412261                               # 00412245
     test dl, dl                                      # 00412247
-    je . + 0x14                                      # 00412249  je 0x41225d
+    je .Lloc_0041225d                                # 00412249
     mov dl, byte ptr [eax + 1]                       # 0041224b
     cmp dl, byte ptr [ecx + 1]                       # 0041224e
-    jne . + 0x10                                     # 00412251  jne 0x412261
+    jne .Lloc_00412261                               # 00412251
     add eax, 2                                       # 00412253
     add ecx, 2                                       # 00412256
     test dl, dl                                      # 00412259
-    jne . - 0x1a                                     # 0041225b  jne 0x412241
+    jne .Lloc_00412241                               # 0041225b
+.globl loc_0041225d
+loc_0041225d:
+.Lloc_0041225d:
     {load} xor eax, eax                              # 0041225d
-    jmp . + 0x7                                      # 0041225f  jmp 0x412266
+    jmp .Lloc_00412266                               # 0041225f
+.globl loc_00412261
+loc_00412261:
+.Lloc_00412261:
     {load} sbb eax, eax                              # 00412261
     or eax, 1                                        # 00412263
+.globl loc_00412266
+loc_00412266:
+.Lloc_00412266:
     test eax, eax                                    # 00412266
-    jne . + 0x99                                     # 00412268  jne 0x412301
+    {disp32} jne loc_00412301                        # 00412268
     cmp word ptr [ebp - 0x28], 1                     # 0041226e
-    jne . + 0x16b                                    # 00412273  jne 0x4123de
+    {disp32} jne loc_004123de                        # 00412273
     cmp word ptr [ebp - 0x26], ax                    # 00412279
-    jne . + 0x8f                                     # 0041227d  jne 0x41230c
-    push 0x44fa60                                    # 00412283
+    {disp32} jne loc_0041230c                        # 0041227d
+    push OFFSET FLAT:data_0044fa60                   # 00412283
     push ebx                                         # 00412288
-    call . - 0x8c79                                  # 00412289  call 0x409610
+    call sc_sprintf                                  # 00412289
     lea eax, [ebp - 0xa44]                           # 0041228e
     push eax                                         # 00412294
     lea eax, [ebp - 0xac4]                           # 00412295
@@ -2176,41 +3063,57 @@
     lea eax, [ebp - 0xfc4]                           # 004122db
     push eax                                         # 004122e1
     lea eax, [ebx + 0x400]                           # 004122e2
-    push 0x44fb9c                                    # 004122e8
+    push OFFSET FLAT:data_0044fb9c                   # 004122e8
     push eax                                         # 004122ed
-    call . - 0x8cde                                  # 004122ee  call 0x409610
+    call sc_sprintf                                  # 004122ee
     add esp, 0x40                                    # 004122f3
     lea eax, [ebp - 0x944]                           # 004122f6
-    jmp . + 0x3ab                                    # 004122fc  jmp 0x4126a7
+    {disp32} jmp loc_004126a7                        # 004122fc
+.globl loc_00412301
+loc_00412301:
     cmp word ptr [ebp - 0x28], 1                     # 00412301
-    jne . + 0xd8                                     # 00412306  jne 0x4123de
-    mov ecx, 0x44fa58                                # 0041230c
+    {disp32} jne loc_004123de                        # 00412306
+.globl loc_0041230c
+loc_0041230c:
+    mov ecx, OFFSET FLAT:data_0044fa58               # 0041230c
     lea eax, [ebp - 0x944]                           # 00412311
+.globl loc_00412317
+loc_00412317:
+.Lloc_00412317:
     mov dl, byte ptr [eax]                           # 00412317
     cmp dl, byte ptr [ecx]                           # 00412319
-    jne . + 0x1c                                     # 0041231b  jne 0x412337
+    jne .Lloc_00412337                               # 0041231b
     test dl, dl                                      # 0041231d
-    je . + 0x14                                      # 0041231f  je 0x412333
+    je .Lloc_00412333                                # 0041231f
     mov dl, byte ptr [eax + 1]                       # 00412321
     cmp dl, byte ptr [ecx + 1]                       # 00412324
-    jne . + 0x10                                     # 00412327  jne 0x412337
+    jne .Lloc_00412337                               # 00412327
     add eax, 2                                       # 00412329
     add ecx, 2                                       # 0041232c
     test dl, dl                                      # 0041232f
-    jne . - 0x1a                                     # 00412331  jne 0x412317
+    jne .Lloc_00412317                               # 00412331
+.globl loc_00412333
+loc_00412333:
+.Lloc_00412333:
     {load} xor eax, eax                              # 00412333
-    jmp . + 0x7                                      # 00412335  jmp 0x41233c
+    jmp .Lloc_0041233c                               # 00412335
+.globl loc_00412337
+loc_00412337:
+.Lloc_00412337:
     {load} sbb eax, eax                              # 00412337
     or eax, 1                                        # 00412339
+.globl loc_0041233c
+loc_0041233c:
+.Lloc_0041233c:
     test eax, eax                                    # 0041233c
-    jne . + 0xa0                                     # 0041233e  jne 0x4123de
+    {disp32} jne loc_004123de                        # 0041233e
     cmp word ptr [ebp - 0x26], 1                     # 00412344
-    jne . + 0x179                                    # 00412349  jne 0x4124c2
+    {disp32} jne loc_004124c2                        # 00412349
     cmp word ptr [ebp - 0x24], ax                    # 0041234f
-    jne . + 0x96                                     # 00412353  jne 0x4123e9
-    push 0x44fa60                                    # 00412359
+    {disp32} jne loc_004123e9                        # 00412353
+    push OFFSET FLAT:data_0044fa60                   # 00412359
     push ebx                                         # 0041235e
-    call . - 0x8d4f                                  # 0041235f  call 0x409610
+    call sc_sprintf                                  # 0041235f
     lea eax, [ebp - 0x9c4]                           # 00412364
     push eax                                         # 0041236a
     lea eax, [ebp - 0xa44]                           # 0041236b
@@ -2238,41 +3141,57 @@
     lea eax, [ebp - 0xfc4]                           # 004123b8
     push eax                                         # 004123be
     lea eax, [ebx + 0x400]                           # 004123bf
-    push 0x44fbc0                                    # 004123c5
+    push OFFSET FLAT:data_0044fbc0                   # 004123c5
     push eax                                         # 004123ca
-    call . - 0x8dbb                                  # 004123cb  call 0x409610
+    call sc_sprintf                                  # 004123cb
     add esp, 0x44                                    # 004123d0
     lea eax, [ebp - 0x8c4]                           # 004123d3
-    jmp . + 0x2ce                                    # 004123d9  jmp 0x4126a7
+    {disp32} jmp loc_004126a7                        # 004123d9
+.globl loc_004123de
+loc_004123de:
     cmp word ptr [ebp - 0x26], 1                     # 004123de
-    jne . + 0xdf                                     # 004123e3  jne 0x4124c2
-    mov ecx, 0x44fa58                                # 004123e9
+    {disp32} jne loc_004124c2                        # 004123e3
+.globl loc_004123e9
+loc_004123e9:
+    mov ecx, OFFSET FLAT:data_0044fa58               # 004123e9
     lea eax, [ebp - 0x8c4]                           # 004123ee
+.globl loc_004123f4
+loc_004123f4:
+.Lloc_004123f4:
     mov dl, byte ptr [eax]                           # 004123f4
     cmp dl, byte ptr [ecx]                           # 004123f6
-    jne . + 0x1c                                     # 004123f8  jne 0x412414
+    jne .Lloc_00412414                               # 004123f8
     test dl, dl                                      # 004123fa
-    je . + 0x14                                      # 004123fc  je 0x412410
+    je .Lloc_00412410                                # 004123fc
     mov dl, byte ptr [eax + 1]                       # 004123fe
     cmp dl, byte ptr [ecx + 1]                       # 00412401
-    jne . + 0x10                                     # 00412404  jne 0x412414
+    jne .Lloc_00412414                               # 00412404
     add eax, 2                                       # 00412406
     add ecx, 2                                       # 00412409
     test dl, dl                                      # 0041240c
-    jne . - 0x1a                                     # 0041240e  jne 0x4123f4
+    jne .Lloc_004123f4                               # 0041240e
+.globl loc_00412410
+loc_00412410:
+.Lloc_00412410:
     {load} xor eax, eax                              # 00412410
-    jmp . + 0x7                                      # 00412412  jmp 0x412419
+    jmp .Lloc_00412419                               # 00412412
+.globl loc_00412414
+loc_00412414:
+.Lloc_00412414:
     {load} sbb eax, eax                              # 00412414
     or eax, 1                                        # 00412416
+.globl loc_00412419
+loc_00412419:
+.Lloc_00412419:
     test eax, eax                                    # 00412419
-    jne . + 0xa7                                     # 0041241b  jne 0x4124c2
+    {disp32} jne loc_004124c2                        # 0041241b
     cmp word ptr [ebp - 0x24], 1                     # 00412421
-    jne . + 0x18b                                    # 00412426  jne 0x4125b1
+    {disp32} jne loc_004125b1                        # 00412426
     cmp word ptr [ebp - 0x22], ax                    # 0041242c
-    jne . + 0x9d                                     # 00412430  jne 0x4124cd
-    push 0x44fa60                                    # 00412436
+    {disp32} jne loc_004124cd                        # 00412430
+    push OFFSET FLAT:data_0044fa60                   # 00412436
     push ebx                                         # 0041243b
-    call . - 0x8e2c                                  # 0041243c  call 0x409610
+    call sc_sprintf                                  # 0041243c
     lea eax, [ebp - 0x944]                           # 00412441
     push eax                                         # 00412447
     lea eax, [ebp - 0x9c4]                           # 00412448
@@ -2302,42 +3221,58 @@
     lea eax, [ebp - 0xfc4]                           # 0041249c
     push eax                                         # 004124a2
     lea eax, [ebx + 0x400]                           # 004124a3
-    push 0x44fbe8                                    # 004124a9
+    push OFFSET FLAT:data_0044fbe8                   # 004124a9
     push eax                                         # 004124ae
-    call . - 0x8e9f                                  # 004124af  call 0x409610
+    call sc_sprintf                                  # 004124af
     add esp, 0x48                                    # 004124b4
     lea eax, [ebp - 0x844]                           # 004124b7
-    jmp . + 0x1ea                                    # 004124bd  jmp 0x4126a7
+    {disp32} jmp loc_004126a7                        # 004124bd
+.globl loc_004124c2
+loc_004124c2:
     cmp word ptr [ebp - 0x24], 1                     # 004124c2
-    jne . + 0xea                                     # 004124c7  jne 0x4125b1
-    mov ecx, 0x44fa58                                # 004124cd
+    {disp32} jne loc_004125b1                        # 004124c7
+.globl loc_004124cd
+loc_004124cd:
+    mov ecx, OFFSET FLAT:data_0044fa58               # 004124cd
     lea eax, [ebp - 0x844]                           # 004124d2
+.globl loc_004124d8
+loc_004124d8:
+.Lloc_004124d8:
     mov dl, byte ptr [eax]                           # 004124d8
     cmp dl, byte ptr [ecx]                           # 004124da
-    jne . + 0x1c                                     # 004124dc  jne 0x4124f8
+    jne .Lloc_004124f8                               # 004124dc
     test dl, dl                                      # 004124de
-    je . + 0x14                                      # 004124e0  je 0x4124f4
+    je .Lloc_004124f4                                # 004124e0
     mov dl, byte ptr [eax + 1]                       # 004124e2
     cmp dl, byte ptr [ecx + 1]                       # 004124e5
-    jne . + 0x10                                     # 004124e8  jne 0x4124f8
+    jne .Lloc_004124f8                               # 004124e8
     add eax, 2                                       # 004124ea
     add ecx, 2                                       # 004124ed
     test dl, dl                                      # 004124f0
-    jne . - 0x1a                                     # 004124f2  jne 0x4124d8
+    jne .Lloc_004124d8                               # 004124f2
+.globl loc_004124f4
+loc_004124f4:
+.Lloc_004124f4:
     {load} xor eax, eax                              # 004124f4
-    jmp . + 0x7                                      # 004124f6  jmp 0x4124fd
+    jmp .Lloc_004124fd                               # 004124f6
+.globl loc_004124f8
+loc_004124f8:
+.Lloc_004124f8:
     {load} sbb eax, eax                              # 004124f8
     or eax, 1                                        # 004124fa
+.globl loc_004124fd
+loc_004124fd:
+.Lloc_004124fd:
     test eax, eax                                    # 004124fd
-    jne . + 0xb2                                     # 004124ff  jne 0x4125b1
+    {disp32} jne loc_004125b1                        # 004124ff
     mov ax, word ptr [ebp - 0x22]                    # 00412505
     cmp ax, 1                                        # 00412509
-    jne . + 0x1b8                                    # 0041250d  jne 0x4126c5
+    {disp32} jne loc_004126c5                        # 0041250d
     cmp word ptr [ebp - 0x20], 0                     # 00412513
-    jne . + 0xa7                                     # 00412518  jne 0x4125bf
-    push 0x44fa60                                    # 0041251e
+    {disp32} jne loc_004125bf                        # 00412518
+    push OFFSET FLAT:data_0044fa60                   # 0041251e
     push ebx                                         # 00412523
-    call . - 0x8f14                                  # 00412524  call 0x409610
+    call sc_sprintf                                  # 00412524
     lea eax, [ebp - 0x8c4]                           # 00412529
     push eax                                         # 0041252f
     lea eax, [ebp - 0x944]                           # 00412530
@@ -2369,43 +3304,59 @@
     lea eax, [ebp - 0xfc4]                           # 0041258b
     push eax                                         # 00412591
     lea eax, [ebx + 0x400]                           # 00412592
-    push 0x44fc14                                    # 00412598
+    push OFFSET FLAT:data_0044fc14                   # 00412598
     push eax                                         # 0041259d
-    call . - 0x8f8e                                  # 0041259e  call 0x409610
+    call sc_sprintf                                  # 0041259e
     add esp, 0x4c                                    # 004125a3
     lea eax, [ebp - 0x7c4]                           # 004125a6
-    jmp . + 0xfb                                     # 004125ac  jmp 0x4126a7
+    {disp32} jmp loc_004126a7                        # 004125ac
+.globl loc_004125b1
+loc_004125b1:
     mov ax, word ptr [ebp - 0x22]                    # 004125b1
     cmp ax, 1                                        # 004125b5
-    jne . + 0x10c                                    # 004125b9  jne 0x4126c5
-    mov ecx, 0x44fa58                                # 004125bf
+    {disp32} jne loc_004126c5                        # 004125b9
+.globl loc_004125bf
+loc_004125bf:
+    mov ecx, OFFSET FLAT:data_0044fa58               # 004125bf
     lea eax, [ebp - 0x7c4]                           # 004125c4
     {disp8} nop word ptr [eax + eax]                 # 004125ca
+.globl loc_004125d0
+loc_004125d0:
+.Lloc_004125d0:
     mov dl, byte ptr [eax]                           # 004125d0
     cmp dl, byte ptr [ecx]                           # 004125d2
-    jne . + 0x1c                                     # 004125d4  jne 0x4125f0
+    jne .Lloc_004125f0                               # 004125d4
     test dl, dl                                      # 004125d6
-    je . + 0x14                                      # 004125d8  je 0x4125ec
+    je .Lloc_004125ec                                # 004125d8
     mov dl, byte ptr [eax + 1]                       # 004125da
     cmp dl, byte ptr [ecx + 1]                       # 004125dd
-    jne . + 0x10                                     # 004125e0  jne 0x4125f0
+    jne .Lloc_004125f0                               # 004125e0
     add eax, 2                                       # 004125e2
     add ecx, 2                                       # 004125e5
     test dl, dl                                      # 004125e8
-    jne . - 0x1a                                     # 004125ea  jne 0x4125d0
+    jne .Lloc_004125d0                               # 004125ea
+.globl loc_004125ec
+loc_004125ec:
+.Lloc_004125ec:
     {load} xor eax, eax                              # 004125ec
-    jmp . + 0x7                                      # 004125ee  jmp 0x4125f5
+    jmp .Lloc_004125f5                               # 004125ee
+.globl loc_004125f0
+loc_004125f0:
+.Lloc_004125f0:
     {load} sbb eax, eax                              # 004125f0
     or eax, 1                                        # 004125f2
+.globl loc_004125f5
+loc_004125f5:
+.Lloc_004125f5:
     test eax, eax                                    # 004125f5
-    jne . + 0xca                                     # 004125f7  jne 0x4126c1
+    {disp32} jne loc_004126c1                        # 004125f7
     cmp word ptr [ebp - 0x20], 1                     # 004125fd
-    jne . + 0xbf                                     # 00412602  jne 0x4126c1
+    {disp32} jne loc_004126c1                        # 00412602
     cmp word ptr [ebp - 0x1e], ax                    # 00412608
-    jne . + 0xb5                                     # 0041260c  jne 0x4126c1
-    push 0x44fa60                                    # 00412612
+    {disp32} jne loc_004126c1                        # 0041260c
+    push OFFSET FLAT:data_0044fa60                   # 00412612
     push ebx                                         # 00412617
-    call . - 0x9008                                  # 00412618  call 0x409610
+    call sc_sprintf                                  # 00412618
     lea eax, [ebp - 0x844]                           # 0041261d
     push eax                                         # 00412623
     lea eax, [ebp - 0x8c4]                           # 00412624
@@ -2439,138 +3390,177 @@
     lea eax, [ebp - 0xfc4]                           # 00412686
     push eax                                         # 0041268c
     lea eax, [ebx + 0x400]                           # 0041268d
-    push 0x44fc44                                    # 00412693
+    push OFFSET FLAT:data_0044fc44                   # 00412693
     push eax                                         # 00412698
-    call . - 0x9089                                  # 00412699  call 0x409610
+    call sc_sprintf                                  # 00412699
     add esp, 0x50                                    # 0041269e
     lea eax, [ebp - 0x744]                           # 004126a1
+.globl loc_004126a7
+loc_004126a7:
     push eax                                         # 004126a7
     lea eax, [ebx + 0x800]                           # 004126a8
-    push 0x44fa8c                                    # 004126ae
+    push OFFSET FLAT:data_0044fa8c                   # 004126ae
     push eax                                         # 004126b3
-    call . - 0x90a4                                  # 004126b4  call 0x409610
+    call sc_sprintf                                  # 004126b4
     add esp, 0xc                                     # 004126b9
-    jmp . + 0x2fa4                                   # 004126bc  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 004126bc
+.globl loc_004126c1
+loc_004126c1:
     mov ax, word ptr [ebp - 0x22]                    # 004126c1
+.globl loc_004126c5
+loc_004126c5:
     mov cx, word ptr [ebp - 0x40]                    # 004126c5
     cmp cx, 0xe                                      # 004126c9
-    jne . + 0x41                                     # 004126cd  jne 0x41270e
+    jne .Lloc_0041270e                               # 004126cd
     mov cx, word ptr [ebp - 0x3c]                    # 004126cf
     test cx, cx                                      # 004126d3
-    jne . + 0x164                                    # 004126d6  jne 0x41283a
-    push 0x44fc74                                    # 004126dc
+    {disp32} jne loc_0041283a                        # 004126d6
+    push OFFSET FLAT:data_0044fc74                   # 004126dc
     push ebx                                         # 004126e1
-    call . - 0x90d2                                  # 004126e2  call 0x409610
+    call sc_sprintf                                  # 004126e2
     lea eax, [ebp - 0xec4]                           # 004126e7
     push eax                                         # 004126ed
     lea eax, [ebp - 0xfc4]                           # 004126ee
     push eax                                         # 004126f4
     lea eax, [ebx + 0x400]                           # 004126f5
-    push 0x44fa68                                    # 004126fb
+    push OFFSET FLAT:data_0044fa68                   # 004126fb
     push eax                                         # 00412700
-    call . - 0x90f1                                  # 00412701  call 0x409610
+    call sc_sprintf                                  # 00412701
     add esp, 0x18                                    # 00412706
-    jmp . + 0x2f57                                   # 00412709  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00412709
+.globl loc_0041270e
+loc_0041270e:
+.Lloc_0041270e:
     cmp cx, 0x10                                     # 0041270e
-    jne . + 0x29                                     # 00412712  jne 0x41273b
+    jne .Lloc_0041273b                               # 00412712
     mov cx, word ptr [ebp - 0x3c]                    # 00412714
     test cx, cx                                      # 00412718
-    jne . + 0x11f                                    # 0041271b  jne 0x41283a
-    push 0x44fc74                                    # 00412721
+    {disp32} jne loc_0041283a                        # 0041271b
+    push OFFSET FLAT:data_0044fc74                   # 00412721
+.globl loc_00412726
+loc_00412726:
     push ebx                                         # 00412726
-    call . - 0x9117                                  # 00412727  call 0x409610
+    call sc_sprintf                                  # 00412727
     lea eax, [ebp - 0xec4]                           # 0041272c
     push eax                                         # 00412732
     lea eax, [ebp - 0xfc4]                           # 00412733
-    jmp . + 0x72                                     # 00412739  jmp 0x4127ab
+    jmp .Lloc_004127ab                               # 00412739
+.globl loc_0041273b
+loc_0041273b:
+.Lloc_0041273b:
     cmp cx, 0xd                                      # 0041273b
-    jne . + 0x41                                     # 0041273f  jne 0x412780
+    jne .Lloc_00412780                               # 0041273f
     mov cx, word ptr [ebp - 0x3c]                    # 00412741
     test cx, cx                                      # 00412745
-    jne . + 0xf2                                     # 00412748  jne 0x41283a
-    push 0x44fc74                                    # 0041274e
+    {disp32} jne loc_0041283a                        # 00412748
+    push OFFSET FLAT:data_0044fc74                   # 0041274e
     push ebx                                         # 00412753
-    call . - 0x9144                                  # 00412754  call 0x409610
+    call sc_sprintf                                  # 00412754
     lea eax, [ebp - 0xfc4]                           # 00412759
     push eax                                         # 0041275f
     lea eax, [ebp - 0xec4]                           # 00412760
     push eax                                         # 00412766
     lea eax, [ebx + 0x400]                           # 00412767
-    push 0x44fa68                                    # 0041276d
+    push OFFSET FLAT:data_0044fa68                   # 0041276d
     push eax                                         # 00412772
-    call . - 0x9163                                  # 00412773  call 0x409610
+    call sc_sprintf                                  # 00412773
     add esp, 0x18                                    # 00412778
-    jmp . + 0x2ee5                                   # 0041277b  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 0041277b
+.globl loc_00412780
+loc_00412780:
+.Lloc_00412780:
     cmp cx, 0xf                                      # 00412780
-    jne . + 0x41                                     # 00412784  jne 0x4127c5
+    jne .Lloc_004127c5                               # 00412784
     mov cx, word ptr [ebp - 0x3c]                    # 00412786
     test cx, cx                                      # 0041278a
-    jne . + 0xad                                     # 0041278d  jne 0x41283a
-    push 0x44fc74                                    # 00412793
+    {disp32} jne loc_0041283a                        # 0041278d
+    push OFFSET FLAT:data_0044fc74                   # 00412793
+.globl loc_00412798
+loc_00412798:
     push ebx                                         # 00412798
-    call . - 0x9189                                  # 00412799  call 0x409610
+    call sc_sprintf                                  # 00412799
     lea eax, [ebp - 0xfc4]                           # 0041279e
     push eax                                         # 004127a4
     lea eax, [ebp - 0xec4]                           # 004127a5
+.globl loc_004127ab
+loc_004127ab:
+.Lloc_004127ab:
     push eax                                         # 004127ab
     lea eax, [ebx + 0x400]                           # 004127ac
-    push 0x44fa9c                                    # 004127b2
+    push OFFSET FLAT:data_0044fa9c                   # 004127b2
     push eax                                         # 004127b7
-    call . - 0x91a8                                  # 004127b8  call 0x409610
+    call sc_sprintf                                  # 004127b8
     add esp, 0x18                                    # 004127bd
-    jmp . + 0x2ea0                                   # 004127c0  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 004127c0
+.globl loc_004127c5
+loc_004127c5:
+.Lloc_004127c5:
     cmp cx, 6                                        # 004127c5
-    jne . + 0x3d                                     # 004127c9  jne 0x412806
+    jne .Lloc_00412806                               # 004127c9
     mov cx, word ptr [ebp - 0x3c]                    # 004127cb
     test cx, cx                                      # 004127cf
-    jne . + 0x68                                     # 004127d2  jne 0x41283a
-    push 0x44fc74                                    # 004127d4
+    jne .Lloc_0041283a                               # 004127d2
+    push OFFSET FLAT:data_0044fc74                   # 004127d4
     push ebx                                         # 004127d9
-    call . - 0x91ca                                  # 004127da  call 0x409610
+    call sc_sprintf                                  # 004127da
     lea eax, [ebp - 0xec4]                           # 004127df
     push eax                                         # 004127e5
     lea eax, [ebp - 0xfc4]                           # 004127e6
     push eax                                         # 004127ec
     lea eax, [ebx + 0x400]                           # 004127ed
-    push 0x44f8c4                                    # 004127f3
+    push OFFSET FLAT:data_0044f8c4                   # 004127f3
     push eax                                         # 004127f8
-    call . - 0x91e9                                  # 004127f9  call 0x409610
+    call sc_sprintf                                  # 004127f9
     add esp, 0x18                                    # 004127fe
-    jmp . + 0x2e5f                                   # 00412801  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00412801
+.globl loc_00412806
+loc_00412806:
+.Lloc_00412806:
     test cx, cx                                      # 00412806
-    jne . + 0x2d                                     # 00412809  jne 0x412836
-    push 0x44fc74                                    # 0041280b
+    jne .Lloc_00412836                               # 00412809
+    push OFFSET FLAT:data_0044fc74                   # 0041280b
+.globl loc_00412810
+loc_00412810:
     push ebx                                         # 00412810
-    call . - 0x9201                                  # 00412811  call 0x409610
+    call sc_sprintf                                  # 00412811
     lea eax, [ebp - 0xfc4]                           # 00412816
     push eax                                         # 0041281c
     lea eax, [ebx + 0x400]                           # 0041281d
-    push 0x4445ac                                    # 00412823
+    push OFFSET FLAT:data_004445ac                   # 00412823
     push eax                                         # 00412828
-    call . - 0x9219                                  # 00412829  call 0x409610
+    call sc_sprintf                                  # 00412829
     add esp, 0x14                                    # 0041282e
-    jmp . + 0x2e2f                                   # 00412831  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00412831
+.globl loc_00412836
+loc_00412836:
+.Lloc_00412836:
     mov cx, word ptr [ebp - 0x3c]                    # 00412836
+.globl loc_0041283a
+loc_0041283a:
+.Lloc_0041283a:
     cmp word ptr [ebp - 0x3e], 0                     # 0041283a
-    jne . + 0x34                                     # 0041283f  jne 0x412873
-    push 0x44fc74                                    # 00412841
+    jne .Lloc_00412873                               # 0041283f
+    push OFFSET FLAT:data_0044fc74                   # 00412841
     push ebx                                         # 00412846
-    call . - 0x9237                                  # 00412847  call 0x409610
+    call sc_sprintf                                  # 00412847
     lea eax, [ebp - 0xf44]                           # 0041284c
     push eax                                         # 00412852
     lea eax, [ebp - 0xfc4]                           # 00412853
     push eax                                         # 00412859
     lea eax, [ebx + 0x400]                           # 0041285a
-    push 0x44fac8                                    # 00412860
+    push OFFSET FLAT:data_0044fac8                   # 00412860
     push eax                                         # 00412865
-    call . - 0x9256                                  # 00412866  call 0x409610
+    call sc_sprintf                                  # 00412866
     add esp, 0x18                                    # 0041286b
-    jmp . + 0x2df2                                   # 0041286e  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 0041286e
+.globl loc_00412873
+loc_00412873:
+.Lloc_00412873:
     test cx, cx                                      # 00412873
-    jne . + 0x3b                                     # 00412876  jne 0x4128b1
-    push 0x44fc74                                    # 00412878
+    jne .Lloc_004128b1                               # 00412876
+    push OFFSET FLAT:data_0044fc74                   # 00412878
     push ebx                                         # 0041287d
-    call . - 0x926e                                  # 0041287e  call 0x409610
+    call sc_sprintf                                  # 0041287e
     lea eax, [ebp - 0xec4]                           # 00412883
     push eax                                         # 00412889
     lea eax, [ebp - 0xf44]                           # 0041288a
@@ -2578,16 +3568,19 @@
     lea eax, [ebp - 0xfc4]                           # 00412891
     push eax                                         # 00412897
     lea eax, [ebx + 0x400]                           # 00412898
-    push 0x44fad0                                    # 0041289e
+    push OFFSET FLAT:data_0044fad0                   # 0041289e
     push eax                                         # 004128a3
-    call . - 0x9294                                  # 004128a4  call 0x409610
+    call sc_sprintf                                  # 004128a4
     add esp, 0x1c                                    # 004128a9
-    jmp . + 0x2db4                                   # 004128ac  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 004128ac
+.globl loc_004128b1
+loc_004128b1:
+.Lloc_004128b1:
     cmp word ptr [ebp - 0x3a], 0                     # 004128b1
-    jne . + 0x42                                     # 004128b6  jne 0x4128f8
-    push 0x44fc74                                    # 004128b8
+    jne .Lloc_004128f8                               # 004128b6
+    push OFFSET FLAT:data_0044fc74                   # 004128b8
     push ebx                                         # 004128bd
-    call . - 0x92ae                                  # 004128be  call 0x409610
+    call sc_sprintf                                  # 004128be
     lea eax, [ebp - 0xe44]                           # 004128c3
     push eax                                         # 004128c9
     lea eax, [ebp - 0xec4]                           # 004128ca
@@ -2597,16 +3590,19 @@
     lea eax, [ebp - 0xfc4]                           # 004128d8
     push eax                                         # 004128de
     lea eax, [ebx + 0x400]                           # 004128df
-    push 0x44fadc                                    # 004128e5
+    push OFFSET FLAT:data_0044fadc                   # 004128e5
     push eax                                         # 004128ea
-    call . - 0x92db                                  # 004128eb  call 0x409610
+    call sc_sprintf                                  # 004128eb
     add esp, 0x20                                    # 004128f0
-    jmp . + 0x2d6d                                   # 004128f3  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 004128f3
+.globl loc_004128f8
+loc_004128f8:
+.Lloc_004128f8:
     test si, si                                      # 004128f8
-    jne . + 0x49                                     # 004128fb  jne 0x412944
-    push 0x44fc74                                    # 004128fd
+    jne .Lloc_00412944                               # 004128fb
+    push OFFSET FLAT:data_0044fc74                   # 004128fd
     push ebx                                         # 00412902
-    call . - 0x92f3                                  # 00412903  call 0x409610
+    call sc_sprintf                                  # 00412903
     lea eax, [ebp - 0xdc4]                           # 00412908
     push eax                                         # 0041290e
     lea eax, [ebp - 0xe44]                           # 0041290f
@@ -2618,16 +3614,19 @@
     lea eax, [ebp - 0xfc4]                           # 00412924
     push eax                                         # 0041292a
     lea eax, [ebx + 0x400]                           # 0041292b
-    push 0x44fae8                                    # 00412931
+    push OFFSET FLAT:data_0044fae8                   # 00412931
     push eax                                         # 00412936
-    call . - 0x9327                                  # 00412937  call 0x409610
+    call sc_sprintf                                  # 00412937
     add esp, 0x24                                    # 0041293c
-    jmp . + 0x2d21                                   # 0041293f  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 0041293f
+.globl loc_00412944
+loc_00412944:
+.Lloc_00412944:
     test di, di                                      # 00412944
-    jne . + 0x50                                     # 00412947  jne 0x412997
-    push 0x44fc74                                    # 00412949
+    jne .Lloc_00412997                               # 00412947
+    push OFFSET FLAT:data_0044fc74                   # 00412949
     push ebx                                         # 0041294e
-    call . - 0x933f                                  # 0041294f  call 0x409610
+    call sc_sprintf                                  # 0041294f
     lea eax, [ebp - 0xd44]                           # 00412954
     push eax                                         # 0041295a
     lea eax, [ebp - 0xdc4]                           # 0041295b
@@ -2641,16 +3640,19 @@
     lea eax, [ebp - 0xfc4]                           # 00412977
     push eax                                         # 0041297d
     lea eax, [ebx + 0x400]                           # 0041297e
-    push 0x44faf8                                    # 00412984
+    push OFFSET FLAT:data_0044faf8                   # 00412984
     push eax                                         # 00412989
-    call . - 0x937a                                  # 0041298a  call 0x409610
+    call sc_sprintf                                  # 0041298a
     add esp, 0x28                                    # 0041298f
-    jmp . + 0x2cce                                   # 00412992  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00412992
+.globl loc_00412997
+loc_00412997:
+.Lloc_00412997:
     cmp word ptr [ebp - 0x34], 0                     # 00412997
-    jne . + 0x57                                     # 0041299c  jne 0x4129f3
-    push 0x44fc74                                    # 0041299e
+    jne .Lloc_004129f3                               # 0041299c
+    push OFFSET FLAT:data_0044fc74                   # 0041299e
     push ebx                                         # 004129a3
-    call . - 0x9394                                  # 004129a4  call 0x409610
+    call sc_sprintf                                  # 004129a4
     lea eax, [ebp - 0xcc4]                           # 004129a9
     push eax                                         # 004129af
     lea eax, [ebp - 0xd44]                           # 004129b0
@@ -2666,16 +3668,19 @@
     lea eax, [ebp - 0xfc4]                           # 004129d3
     push eax                                         # 004129d9
     lea eax, [ebx + 0x400]                           # 004129da
-    push 0x44fb0c                                    # 004129e0
+    push OFFSET FLAT:data_0044fb0c                   # 004129e0
     push eax                                         # 004129e5
-    call . - 0x93d6                                  # 004129e6  call 0x409610
+    call sc_sprintf                                  # 004129e6
     add esp, 0x2c                                    # 004129eb
-    jmp . + 0x2c72                                   # 004129ee  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 004129ee
+.globl loc_004129f3
+loc_004129f3:
+.Lloc_004129f3:
     cmp word ptr [ebp - 0x32], 0                     # 004129f3
-    jne . + 0x5e                                     # 004129f8  jne 0x412a56
-    push 0x44fc74                                    # 004129fa
+    jne .Lloc_00412a56                               # 004129f8
+    push OFFSET FLAT:data_0044fc74                   # 004129fa
     push ebx                                         # 004129ff
-    call . - 0x93f0                                  # 00412a00  call 0x409610
+    call sc_sprintf                                  # 00412a00
     lea eax, [ebp - 0xc44]                           # 00412a05
     push eax                                         # 00412a0b
     lea eax, [ebp - 0xcc4]                           # 00412a0c
@@ -2693,16 +3698,19 @@
     lea eax, [ebp - 0xfc4]                           # 00412a36
     push eax                                         # 00412a3c
     lea eax, [ebx + 0x400]                           # 00412a3d
-    push 0x44fb24                                    # 00412a43
+    push OFFSET FLAT:data_0044fb24                   # 00412a43
     push eax                                         # 00412a48
-    call . - 0x9439                                  # 00412a49  call 0x409610
+    call sc_sprintf                                  # 00412a49
     add esp, 0x30                                    # 00412a4e
-    jmp . + 0x2c0f                                   # 00412a51  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00412a51
+.globl loc_00412a56
+loc_00412a56:
+.Lloc_00412a56:
     cmp word ptr [ebp - 0x30], 0                     # 00412a56
-    jne . + 0x65                                     # 00412a5b  jne 0x412ac0
-    push 0x44fc74                                    # 00412a5d
+    jne .Lloc_00412ac0                               # 00412a5b
+    push OFFSET FLAT:data_0044fc74                   # 00412a5d
     push ebx                                         # 00412a62
-    call . - 0x9453                                  # 00412a63  call 0x409610
+    call sc_sprintf                                  # 00412a63
     lea eax, [ebp - 0xbc4]                           # 00412a68
     push eax                                         # 00412a6e
     lea eax, [ebp - 0xc44]                           # 00412a6f
@@ -2722,16 +3730,19 @@
     lea eax, [ebp - 0xfc4]                           # 00412aa0
     push eax                                         # 00412aa6
     lea eax, [ebx + 0x400]                           # 00412aa7
-    push 0x44fb3c                                    # 00412aad
+    push OFFSET FLAT:data_0044fb3c                   # 00412aad
     push eax                                         # 00412ab2
-    call . - 0x94a3                                  # 00412ab3  call 0x409610
+    call sc_sprintf                                  # 00412ab3
     add esp, 0x34                                    # 00412ab8
-    jmp . + 0x2ba5                                   # 00412abb  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00412abb
+.globl loc_00412ac0
+loc_00412ac0:
+.Lloc_00412ac0:
     cmp word ptr [ebp - 0x2e], 0                     # 00412ac0
-    jne . + 0x6c                                     # 00412ac5  jne 0x412b31
-    push 0x44fc74                                    # 00412ac7
+    jne .Lloc_00412b31                               # 00412ac5
+    push OFFSET FLAT:data_0044fc74                   # 00412ac7
     push ebx                                         # 00412acc
-    call . - 0x94bd                                  # 00412acd  call 0x409610
+    call sc_sprintf                                  # 00412acd
     lea eax, [ebp - 0xb44]                           # 00412ad2
     push eax                                         # 00412ad8
     lea eax, [ebp - 0xbc4]                           # 00412ad9
@@ -2753,16 +3764,19 @@
     lea eax, [ebp - 0xfc4]                           # 00412b11
     push eax                                         # 00412b17
     lea eax, [ebx + 0x400]                           # 00412b18
-    push 0x44fb58                                    # 00412b1e
+    push OFFSET FLAT:data_0044fb58                   # 00412b1e
     push eax                                         # 00412b23
-    call . - 0x9514                                  # 00412b24  call 0x409610
+    call sc_sprintf                                  # 00412b24
     add esp, 0x38                                    # 00412b29
-    jmp . + 0x2b34                                   # 00412b2c  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00412b2c
+.globl loc_00412b31
+loc_00412b31:
+.Lloc_00412b31:
     cmp word ptr [ebp - 0x2c], 0                     # 00412b31
-    jne . + 0x73                                     # 00412b36  jne 0x412ba9
-    push 0x44fc74                                    # 00412b38
+    jne .Lloc_00412ba9                               # 00412b36
+    push OFFSET FLAT:data_0044fc74                   # 00412b38
     push ebx                                         # 00412b3d
-    call . - 0x952e                                  # 00412b3e  call 0x409610
+    call sc_sprintf                                  # 00412b3e
     lea eax, [ebp - 0xac4]                           # 00412b43
     push eax                                         # 00412b49
     lea eax, [ebp - 0xb44]                           # 00412b4a
@@ -2786,16 +3800,19 @@
     lea eax, [ebp - 0xfc4]                           # 00412b89
     push eax                                         # 00412b8f
     lea eax, [ebx + 0x400]                           # 00412b90
-    push 0x44fb78                                    # 00412b96
+    push OFFSET FLAT:data_0044fb78                   # 00412b96
     push eax                                         # 00412b9b
-    call . - 0x958c                                  # 00412b9c  call 0x409610
+    call sc_sprintf                                  # 00412b9c
     add esp, 0x3c                                    # 00412ba1
-    jmp . + 0x2abc                                   # 00412ba4  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00412ba4
+.globl loc_00412ba9
+loc_00412ba9:
+.Lloc_00412ba9:
     cmp word ptr [ebp - 0x2a], 0                     # 00412ba9
-    jne . + 0x7a                                     # 00412bae  jne 0x412c28
-    push 0x44fc74                                    # 00412bb0
+    jne .Lloc_00412c28                               # 00412bae
+    push OFFSET FLAT:data_0044fc74                   # 00412bb0
     push ebx                                         # 00412bb5
-    call . - 0x95a6                                  # 00412bb6  call 0x409610
+    call sc_sprintf                                  # 00412bb6
     lea eax, [ebp - 0xa44]                           # 00412bbb
     push eax                                         # 00412bc1
     lea eax, [ebp - 0xac4]                           # 00412bc2
@@ -2821,16 +3838,19 @@
     lea eax, [ebp - 0xfc4]                           # 00412c08
     push eax                                         # 00412c0e
     lea eax, [ebx + 0x400]                           # 00412c0f
-    push 0x44fb9c                                    # 00412c15
+    push OFFSET FLAT:data_0044fb9c                   # 00412c15
     push eax                                         # 00412c1a
-    call . - 0x960b                                  # 00412c1b  call 0x409610
+    call sc_sprintf                                  # 00412c1b
     add esp, 0x40                                    # 00412c20
-    jmp . + 0x2a3d                                   # 00412c23  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00412c23
+.globl loc_00412c28
+loc_00412c28:
+.Lloc_00412c28:
     cmp word ptr [ebp - 0x28], 0                     # 00412c28
-    jne . + 0x81                                     # 00412c2d  jne 0x412cae
-    push 0x44fc74                                    # 00412c2f
+    jne .Lloc_00412cae                               # 00412c2d
+    push OFFSET FLAT:data_0044fc74                   # 00412c2f
     push ebx                                         # 00412c34
-    call . - 0x9625                                  # 00412c35  call 0x409610
+    call sc_sprintf                                  # 00412c35
     lea eax, [ebp - 0x9c4]                           # 00412c3a
     push eax                                         # 00412c40
     lea eax, [ebp - 0xa44]                           # 00412c41
@@ -2858,16 +3878,19 @@
     lea eax, [ebp - 0xfc4]                           # 00412c8e
     push eax                                         # 00412c94
     lea eax, [ebx + 0x400]                           # 00412c95
-    push 0x44fbc0                                    # 00412c9b
+    push OFFSET FLAT:data_0044fbc0                   # 00412c9b
     push eax                                         # 00412ca0
-    call . - 0x9691                                  # 00412ca1  call 0x409610
+    call sc_sprintf                                  # 00412ca1
     add esp, 0x44                                    # 00412ca6
-    jmp . + 0x29b7                                   # 00412ca9  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00412ca9
+.globl loc_00412cae
+loc_00412cae:
+.Lloc_00412cae:
     cmp word ptr [ebp - 0x26], 0                     # 00412cae
-    jne . + 0x8c                                     # 00412cb3  jne 0x412d3f
-    push 0x44fc74                                    # 00412cb9
+    {disp32} jne loc_00412d3f                        # 00412cb3
+    push OFFSET FLAT:data_0044fc74                   # 00412cb9
     push ebx                                         # 00412cbe
-    call . - 0x96af                                  # 00412cbf  call 0x409610
+    call sc_sprintf                                  # 00412cbf
     lea eax, [ebp - 0x944]                           # 00412cc4
     push eax                                         # 00412cca
     lea eax, [ebp - 0x9c4]                           # 00412ccb
@@ -2897,16 +3920,18 @@
     lea eax, [ebp - 0xfc4]                           # 00412d1f
     push eax                                         # 00412d25
     lea eax, [ebx + 0x400]                           # 00412d26
-    push 0x44fbe8                                    # 00412d2c
+    push OFFSET FLAT:data_0044fbe8                   # 00412d2c
     push eax                                         # 00412d31
-    call . - 0x9722                                  # 00412d32  call 0x409610
+    call sc_sprintf                                  # 00412d32
     add esp, 0x48                                    # 00412d37
-    jmp . + 0x2926                                   # 00412d3a  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00412d3a
+.globl loc_00412d3f
+loc_00412d3f:
     cmp word ptr [ebp - 0x24], 0                     # 00412d3f
-    jne . + 0x93                                     # 00412d44  jne 0x412dd7
-    push 0x44fc74                                    # 00412d4a
+    {disp32} jne loc_00412dd7                        # 00412d44
+    push OFFSET FLAT:data_0044fc74                   # 00412d4a
     push ebx                                         # 00412d4f
-    call . - 0x9740                                  # 00412d50  call 0x409610
+    call sc_sprintf                                  # 00412d50
     lea eax, [ebp - 0x8c4]                           # 00412d55
     push eax                                         # 00412d5b
     lea eax, [ebp - 0x944]                           # 00412d5c
@@ -2938,16 +3963,18 @@
     lea eax, [ebp - 0xfc4]                           # 00412db7
     push eax                                         # 00412dbd
     lea eax, [ebx + 0x400]                           # 00412dbe
-    push 0x44fc14                                    # 00412dc4
+    push OFFSET FLAT:data_0044fc14                   # 00412dc4
     push eax                                         # 00412dc9
-    call . - 0x97ba                                  # 00412dca  call 0x409610
+    call sc_sprintf                                  # 00412dca
     add esp, 0x4c                                    # 00412dcf
-    jmp . + 0x288e                                   # 00412dd2  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00412dd2
+.globl loc_00412dd7
+loc_00412dd7:
     test ax, ax                                      # 00412dd7
-    jne . + 0x2886                                   # 00412dda  jne 0x415660
-    push 0x44fc74                                    # 00412de0
+    {disp32} jne loc_00415660                        # 00412dda
+    push OFFSET FLAT:data_0044fc74                   # 00412de0
     push ebx                                         # 00412de5
-    call . - 0x97d6                                  # 00412de6  call 0x409610
+    call sc_sprintf                                  # 00412de6
     lea eax, [ebp - 0x844]                           # 00412deb
     push eax                                         # 00412df1
     lea eax, [ebp - 0x8c4]                           # 00412df2
@@ -2981,354 +4008,492 @@
     lea eax, [ebp - 0xfc4]                           # 00412e54
     push eax                                         # 00412e5a
     lea eax, [ebx + 0x400]                           # 00412e5b
-    push 0x44fc44                                    # 00412e61
+    push OFFSET FLAT:data_0044fc44                   # 00412e61
     push eax                                         # 00412e66
-    call . - 0x9857                                  # 00412e67  call 0x409610
+    call sc_sprintf                                  # 00412e67
     add esp, 0x50                                    # 00412e6c
-    jmp . + 0x27f1                                   # 00412e6f  jmp 0x415660
-    mov ecx, 0x44f878                                # 00412e74
+    {disp32} jmp loc_00415660                        # 00412e6f
+.globl loc_00412e74
+loc_00412e74:
+    mov ecx, OFFSET FLAT:data_0044f878               # 00412e74
     lea eax, [ebp - 0x1044]                          # 00412e79
     nop                                              # 00412e7f
+.globl loc_00412e80
+loc_00412e80:
+.Lloc_00412e80:
     mov dl, byte ptr [eax]                           # 00412e80
     cmp dl, byte ptr [ecx]                           # 00412e82
     mov byte ptr [ebp - 0x1045], dl                  # 00412e84
     mov dx, word ptr [ebp - 0x42]                    # 00412e8a
-    jne . + 0x30                                     # 00412e8e  jne 0x412ebe
+    jne .Lloc_00412ebe                               # 00412e8e
     cmp byte ptr [ebp - 0x1045], 0                   # 00412e90
-    je . + 0x23                                      # 00412e97  je 0x412eba
+    je .Lloc_00412eba                                # 00412e97
     mov dl, byte ptr [eax + 1]                       # 00412e99
     cmp dl, byte ptr [ecx + 1]                       # 00412e9c
     mov byte ptr [ebp - 0x1045], dl                  # 00412e9f
     mov dx, word ptr [ebp - 0x42]                    # 00412ea5
-    jne . + 0x15                                     # 00412ea9  jne 0x412ebe
+    jne .Lloc_00412ebe                               # 00412ea9
     add eax, 2                                       # 00412eab
     add ecx, 2                                       # 00412eae
     cmp byte ptr [ebp - 0x1045], 0                   # 00412eb1
-    jne . - 0x38                                     # 00412eb8  jne 0x412e80
+    jne .Lloc_00412e80                               # 00412eb8
+.globl loc_00412eba
+loc_00412eba:
+.Lloc_00412eba:
     {load} xor eax, eax                              # 00412eba
-    jmp . + 0x7                                      # 00412ebc  jmp 0x412ec3
+    jmp .Lloc_00412ec3                               # 00412ebc
+.globl loc_00412ebe
+loc_00412ebe:
+.Lloc_00412ebe:
     {load} sbb eax, eax                              # 00412ebe
     or eax, 1                                        # 00412ec0
+.globl loc_00412ec3
+loc_00412ec3:
+.Lloc_00412ec3:
     test eax, eax                                    # 00412ec3
-    jne . + 0x1701                                   # 00412ec5  jne 0x4145c6
+    {disp32} jne loc_004145c6                        # 00412ec5
     mov si, word ptr [ebp - 0x38]                    # 00412ecb
     cmp di, 0xf                                      # 00412ecf
     mov di, word ptr [ebp - 0x36]                    # 00412ed3
-    jne . + 0x7d                                     # 00412ed7  jne 0x412f54
+    jne .Lloc_00412f54                               # 00412ed7
     cmp word ptr [ebp - 0x3c], 1                     # 00412ed9
-    jne . + 0x337                                    # 00412ede  jne 0x413215
-    mov ecx, 0x44fa58                                # 00412ee4
+    {disp32} jne loc_00413215                        # 00412ede
+    mov ecx, OFFSET FLAT:data_0044fa58               # 00412ee4
     lea eax, [ebp - 0xe44]                           # 00412ee9
     nop                                              # 00412eef
+.globl loc_00412ef0
+loc_00412ef0:
+.Lloc_00412ef0:
     mov dl, byte ptr [eax]                           # 00412ef0
     cmp dl, byte ptr [ecx]                           # 00412ef2
-    jne . + 0x1c                                     # 00412ef4  jne 0x412f10
+    jne .Lloc_00412f10                               # 00412ef4
     test dl, dl                                      # 00412ef6
-    je . + 0x14                                      # 00412ef8  je 0x412f0c
+    je .Lloc_00412f0c                                # 00412ef8
     mov dl, byte ptr [eax + 1]                       # 00412efa
     cmp dl, byte ptr [ecx + 1]                       # 00412efd
-    jne . + 0x10                                     # 00412f00  jne 0x412f10
+    jne .Lloc_00412f10                               # 00412f00
     add eax, 2                                       # 00412f02
     add ecx, 2                                       # 00412f05
     test dl, dl                                      # 00412f08
-    jne . - 0x1a                                     # 00412f0a  jne 0x412ef0
+    jne .Lloc_00412ef0                               # 00412f0a
+.globl loc_00412f0c
+loc_00412f0c:
+.Lloc_00412f0c:
     {load} xor eax, eax                              # 00412f0c
-    jmp . + 0x7                                      # 00412f0e  jmp 0x412f15
+    jmp .Lloc_00412f15                               # 00412f0e
+.globl loc_00412f10
+loc_00412f10:
+.Lloc_00412f10:
     {load} sbb eax, eax                              # 00412f10
     or eax, 1                                        # 00412f12
+.globl loc_00412f15
+loc_00412f15:
+.Lloc_00412f15:
     test eax, eax                                    # 00412f15
-    jne . + 0x2fe                                    # 00412f17  jne 0x413215
+    {disp32} jne loc_00413215                        # 00412f17
     cmp word ptr [ebp - 0x3a], 1                     # 00412f1d
-    jne . + 0x2f3                                    # 00412f22  jne 0x413215
+    {disp32} jne loc_00413215                        # 00412f22
     test si, si                                      # 00412f28
-    jne . + 0x2ea                                    # 00412f2b  jne 0x413215
-    push 0x44fa60                                    # 00412f31
+    {disp32} jne loc_00413215                        # 00412f2b
+    push OFFSET FLAT:data_0044fa60                   # 00412f31
     push ebx                                         # 00412f36
-    call . - 0x9927                                  # 00412f37  call 0x409610
+    call sc_sprintf                                  # 00412f37
     lea eax, [ebp - 0xfc4]                           # 00412f3c
     push eax                                         # 00412f42
     lea eax, [ebp - 0xec4]                           # 00412f43
     push eax                                         # 00412f49
-    push 0x44fa9c                                    # 00412f4a
-    jmp . + 0x208                                    # 00412f4f  jmp 0x413157
+    push OFFSET FLAT:data_0044fa9c                   # 00412f4a
+    {disp32} jmp loc_00413157                        # 00412f4f
+.globl loc_00412f54
+loc_00412f54:
+.Lloc_00412f54:
     mov ax, word ptr [ebp - 0x40]                    # 00412f54
     cmp ax, 0xd                                      # 00412f58
-    jne . + 0x7c                                     # 00412f5c  jne 0x412fd8
+    jne .Lloc_00412fd8                               # 00412f5c
     cmp word ptr [ebp - 0x3c], 1                     # 00412f5e
-    jne . + 0x2b2                                    # 00412f63  jne 0x413215
-    mov ecx, 0x44fa58                                # 00412f69
+    {disp32} jne loc_00413215                        # 00412f63
+    mov ecx, OFFSET FLAT:data_0044fa58               # 00412f69
     lea eax, [ebp - 0xe44]                           # 00412f6e
+.globl loc_00412f74
+loc_00412f74:
+.Lloc_00412f74:
     mov dl, byte ptr [eax]                           # 00412f74
     cmp dl, byte ptr [ecx]                           # 00412f76
-    jne . + 0x1c                                     # 00412f78  jne 0x412f94
+    jne .Lloc_00412f94                               # 00412f78
     test dl, dl                                      # 00412f7a
-    je . + 0x14                                      # 00412f7c  je 0x412f90
+    je .Lloc_00412f90                                # 00412f7c
     mov dl, byte ptr [eax + 1]                       # 00412f7e
     cmp dl, byte ptr [ecx + 1]                       # 00412f81
-    jne . + 0x10                                     # 00412f84  jne 0x412f94
+    jne .Lloc_00412f94                               # 00412f84
     add eax, 2                                       # 00412f86
     add ecx, 2                                       # 00412f89
     test dl, dl                                      # 00412f8c
-    jne . - 0x1a                                     # 00412f8e  jne 0x412f74
+    jne .Lloc_00412f74                               # 00412f8e
+.globl loc_00412f90
+loc_00412f90:
+.Lloc_00412f90:
     {load} xor eax, eax                              # 00412f90
-    jmp . + 0x7                                      # 00412f92  jmp 0x412f99
+    jmp .Lloc_00412f99                               # 00412f92
+.globl loc_00412f94
+loc_00412f94:
+.Lloc_00412f94:
     {load} sbb eax, eax                              # 00412f94
     or eax, 1                                        # 00412f96
+.globl loc_00412f99
+loc_00412f99:
+.Lloc_00412f99:
     test eax, eax                                    # 00412f99
-    jne . + 0x27a                                    # 00412f9b  jne 0x413215
+    {disp32} jne loc_00413215                        # 00412f9b
     cmp word ptr [ebp - 0x3a], 1                     # 00412fa1
-    jne . + 0x26f                                    # 00412fa6  jne 0x413215
+    {disp32} jne loc_00413215                        # 00412fa6
     test si, si                                      # 00412fac
-    jne . + 0x266                                    # 00412faf  jne 0x413215
-    push 0x44fa60                                    # 00412fb5
+    {disp32} jne loc_00413215                        # 00412faf
+    push OFFSET FLAT:data_0044fa60                   # 00412fb5
     push ebx                                         # 00412fba
-    call . - 0x99ab                                  # 00412fbb  call 0x409610
+    call sc_sprintf                                  # 00412fbb
     lea eax, [ebp - 0xfc4]                           # 00412fc0
     push eax                                         # 00412fc6
     lea eax, [ebp - 0xec4]                           # 00412fc7
     push eax                                         # 00412fcd
-    push 0x44fa68                                    # 00412fce
-    jmp . + 0x184                                    # 00412fd3  jmp 0x413157
+    push OFFSET FLAT:data_0044fa68                   # 00412fce
+    {disp32} jmp loc_00413157                        # 00412fd3
+.globl loc_00412fd8
+loc_00412fd8:
+.Lloc_00412fd8:
     cmp ax, 0x10                                     # 00412fd8
-    jne . + 0x7c                                     # 00412fdc  jne 0x413058
+    jne .Lloc_00413058                               # 00412fdc
     cmp word ptr [ebp - 0x3c], 1                     # 00412fde
-    jne . + 0x232                                    # 00412fe3  jne 0x413215
-    mov ecx, 0x44fa58                                # 00412fe9
+    {disp32} jne loc_00413215                        # 00412fe3
+    mov ecx, OFFSET FLAT:data_0044fa58               # 00412fe9
     lea eax, [ebp - 0xe44]                           # 00412fee
+.globl loc_00412ff4
+loc_00412ff4:
+.Lloc_00412ff4:
     mov dl, byte ptr [eax]                           # 00412ff4
     cmp dl, byte ptr [ecx]                           # 00412ff6
-    jne . + 0x1c                                     # 00412ff8  jne 0x413014
+    jne .Lloc_00413014                               # 00412ff8
     test dl, dl                                      # 00412ffa
-    je . + 0x14                                      # 00412ffc  je 0x413010
+    je .Lloc_00413010                                # 00412ffc
     mov dl, byte ptr [eax + 1]                       # 00412ffe
     cmp dl, byte ptr [ecx + 1]                       # 00413001
-    jne . + 0x10                                     # 00413004  jne 0x413014
+    jne .Lloc_00413014                               # 00413004
     add eax, 2                                       # 00413006
     add ecx, 2                                       # 00413009
     test dl, dl                                      # 0041300c
-    jne . - 0x1a                                     # 0041300e  jne 0x412ff4
+    jne .Lloc_00412ff4                               # 0041300e
+.globl loc_00413010
+loc_00413010:
+.Lloc_00413010:
     {load} xor eax, eax                              # 00413010
-    jmp . + 0x7                                      # 00413012  jmp 0x413019
+    jmp .Lloc_00413019                               # 00413012
+.globl loc_00413014
+loc_00413014:
+.Lloc_00413014:
     {load} sbb eax, eax                              # 00413014
     or eax, 1                                        # 00413016
+.globl loc_00413019
+loc_00413019:
+.Lloc_00413019:
     test eax, eax                                    # 00413019
-    jne . + 0x1fa                                    # 0041301b  jne 0x413215
+    {disp32} jne loc_00413215                        # 0041301b
     cmp word ptr [ebp - 0x3a], 1                     # 00413021
-    jne . + 0x1ef                                    # 00413026  jne 0x413215
+    {disp32} jne loc_00413215                        # 00413026
     test si, si                                      # 0041302c
-    jne . + 0x1e6                                    # 0041302f  jne 0x413215
-    push 0x44fa60                                    # 00413035
+    {disp32} jne loc_00413215                        # 0041302f
+    push OFFSET FLAT:data_0044fa60                   # 00413035
     push ebx                                         # 0041303a
-    call . - 0x9a2b                                  # 0041303b  call 0x409610
+    call sc_sprintf                                  # 0041303b
     lea eax, [ebp - 0xec4]                           # 00413040
     push eax                                         # 00413046
     lea eax, [ebp - 0xfc4]                           # 00413047
     push eax                                         # 0041304d
-    push 0x44fa9c                                    # 0041304e
-    jmp . + 0x104                                    # 00413053  jmp 0x413157
+    push OFFSET FLAT:data_0044fa9c                   # 0041304e
+    {disp32} jmp loc_00413157                        # 00413053
+.globl loc_00413058
+loc_00413058:
+.Lloc_00413058:
     cmp ax, 0xe                                      # 00413058
-    jne . + 0x7c                                     # 0041305c  jne 0x4130d8
+    jne .Lloc_004130d8                               # 0041305c
     cmp word ptr [ebp - 0x3c], 1                     # 0041305e
-    jne . + 0x1b2                                    # 00413063  jne 0x413215
-    mov ecx, 0x44fa58                                # 00413069
+    {disp32} jne loc_00413215                        # 00413063
+    mov ecx, OFFSET FLAT:data_0044fa58               # 00413069
     lea eax, [ebp - 0xe44]                           # 0041306e
+.globl loc_00413074
+loc_00413074:
+.Lloc_00413074:
     mov dl, byte ptr [eax]                           # 00413074
     cmp dl, byte ptr [ecx]                           # 00413076
-    jne . + 0x1c                                     # 00413078  jne 0x413094
+    jne .Lloc_00413094                               # 00413078
     test dl, dl                                      # 0041307a
-    je . + 0x14                                      # 0041307c  je 0x413090
+    je .Lloc_00413090                                # 0041307c
     mov dl, byte ptr [eax + 1]                       # 0041307e
     cmp dl, byte ptr [ecx + 1]                       # 00413081
-    jne . + 0x10                                     # 00413084  jne 0x413094
+    jne .Lloc_00413094                               # 00413084
     add eax, 2                                       # 00413086
     add ecx, 2                                       # 00413089
     test dl, dl                                      # 0041308c
-    jne . - 0x1a                                     # 0041308e  jne 0x413074
+    jne .Lloc_00413074                               # 0041308e
+.globl loc_00413090
+loc_00413090:
+.Lloc_00413090:
     {load} xor eax, eax                              # 00413090
-    jmp . + 0x7                                      # 00413092  jmp 0x413099
+    jmp .Lloc_00413099                               # 00413092
+.globl loc_00413094
+loc_00413094:
+.Lloc_00413094:
     {load} sbb eax, eax                              # 00413094
     or eax, 1                                        # 00413096
+.globl loc_00413099
+loc_00413099:
+.Lloc_00413099:
     test eax, eax                                    # 00413099
-    jne . + 0x17a                                    # 0041309b  jne 0x413215
+    {disp32} jne loc_00413215                        # 0041309b
     cmp word ptr [ebp - 0x3a], 1                     # 004130a1
-    jne . + 0x16f                                    # 004130a6  jne 0x413215
+    {disp32} jne loc_00413215                        # 004130a6
     test si, si                                      # 004130ac
-    jne . + 0x166                                    # 004130af  jne 0x413215
-    push 0x44fa60                                    # 004130b5
+    {disp32} jne loc_00413215                        # 004130af
+    push OFFSET FLAT:data_0044fa60                   # 004130b5
     push ebx                                         # 004130ba
-    call . - 0x9aab                                  # 004130bb  call 0x409610
+    call sc_sprintf                                  # 004130bb
     lea eax, [ebp - 0xec4]                           # 004130c0
     push eax                                         # 004130c6
     lea eax, [ebp - 0xfc4]                           # 004130c7
     push eax                                         # 004130cd
-    push 0x44fa68                                    # 004130ce
-    jmp . + 0x84                                     # 004130d3  jmp 0x413157
+    push OFFSET FLAT:data_0044fa68                   # 004130ce
+    {disp32} jmp loc_00413157                        # 004130d3
+.globl loc_004130d8
+loc_004130d8:
+.Lloc_004130d8:
     cmp ax, 6                                        # 004130d8
-    jne . + 0xa7                                     # 004130dc  jne 0x413183
+    {disp32} jne loc_00413183                        # 004130dc
     cmp word ptr [ebp - 0x3c], 1                     # 004130e2
-    jne . + 0x12e                                    # 004130e7  jne 0x413215
-    mov ecx, 0x44fa58                                # 004130ed
+    {disp32} jne loc_00413215                        # 004130e7
+    mov ecx, OFFSET FLAT:data_0044fa58               # 004130ed
     lea eax, [ebp - 0xe44]                           # 004130f2
+.globl loc_004130f8
+loc_004130f8:
+.Lloc_004130f8:
     mov dl, byte ptr [eax]                           # 004130f8
     cmp dl, byte ptr [ecx]                           # 004130fa
-    jne . + 0x1c                                     # 004130fc  jne 0x413118
+    jne .Lloc_00413118                               # 004130fc
     test dl, dl                                      # 004130fe
-    je . + 0x14                                      # 00413100  je 0x413114
+    je .Lloc_00413114                                # 00413100
     mov dl, byte ptr [eax + 1]                       # 00413102
     cmp dl, byte ptr [ecx + 1]                       # 00413105
-    jne . + 0x10                                     # 00413108  jne 0x413118
+    jne .Lloc_00413118                               # 00413108
     add eax, 2                                       # 0041310a
     add ecx, 2                                       # 0041310d
     test dl, dl                                      # 00413110
-    jne . - 0x1a                                     # 00413112  jne 0x4130f8
+    jne .Lloc_004130f8                               # 00413112
+.globl loc_00413114
+loc_00413114:
+.Lloc_00413114:
     {load} xor eax, eax                              # 00413114
-    jmp . + 0x7                                      # 00413116  jmp 0x41311d
+    jmp .Lloc_0041311d                               # 00413116
+.globl loc_00413118
+loc_00413118:
+.Lloc_00413118:
     {load} sbb eax, eax                              # 00413118
     or eax, 1                                        # 0041311a
+.globl loc_0041311d
+loc_0041311d:
+.Lloc_0041311d:
     test eax, eax                                    # 0041311d
-    jne . + 0xf6                                     # 0041311f  jne 0x413215
+    {disp32} jne loc_00413215                        # 0041311f
     cmp word ptr [ebp - 0x3a], 1                     # 00413125
-    jne . + 0xeb                                     # 0041312a  jne 0x413215
+    {disp32} jne loc_00413215                        # 0041312a
     test si, si                                      # 00413130
-    jne . + 0xe2                                     # 00413133  jne 0x413215
-    push 0x44fa60                                    # 00413139
+    {disp32} jne loc_00413215                        # 00413133
+    push OFFSET FLAT:data_0044fa60                   # 00413139
     push ebx                                         # 0041313e
-    call . - 0x9b2f                                  # 0041313f  call 0x409610
+    call sc_sprintf                                  # 0041313f
     lea eax, [ebp - 0xec4]                           # 00413144
     push eax                                         # 0041314a
     lea eax, [ebp - 0xfc4]                           # 0041314b
     push eax                                         # 00413151
-    push 0x44f8c4                                    # 00413152
+    push OFFSET FLAT:data_0044f8c4                   # 00413152
+.globl loc_00413157
+loc_00413157:
     lea eax, [ebx + 0x400]                           # 00413157
     push eax                                         # 0041315d
-    call . - 0x9b4e                                  # 0041315e  call 0x409610
+    call sc_sprintf                                  # 0041315e
     lea eax, [ebp - 0xdc4]                           # 00413163
     push eax                                         # 00413169
     lea eax, [ebx + 0x800]                           # 0041316a
-    push 0x44fc7c                                    # 00413170
+    push OFFSET FLAT:data_0044fc7c                   # 00413170
     push eax                                         # 00413175
-    call . - 0x9b66                                  # 00413176  call 0x409610
+    call sc_sprintf                                  # 00413176
     add esp, 0x24                                    # 0041317b
-    jmp . + 0x24e2                                   # 0041317e  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 0041317e
+.globl loc_00413183
+loc_00413183:
     cmp ax, 1                                        # 00413183
-    jne . + 0x8e                                     # 00413187  jne 0x413215
-    mov ecx, 0x44fa58                                # 0041318d
+    {disp32} jne loc_00413215                        # 00413187
+    mov ecx, OFFSET FLAT:data_0044fa58               # 0041318d
     lea eax, [ebp - 0xf44]                           # 00413192
+.globl loc_00413198
+loc_00413198:
+.Lloc_00413198:
     mov dl, byte ptr [eax]                           # 00413198
     cmp dl, byte ptr [ecx]                           # 0041319a
-    jne . + 0x1c                                     # 0041319c  jne 0x4131b8
+    jne .Lloc_004131b8                               # 0041319c
     test dl, dl                                      # 0041319e
-    je . + 0x14                                      # 004131a0  je 0x4131b4
+    je .Lloc_004131b4                                # 004131a0
     mov dl, byte ptr [eax + 1]                       # 004131a2
     cmp dl, byte ptr [ecx + 1]                       # 004131a5
-    jne . + 0x10                                     # 004131a8  jne 0x4131b8
+    jne .Lloc_004131b8                               # 004131a8
     add eax, 2                                       # 004131aa
     add ecx, 2                                       # 004131ad
     test dl, dl                                      # 004131b0
-    jne . - 0x1a                                     # 004131b2  jne 0x413198
+    jne .Lloc_00413198                               # 004131b2
+.globl loc_004131b4
+loc_004131b4:
+.Lloc_004131b4:
     {load} xor eax, eax                              # 004131b4
-    jmp . + 0x7                                      # 004131b6  jmp 0x4131bd
+    jmp .Lloc_004131bd                               # 004131b6
+.globl loc_004131b8
+loc_004131b8:
+.Lloc_004131b8:
     {load} sbb eax, eax                              # 004131b8
     or eax, 1                                        # 004131ba
+.globl loc_004131bd
+loc_004131bd:
+.Lloc_004131bd:
     test eax, eax                                    # 004131bd
-    jne . + 0x56                                     # 004131bf  jne 0x413215
+    jne .Lloc_00413215                               # 004131bf
     cmp word ptr [ebp - 0x3e], 1                     # 004131c1
-    jne . + 0xee                                     # 004131c6  jne 0x4132b4
+    {disp32} jne loc_004132b4                        # 004131c6
     cmp word ptr [ebp - 0x3c], ax                    # 004131cc
-    jne . + 0x50                                     # 004131d0  jne 0x413220
-    push 0x44fa60                                    # 004131d2
+    jne .Lloc_00413220                               # 004131d0
+    push OFFSET FLAT:data_0044fa60                   # 004131d2
     push ebx                                         # 004131d7
-    call . - 0x9bc8                                  # 004131d8  call 0x409610
+    call sc_sprintf                                  # 004131d8
     lea eax, [ebp - 0xfc4]                           # 004131dd
     push eax                                         # 004131e3
     lea eax, [ebx + 0x400]                           # 004131e4
-    push 0x4445ac                                    # 004131ea
+    push OFFSET FLAT:data_004445ac                   # 004131ea
     push eax                                         # 004131ef
-    call . - 0x9be0                                  # 004131f0  call 0x409610
+    call sc_sprintf                                  # 004131f0
     lea eax, [ebp - 0xec4]                           # 004131f5
     push eax                                         # 004131fb
     lea eax, [ebx + 0x800]                           # 004131fc
-    push 0x44fc7c                                    # 00413202
+    push OFFSET FLAT:data_0044fc7c                   # 00413202
     push eax                                         # 00413207
-    call . - 0x9bf8                                  # 00413208  call 0x409610
+    call sc_sprintf                                  # 00413208
     add esp, 0x20                                    # 0041320d
-    jmp . + 0x2450                                   # 00413210  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00413210
+.globl loc_00413215
+loc_00413215:
+.Lloc_00413215:
     cmp word ptr [ebp - 0x3e], 1                     # 00413215
-    jne . + 0x9a                                     # 0041321a  jne 0x4132b4
-    mov ecx, 0x44fa58                                # 00413220
+    {disp32} jne loc_004132b4                        # 0041321a
+.globl loc_00413220
+loc_00413220:
+.Lloc_00413220:
+    mov ecx, OFFSET FLAT:data_0044fa58               # 00413220
     lea eax, [ebp - 0xec4]                           # 00413225
     {disp8} nop dword ptr [eax + eax]                # 0041322b
+.globl loc_00413230
+loc_00413230:
+.Lloc_00413230:
     mov dl, byte ptr [eax]                           # 00413230
     cmp dl, byte ptr [ecx]                           # 00413232
-    jne . + 0x1c                                     # 00413234  jne 0x413250
+    jne .Lloc_00413250                               # 00413234
     test dl, dl                                      # 00413236
-    je . + 0x14                                      # 00413238  je 0x41324c
+    je .Lloc_0041324c                                # 00413238
     mov dl, byte ptr [eax + 1]                       # 0041323a
     cmp dl, byte ptr [ecx + 1]                       # 0041323d
-    jne . + 0x10                                     # 00413240  jne 0x413250
+    jne .Lloc_00413250                               # 00413240
     add eax, 2                                       # 00413242
     add ecx, 2                                       # 00413245
     test dl, dl                                      # 00413248
-    jne . - 0x1a                                     # 0041324a  jne 0x413230
+    jne .Lloc_00413230                               # 0041324a
+.globl loc_0041324c
+loc_0041324c:
+.Lloc_0041324c:
     {load} xor eax, eax                              # 0041324c
-    jmp . + 0x7                                      # 0041324e  jmp 0x413255
+    jmp .Lloc_00413255                               # 0041324e
+.globl loc_00413250
+loc_00413250:
+.Lloc_00413250:
     {load} sbb eax, eax                              # 00413250
     or eax, 1                                        # 00413252
+.globl loc_00413255
+loc_00413255:
+.Lloc_00413255:
     test eax, eax                                    # 00413255
-    jne . + 0x5d                                     # 00413257  jne 0x4132b4
+    jne .Lloc_004132b4                               # 00413257
     cmp word ptr [ebp - 0x3c], 1                     # 00413259
-    jne . + 0xfc                                     # 0041325e  jne 0x41335a
+    {disp32} jne loc_0041335a                        # 0041325e
     cmp word ptr [ebp - 0x3a], ax                    # 00413264
-    jne . + 0x57                                     # 00413268  jne 0x4132bf
-    push 0x44fa60                                    # 0041326a
+    jne .Lloc_004132bf                               # 00413268
+    push OFFSET FLAT:data_0044fa60                   # 0041326a
     push ebx                                         # 0041326f
-    call . - 0x9c60                                  # 00413270  call 0x409610
+    call sc_sprintf                                  # 00413270
     lea eax, [ebp - 0xf44]                           # 00413275
     push eax                                         # 0041327b
     lea eax, [ebp - 0xfc4]                           # 0041327c
     push eax                                         # 00413282
     lea eax, [ebx + 0x400]                           # 00413283
-    push 0x44fac8                                    # 00413289
+    push OFFSET FLAT:data_0044fac8                   # 00413289
     push eax                                         # 0041328e
-    call . - 0x9c7f                                  # 0041328f  call 0x409610
+    call sc_sprintf                                  # 0041328f
     lea eax, [ebp - 0xe44]                           # 00413294
     push eax                                         # 0041329a
     lea eax, [ebx + 0x800]                           # 0041329b
-    push 0x44fc7c                                    # 004132a1
+    push OFFSET FLAT:data_0044fc7c                   # 004132a1
     push eax                                         # 004132a6
-    call . - 0x9c97                                  # 004132a7  call 0x409610
+    call sc_sprintf                                  # 004132a7
     add esp, 0x24                                    # 004132ac
-    jmp . + 0x23b1                                   # 004132af  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 004132af
+.globl loc_004132b4
+loc_004132b4:
+.Lloc_004132b4:
     cmp word ptr [ebp - 0x3c], 1                     # 004132b4
-    jne . + 0xa1                                     # 004132b9  jne 0x41335a
-    mov ecx, 0x44fa58                                # 004132bf
+    {disp32} jne loc_0041335a                        # 004132b9
+.globl loc_004132bf
+loc_004132bf:
+.Lloc_004132bf:
+    mov ecx, OFFSET FLAT:data_0044fa58               # 004132bf
     lea eax, [ebp - 0xe44]                           # 004132c4
     {disp8} nop word ptr [eax + eax]                 # 004132ca
+.globl loc_004132d0
+loc_004132d0:
+.Lloc_004132d0:
     mov dl, byte ptr [eax]                           # 004132d0
     cmp dl, byte ptr [ecx]                           # 004132d2
-    jne . + 0x1c                                     # 004132d4  jne 0x4132f0
+    jne .Lloc_004132f0                               # 004132d4
     test dl, dl                                      # 004132d6
-    je . + 0x14                                      # 004132d8  je 0x4132ec
+    je .Lloc_004132ec                                # 004132d8
     mov dl, byte ptr [eax + 1]                       # 004132da
     cmp dl, byte ptr [ecx + 1]                       # 004132dd
-    jne . + 0x10                                     # 004132e0  jne 0x4132f0
+    jne .Lloc_004132f0                               # 004132e0
     add eax, 2                                       # 004132e2
     add ecx, 2                                       # 004132e5
     test dl, dl                                      # 004132e8
-    jne . - 0x1a                                     # 004132ea  jne 0x4132d0
+    jne .Lloc_004132d0                               # 004132ea
+.globl loc_004132ec
+loc_004132ec:
+.Lloc_004132ec:
     {load} xor eax, eax                              # 004132ec
-    jmp . + 0x7                                      # 004132ee  jmp 0x4132f5
+    jmp .Lloc_004132f5                               # 004132ee
+.globl loc_004132f0
+loc_004132f0:
+.Lloc_004132f0:
     {load} sbb eax, eax                              # 004132f0
     or eax, 1                                        # 004132f2
+.globl loc_004132f5
+loc_004132f5:
+.Lloc_004132f5:
     test eax, eax                                    # 004132f5
-    jne . + 0x63                                     # 004132f7  jne 0x41335a
+    jne .Lloc_0041335a                               # 004132f7
     cmp word ptr [ebp - 0x3a], 1                     # 004132f9
-    jne . + 0x102                                    # 004132fe  jne 0x413400
+    {disp32} jne loc_00413400                        # 004132fe
     test si, si                                      # 00413304
-    jne . + 0x5e                                     # 00413307  jne 0x413365
-    push 0x44fa60                                    # 00413309
+    jne .Lloc_00413365                               # 00413307
+    push OFFSET FLAT:data_0044fa60                   # 00413309
     push ebx                                         # 0041330e
-    call . - 0x9cff                                  # 0041330f  call 0x409610
+    call sc_sprintf                                  # 0041330f
     lea eax, [ebp - 0xec4]                           # 00413314
     push eax                                         # 0041331a
     lea eax, [ebp - 0xf44]                           # 0041331b
@@ -3336,46 +4501,64 @@
     lea eax, [ebp - 0xfc4]                           # 00413322
     push eax                                         # 00413328
     lea eax, [ebx + 0x400]                           # 00413329
-    push 0x44fad0                                    # 0041332f
+    push OFFSET FLAT:data_0044fad0                   # 0041332f
     push eax                                         # 00413334
-    call . - 0x9d25                                  # 00413335  call 0x409610
+    call sc_sprintf                                  # 00413335
     lea eax, [ebp - 0xdc4]                           # 0041333a
     push eax                                         # 00413340
     lea eax, [ebx + 0x800]                           # 00413341
-    push 0x44fc7c                                    # 00413347
+    push OFFSET FLAT:data_0044fc7c                   # 00413347
     push eax                                         # 0041334c
-    call . - 0x9d3d                                  # 0041334d  call 0x409610
+    call sc_sprintf                                  # 0041334d
     add esp, 0x28                                    # 00413352
-    jmp . + 0x230b                                   # 00413355  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00413355
+.globl loc_0041335a
+loc_0041335a:
+.Lloc_0041335a:
     cmp word ptr [ebp - 0x3a], 1                     # 0041335a
-    jne . + 0xa1                                     # 0041335f  jne 0x413400
-    mov ecx, 0x44fa58                                # 00413365
+    {disp32} jne loc_00413400                        # 0041335f
+.globl loc_00413365
+loc_00413365:
+.Lloc_00413365:
+    mov ecx, OFFSET FLAT:data_0044fa58               # 00413365
     lea eax, [ebp - 0xdc4]                           # 0041336a
+.globl loc_00413370
+loc_00413370:
+.Lloc_00413370:
     mov dl, byte ptr [eax]                           # 00413370
     cmp dl, byte ptr [ecx]                           # 00413372
-    jne . + 0x1c                                     # 00413374  jne 0x413390
+    jne .Lloc_00413390                               # 00413374
     test dl, dl                                      # 00413376
-    je . + 0x14                                      # 00413378  je 0x41338c
+    je .Lloc_0041338c                                # 00413378
     mov dl, byte ptr [eax + 1]                       # 0041337a
     cmp dl, byte ptr [ecx + 1]                       # 0041337d
-    jne . + 0x10                                     # 00413380  jne 0x413390
+    jne .Lloc_00413390                               # 00413380
     add eax, 2                                       # 00413382
     add ecx, 2                                       # 00413385
     test dl, dl                                      # 00413388
-    jne . - 0x1a                                     # 0041338a  jne 0x413370
+    jne .Lloc_00413370                               # 0041338a
+.globl loc_0041338c
+loc_0041338c:
+.Lloc_0041338c:
     {load} xor eax, eax                              # 0041338c
-    jmp . + 0x7                                      # 0041338e  jmp 0x413395
+    jmp .Lloc_00413395                               # 0041338e
+.globl loc_00413390
+loc_00413390:
+.Lloc_00413390:
     {load} sbb eax, eax                              # 00413390
     or eax, 1                                        # 00413392
+.globl loc_00413395
+loc_00413395:
+.Lloc_00413395:
     test eax, eax                                    # 00413395
-    jne . + 0x69                                     # 00413397  jne 0x413400
+    jne .Lloc_00413400                               # 00413397
     cmp si, 1                                        # 00413399
-    jne . + 0x110                                    # 0041339d  jne 0x4134ad
+    {disp32} jne loc_004134ad                        # 0041339d
     test di, di                                      # 004133a3
-    jne . + 0x64                                     # 004133a6  jne 0x41340a
-    push 0x44fa60                                    # 004133a8
+    jne .Lloc_0041340a                               # 004133a6
+    push OFFSET FLAT:data_0044fa60                   # 004133a8
     push ebx                                         # 004133ad
-    call . - 0x9d9e                                  # 004133ae  call 0x409610
+    call sc_sprintf                                  # 004133ae
     lea eax, [ebp - 0xe44]                           # 004133b3
     push eax                                         # 004133b9
     lea eax, [ebp - 0xec4]                           # 004133ba
@@ -3385,46 +4568,64 @@
     lea eax, [ebp - 0xfc4]                           # 004133c8
     push eax                                         # 004133ce
     lea eax, [ebx + 0x400]                           # 004133cf
-    push 0x44fadc                                    # 004133d5
+    push OFFSET FLAT:data_0044fadc                   # 004133d5
     push eax                                         # 004133da
-    call . - 0x9dcb                                  # 004133db  call 0x409610
+    call sc_sprintf                                  # 004133db
     lea eax, [ebp - 0xd44]                           # 004133e0
     push eax                                         # 004133e6
     lea eax, [ebx + 0x800]                           # 004133e7
-    push 0x44fc7c                                    # 004133ed
+    push OFFSET FLAT:data_0044fc7c                   # 004133ed
     push eax                                         # 004133f2
-    call . - 0x9de3                                  # 004133f3  call 0x409610
+    call sc_sprintf                                  # 004133f3
     add esp, 0x2c                                    # 004133f8
-    jmp . + 0x2265                                   # 004133fb  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 004133fb
+.globl loc_00413400
+loc_00413400:
+.Lloc_00413400:
     cmp si, 1                                        # 00413400
-    jne . + 0xa9                                     # 00413404  jne 0x4134ad
-    mov ecx, 0x44fa58                                # 0041340a
+    {disp32} jne loc_004134ad                        # 00413404
+.globl loc_0041340a
+loc_0041340a:
+.Lloc_0041340a:
+    mov ecx, OFFSET FLAT:data_0044fa58               # 0041340a
     lea eax, [ebp - 0xd44]                           # 0041340f
+.globl loc_00413415
+loc_00413415:
+.Lloc_00413415:
     mov dl, byte ptr [eax]                           # 00413415
     cmp dl, byte ptr [ecx]                           # 00413417
-    jne . + 0x1c                                     # 00413419  jne 0x413435
+    jne .Lloc_00413435                               # 00413419
     test dl, dl                                      # 0041341b
-    je . + 0x14                                      # 0041341d  je 0x413431
+    je .Lloc_00413431                                # 0041341d
     mov dl, byte ptr [eax + 1]                       # 0041341f
     cmp dl, byte ptr [ecx + 1]                       # 00413422
-    jne . + 0x10                                     # 00413425  jne 0x413435
+    jne .Lloc_00413435                               # 00413425
     add eax, 2                                       # 00413427
     add ecx, 2                                       # 0041342a
     test dl, dl                                      # 0041342d
-    jne . - 0x1a                                     # 0041342f  jne 0x413415
+    jne .Lloc_00413415                               # 0041342f
+.globl loc_00413431
+loc_00413431:
+.Lloc_00413431:
     {load} xor eax, eax                              # 00413431
-    jmp . + 0x7                                      # 00413433  jmp 0x41343a
+    jmp .Lloc_0041343a                               # 00413433
+.globl loc_00413435
+loc_00413435:
+.Lloc_00413435:
     {load} sbb eax, eax                              # 00413435
     or eax, 1                                        # 00413437
+.globl loc_0041343a
+loc_0041343a:
+.Lloc_0041343a:
     test eax, eax                                    # 0041343a
-    jne . + 0x71                                     # 0041343c  jne 0x4134ad
+    jne .Lloc_004134ad                               # 0041343c
     cmp di, 1                                        # 0041343e
-    jne . + 0x120                                    # 00413442  jne 0x413562
+    {disp32} jne loc_00413562                        # 00413442
     cmp word ptr [ebp - 0x34], ax                    # 00413448
-    jne . + 0x6b                                     # 0041344c  jne 0x4134b7
-    push 0x44fa60                                    # 0041344e
+    jne .Lloc_004134b7                               # 0041344c
+    push OFFSET FLAT:data_0044fa60                   # 0041344e
     push ebx                                         # 00413453
-    call . - 0x9e44                                  # 00413454  call 0x409610
+    call sc_sprintf                                  # 00413454
     lea eax, [ebp - 0xdc4]                           # 00413459
     push eax                                         # 0041345f
     lea eax, [ebp - 0xe44]                           # 00413460
@@ -3436,46 +4637,64 @@
     lea eax, [ebp - 0xfc4]                           # 00413475
     push eax                                         # 0041347b
     lea eax, [ebx + 0x400]                           # 0041347c
-    push 0x44fae8                                    # 00413482
+    push OFFSET FLAT:data_0044fae8                   # 00413482
     push eax                                         # 00413487
-    call . - 0x9e78                                  # 00413488  call 0x409610
+    call sc_sprintf                                  # 00413488
     lea eax, [ebp - 0xcc4]                           # 0041348d
     push eax                                         # 00413493
     lea eax, [ebx + 0x800]                           # 00413494
-    push 0x44fc7c                                    # 0041349a
+    push OFFSET FLAT:data_0044fc7c                   # 0041349a
     push eax                                         # 0041349f
-    call . - 0x9e90                                  # 004134a0  call 0x409610
+    call sc_sprintf                                  # 004134a0
     add esp, 0x30                                    # 004134a5
-    jmp . + 0x21b8                                   # 004134a8  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 004134a8
+.globl loc_004134ad
+loc_004134ad:
+.Lloc_004134ad:
     cmp di, 1                                        # 004134ad
-    jne . + 0xb1                                     # 004134b1  jne 0x413562
-    mov ecx, 0x44fa58                                # 004134b7
+    {disp32} jne loc_00413562                        # 004134b1
+.globl loc_004134b7
+loc_004134b7:
+.Lloc_004134b7:
+    mov ecx, OFFSET FLAT:data_0044fa58               # 004134b7
     lea eax, [ebp - 0xcc4]                           # 004134bc
+.globl loc_004134c2
+loc_004134c2:
+.Lloc_004134c2:
     mov dl, byte ptr [eax]                           # 004134c2
     cmp dl, byte ptr [ecx]                           # 004134c4
-    jne . + 0x1c                                     # 004134c6  jne 0x4134e2
+    jne .Lloc_004134e2                               # 004134c6
     test dl, dl                                      # 004134c8
-    je . + 0x14                                      # 004134ca  je 0x4134de
+    je .Lloc_004134de                                # 004134ca
     mov dl, byte ptr [eax + 1]                       # 004134cc
     cmp dl, byte ptr [ecx + 1]                       # 004134cf
-    jne . + 0x10                                     # 004134d2  jne 0x4134e2
+    jne .Lloc_004134e2                               # 004134d2
     add eax, 2                                       # 004134d4
     add ecx, 2                                       # 004134d7
     test dl, dl                                      # 004134da
-    jne . - 0x1a                                     # 004134dc  jne 0x4134c2
+    jne .Lloc_004134c2                               # 004134dc
+.globl loc_004134de
+loc_004134de:
+.Lloc_004134de:
     {load} xor eax, eax                              # 004134de
-    jmp . + 0x7                                      # 004134e0  jmp 0x4134e7
+    jmp .Lloc_004134e7                               # 004134e0
+.globl loc_004134e2
+loc_004134e2:
+.Lloc_004134e2:
     {load} sbb eax, eax                              # 004134e2
     or eax, 1                                        # 004134e4
+.globl loc_004134e7
+loc_004134e7:
+.Lloc_004134e7:
     test eax, eax                                    # 004134e7
-    jne . + 0x79                                     # 004134e9  jne 0x413562
+    jne .Lloc_00413562                               # 004134e9
     cmp word ptr [ebp - 0x34], 1                     # 004134eb
-    jne . + 0x12f                                    # 004134f0  jne 0x41361f
+    {disp32} jne loc_0041361f                        # 004134f0
     cmp word ptr [ebp - 0x32], ax                    # 004134f6
-    jne . + 0x73                                     # 004134fa  jne 0x41356d
-    push 0x44fa60                                    # 004134fc
+    jne .Lloc_0041356d                               # 004134fa
+    push OFFSET FLAT:data_0044fa60                   # 004134fc
     push ebx                                         # 00413501
-    call . - 0x9ef2                                  # 00413502  call 0x409610
+    call sc_sprintf                                  # 00413502
     lea eax, [ebp - 0xd44]                           # 00413507
     push eax                                         # 0041350d
     lea eax, [ebp - 0xdc4]                           # 0041350e
@@ -3489,46 +4708,64 @@
     lea eax, [ebp - 0xfc4]                           # 0041352a
     push eax                                         # 00413530
     lea eax, [ebx + 0x400]                           # 00413531
-    push 0x44faf8                                    # 00413537
+    push OFFSET FLAT:data_0044faf8                   # 00413537
     push eax                                         # 0041353c
-    call . - 0x9f2d                                  # 0041353d  call 0x409610
+    call sc_sprintf                                  # 0041353d
     lea eax, [ebp - 0xc44]                           # 00413542
     push eax                                         # 00413548
     lea eax, [ebx + 0x800]                           # 00413549
-    push 0x44fc7c                                    # 0041354f
+    push OFFSET FLAT:data_0044fc7c                   # 0041354f
     push eax                                         # 00413554
-    call . - 0x9f45                                  # 00413555  call 0x409610
+    call sc_sprintf                                  # 00413555
     add esp, 0x34                                    # 0041355a
-    jmp . + 0x2103                                   # 0041355d  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 0041355d
+.globl loc_00413562
+loc_00413562:
+.Lloc_00413562:
     cmp word ptr [ebp - 0x34], 1                     # 00413562
-    jne . + 0xb8                                     # 00413567  jne 0x41361f
-    mov ecx, 0x44fa58                                # 0041356d
+    {disp32} jne loc_0041361f                        # 00413567
+.globl loc_0041356d
+loc_0041356d:
+.Lloc_0041356d:
+    mov ecx, OFFSET FLAT:data_0044fa58               # 0041356d
     lea eax, [ebp - 0xc44]                           # 00413572
+.globl loc_00413578
+loc_00413578:
+.Lloc_00413578:
     mov dl, byte ptr [eax]                           # 00413578
     cmp dl, byte ptr [ecx]                           # 0041357a
-    jne . + 0x1c                                     # 0041357c  jne 0x413598
+    jne .Lloc_00413598                               # 0041357c
     test dl, dl                                      # 0041357e
-    je . + 0x14                                      # 00413580  je 0x413594
+    je .Lloc_00413594                                # 00413580
     mov dl, byte ptr [eax + 1]                       # 00413582
     cmp dl, byte ptr [ecx + 1]                       # 00413585
-    jne . + 0x10                                     # 00413588  jne 0x413598
+    jne .Lloc_00413598                               # 00413588
     add eax, 2                                       # 0041358a
     add ecx, 2                                       # 0041358d
     test dl, dl                                      # 00413590
-    jne . - 0x1a                                     # 00413592  jne 0x413578
+    jne .Lloc_00413578                               # 00413592
+.globl loc_00413594
+loc_00413594:
+.Lloc_00413594:
     {load} xor eax, eax                              # 00413594
-    jmp . + 0x7                                      # 00413596  jmp 0x41359d
+    jmp .Lloc_0041359d                               # 00413596
+.globl loc_00413598
+loc_00413598:
+.Lloc_00413598:
     {load} sbb eax, eax                              # 00413598
     or eax, 1                                        # 0041359a
+.globl loc_0041359d
+loc_0041359d:
+.Lloc_0041359d:
     test eax, eax                                    # 0041359d
-    jne . + 0x80                                     # 0041359f  jne 0x41361f
+    jne .Lloc_0041361f                               # 0041359f
     cmp word ptr [ebp - 0x32], 1                     # 004135a1
-    jne . + 0x141                                    # 004135a6  jne 0x4136e7
+    {disp32} jne loc_004136e7                        # 004135a6
     cmp word ptr [ebp - 0x30], ax                    # 004135ac
-    jne . + 0x7a                                     # 004135b0  jne 0x41362a
-    push 0x44fa60                                    # 004135b2
+    jne .Lloc_0041362a                               # 004135b0
+    push OFFSET FLAT:data_0044fa60                   # 004135b2
     push ebx                                         # 004135b7
-    call . - 0x9fa8                                  # 004135b8  call 0x409610
+    call sc_sprintf                                  # 004135b8
     lea eax, [ebp - 0xcc4]                           # 004135bd
     push eax                                         # 004135c3
     lea eax, [ebp - 0xd44]                           # 004135c4
@@ -3544,46 +4781,64 @@
     lea eax, [ebp - 0xfc4]                           # 004135e7
     push eax                                         # 004135ed
     lea eax, [ebx + 0x400]                           # 004135ee
-    push 0x44fb0c                                    # 004135f4
+    push OFFSET FLAT:data_0044fb0c                   # 004135f4
     push eax                                         # 004135f9
-    call . - 0x9fea                                  # 004135fa  call 0x409610
+    call sc_sprintf                                  # 004135fa
     lea eax, [ebp - 0xbc4]                           # 004135ff
     push eax                                         # 00413605
     lea eax, [ebx + 0x800]                           # 00413606
-    push 0x44fc7c                                    # 0041360c
+    push OFFSET FLAT:data_0044fc7c                   # 0041360c
     push eax                                         # 00413611
-    call . - 0xa002                                  # 00413612  call 0x409610
+    call sc_sprintf                                  # 00413612
     add esp, 0x38                                    # 00413617
-    jmp . + 0x2046                                   # 0041361a  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 0041361a
+.globl loc_0041361f
+loc_0041361f:
+.Lloc_0041361f:
     cmp word ptr [ebp - 0x32], 1                     # 0041361f
-    jne . + 0xc3                                     # 00413624  jne 0x4136e7
-    mov ecx, 0x44fa58                                # 0041362a
+    {disp32} jne loc_004136e7                        # 00413624
+.globl loc_0041362a
+loc_0041362a:
+.Lloc_0041362a:
+    mov ecx, OFFSET FLAT:data_0044fa58               # 0041362a
     lea eax, [ebp - 0xbc4]                           # 0041362f
+.globl loc_00413635
+loc_00413635:
+.Lloc_00413635:
     mov dl, byte ptr [eax]                           # 00413635
     cmp dl, byte ptr [ecx]                           # 00413637
-    jne . + 0x1c                                     # 00413639  jne 0x413655
+    jne .Lloc_00413655                               # 00413639
     test dl, dl                                      # 0041363b
-    je . + 0x14                                      # 0041363d  je 0x413651
+    je .Lloc_00413651                                # 0041363d
     mov dl, byte ptr [eax + 1]                       # 0041363f
     cmp dl, byte ptr [ecx + 1]                       # 00413642
-    jne . + 0x10                                     # 00413645  jne 0x413655
+    jne .Lloc_00413655                               # 00413645
     add eax, 2                                       # 00413647
     add ecx, 2                                       # 0041364a
     test dl, dl                                      # 0041364d
-    jne . - 0x1a                                     # 0041364f  jne 0x413635
+    jne .Lloc_00413635                               # 0041364f
+.globl loc_00413651
+loc_00413651:
+.Lloc_00413651:
     {load} xor eax, eax                              # 00413651
-    jmp . + 0x7                                      # 00413653  jmp 0x41365a
+    jmp .Lloc_0041365a                               # 00413653
+.globl loc_00413655
+loc_00413655:
+.Lloc_00413655:
     {load} sbb eax, eax                              # 00413655
     or eax, 1                                        # 00413657
+.globl loc_0041365a
+loc_0041365a:
+.Lloc_0041365a:
     test eax, eax                                    # 0041365a
-    jne . + 0x8b                                     # 0041365c  jne 0x4136e7
+    {disp32} jne loc_004136e7                        # 0041365c
     cmp word ptr [ebp - 0x30], 1                     # 00413662
-    jne . + 0x156                                    # 00413667  jne 0x4137bd
+    {disp32} jne loc_004137bd                        # 00413667
     cmp word ptr [ebp - 0x2e], ax                    # 0041366d
-    jne . + 0x81                                     # 00413671  jne 0x4136f2
-    push 0x44fa60                                    # 00413673
+    jne .Lloc_004136f2                               # 00413671
+    push OFFSET FLAT:data_0044fa60                   # 00413673
     push ebx                                         # 00413678
-    call . - 0xa069                                  # 00413679  call 0x409610
+    call sc_sprintf                                  # 00413679
     lea eax, [ebp - 0xc44]                           # 0041367e
     push eax                                         # 00413684
     lea eax, [ebp - 0xcc4]                           # 00413685
@@ -3601,47 +4856,64 @@
     lea eax, [ebp - 0xfc4]                           # 004136af
     push eax                                         # 004136b5
     lea eax, [ebx + 0x400]                           # 004136b6
-    push 0x44fb24                                    # 004136bc
+    push OFFSET FLAT:data_0044fb24                   # 004136bc
     push eax                                         # 004136c1
-    call . - 0xa0b2                                  # 004136c2  call 0x409610
+    call sc_sprintf                                  # 004136c2
     lea eax, [ebp - 0xb44]                           # 004136c7
     push eax                                         # 004136cd
     lea eax, [ebx + 0x800]                           # 004136ce
-    push 0x44fc7c                                    # 004136d4
+    push OFFSET FLAT:data_0044fc7c                   # 004136d4
     push eax                                         # 004136d9
-    call . - 0xa0ca                                  # 004136da  call 0x409610
+    call sc_sprintf                                  # 004136da
     add esp, 0x3c                                    # 004136df
-    jmp . + 0x1f7e                                   # 004136e2  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 004136e2
+.globl loc_004136e7
+loc_004136e7:
     cmp word ptr [ebp - 0x30], 1                     # 004136e7
-    jne . + 0xd1                                     # 004136ec  jne 0x4137bd
-    mov ecx, 0x44fa58                                # 004136f2
+    {disp32} jne loc_004137bd                        # 004136ec
+.globl loc_004136f2
+loc_004136f2:
+.Lloc_004136f2:
+    mov ecx, OFFSET FLAT:data_0044fa58               # 004136f2
     lea eax, [ebp - 0xb44]                           # 004136f7
     nop dword ptr [eax]                              # 004136fd
+.globl loc_00413700
+loc_00413700:
+.Lloc_00413700:
     mov dl, byte ptr [eax]                           # 00413700
     cmp dl, byte ptr [ecx]                           # 00413702
-    jne . + 0x1c                                     # 00413704  jne 0x413720
+    jne .Lloc_00413720                               # 00413704
     test dl, dl                                      # 00413706
-    je . + 0x14                                      # 00413708  je 0x41371c
+    je .Lloc_0041371c                                # 00413708
     mov dl, byte ptr [eax + 1]                       # 0041370a
     cmp dl, byte ptr [ecx + 1]                       # 0041370d
-    jne . + 0x10                                     # 00413710  jne 0x413720
+    jne .Lloc_00413720                               # 00413710
     add eax, 2                                       # 00413712
     add ecx, 2                                       # 00413715
     test dl, dl                                      # 00413718
-    jne . - 0x1a                                     # 0041371a  jne 0x413700
+    jne .Lloc_00413700                               # 0041371a
+.globl loc_0041371c
+loc_0041371c:
+.Lloc_0041371c:
     {load} xor eax, eax                              # 0041371c
-    jmp . + 0x7                                      # 0041371e  jmp 0x413725
+    jmp .Lloc_00413725                               # 0041371e
+.globl loc_00413720
+loc_00413720:
+.Lloc_00413720:
     {load} sbb eax, eax                              # 00413720
     or eax, 1                                        # 00413722
+.globl loc_00413725
+loc_00413725:
+.Lloc_00413725:
     test eax, eax                                    # 00413725
-    jne . + 0x96                                     # 00413727  jne 0x4137bd
+    {disp32} jne loc_004137bd                        # 00413727
     cmp word ptr [ebp - 0x2e], 1                     # 0041372d
-    jne . + 0x165                                    # 00413732  jne 0x413897
+    {disp32} jne loc_00413897                        # 00413732
     cmp word ptr [ebp - 0x2c], ax                    # 00413738
-    jne . + 0x8c                                     # 0041373c  jne 0x4137c8
-    push 0x44fa60                                    # 00413742
+    {disp32} jne loc_004137c8                        # 0041373c
+    push OFFSET FLAT:data_0044fa60                   # 00413742
     push ebx                                         # 00413747
-    call . - 0xa138                                  # 00413748  call 0x409610
+    call sc_sprintf                                  # 00413748
     lea eax, [ebp - 0xbc4]                           # 0041374d
     push eax                                         # 00413753
     lea eax, [ebp - 0xc44]                           # 00413754
@@ -3661,46 +4933,62 @@
     lea eax, [ebp - 0xfc4]                           # 00413785
     push eax                                         # 0041378b
     lea eax, [ebx + 0x400]                           # 0041378c
-    push 0x44fb3c                                    # 00413792
+    push OFFSET FLAT:data_0044fb3c                   # 00413792
     push eax                                         # 00413797
-    call . - 0xa188                                  # 00413798  call 0x409610
+    call sc_sprintf                                  # 00413798
     lea eax, [ebp - 0xac4]                           # 0041379d
     push eax                                         # 004137a3
     lea eax, [ebx + 0x800]                           # 004137a4
-    push 0x44fc7c                                    # 004137aa
+    push OFFSET FLAT:data_0044fc7c                   # 004137aa
     push eax                                         # 004137af
-    call . - 0xa1a0                                  # 004137b0  call 0x409610
+    call sc_sprintf                                  # 004137b0
     add esp, 0x40                                    # 004137b5
-    jmp . + 0x1ea8                                   # 004137b8  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 004137b8
+.globl loc_004137bd
+loc_004137bd:
     cmp word ptr [ebp - 0x2e], 1                     # 004137bd
-    jne . + 0xd5                                     # 004137c2  jne 0x413897
-    mov ecx, 0x44fa58                                # 004137c8
+    {disp32} jne loc_00413897                        # 004137c2
+.globl loc_004137c8
+loc_004137c8:
+    mov ecx, OFFSET FLAT:data_0044fa58               # 004137c8
     lea eax, [ebp - 0xac4]                           # 004137cd
+.globl loc_004137d3
+loc_004137d3:
+.Lloc_004137d3:
     mov dl, byte ptr [eax]                           # 004137d3
     cmp dl, byte ptr [ecx]                           # 004137d5
-    jne . + 0x1c                                     # 004137d7  jne 0x4137f3
+    jne .Lloc_004137f3                               # 004137d7
     test dl, dl                                      # 004137d9
-    je . + 0x14                                      # 004137db  je 0x4137ef
+    je .Lloc_004137ef                                # 004137db
     mov dl, byte ptr [eax + 1]                       # 004137dd
     cmp dl, byte ptr [ecx + 1]                       # 004137e0
-    jne . + 0x10                                     # 004137e3  jne 0x4137f3
+    jne .Lloc_004137f3                               # 004137e3
     add eax, 2                                       # 004137e5
     add ecx, 2                                       # 004137e8
     test dl, dl                                      # 004137eb
-    jne . - 0x1a                                     # 004137ed  jne 0x4137d3
+    jne .Lloc_004137d3                               # 004137ed
+.globl loc_004137ef
+loc_004137ef:
+.Lloc_004137ef:
     {load} xor eax, eax                              # 004137ef
-    jmp . + 0x7                                      # 004137f1  jmp 0x4137f8
+    jmp .Lloc_004137f8                               # 004137f1
+.globl loc_004137f3
+loc_004137f3:
+.Lloc_004137f3:
     {load} sbb eax, eax                              # 004137f3
     or eax, 1                                        # 004137f5
+.globl loc_004137f8
+loc_004137f8:
+.Lloc_004137f8:
     test eax, eax                                    # 004137f8
-    jne . + 0x9d                                     # 004137fa  jne 0x413897
+    {disp32} jne loc_00413897                        # 004137fa
     cmp word ptr [ebp - 0x2c], 1                     # 00413800
-    jne . + 0x176                                    # 00413805  jne 0x41397b
+    {disp32} jne loc_0041397b                        # 00413805
     cmp word ptr [ebp - 0x2a], ax                    # 0041380b
-    jne . + 0x93                                     # 0041380f  jne 0x4138a2
-    push 0x44fa60                                    # 00413815
+    {disp32} jne loc_004138a2                        # 0041380f
+    push OFFSET FLAT:data_0044fa60                   # 00413815
     push ebx                                         # 0041381a
-    call . - 0xa20b                                  # 0041381b  call 0x409610
+    call sc_sprintf                                  # 0041381b
     lea eax, [ebp - 0xb44]                           # 00413820
     push eax                                         # 00413826
     lea eax, [ebp - 0xbc4]                           # 00413827
@@ -3722,47 +5010,63 @@
     lea eax, [ebp - 0xfc4]                           # 0041385f
     push eax                                         # 00413865
     lea eax, [ebx + 0x400]                           # 00413866
-    push 0x44fb58                                    # 0041386c
+    push OFFSET FLAT:data_0044fb58                   # 0041386c
     push eax                                         # 00413871
-    call . - 0xa262                                  # 00413872  call 0x409610
+    call sc_sprintf                                  # 00413872
     lea eax, [ebp - 0xa44]                           # 00413877
     push eax                                         # 0041387d
     lea eax, [ebx + 0x800]                           # 0041387e
-    push 0x44fc7c                                    # 00413884
+    push OFFSET FLAT:data_0044fc7c                   # 00413884
     push eax                                         # 00413889
-    call . - 0xa27a                                  # 0041388a  call 0x409610
+    call sc_sprintf                                  # 0041388a
     add esp, 0x44                                    # 0041388f
-    jmp . + 0x1dce                                   # 00413892  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00413892
+.globl loc_00413897
+loc_00413897:
     cmp word ptr [ebp - 0x2c], 1                     # 00413897
-    jne . + 0xdf                                     # 0041389c  jne 0x41397b
-    mov ecx, 0x44fa58                                # 004138a2
+    {disp32} jne loc_0041397b                        # 0041389c
+.globl loc_004138a2
+loc_004138a2:
+    mov ecx, OFFSET FLAT:data_0044fa58               # 004138a2
     lea eax, [ebp - 0xa44]                           # 004138a7
     nop dword ptr [eax]                              # 004138ad
+.globl loc_004138b0
+loc_004138b0:
+.Lloc_004138b0:
     mov dl, byte ptr [eax]                           # 004138b0
     cmp dl, byte ptr [ecx]                           # 004138b2
-    jne . + 0x1c                                     # 004138b4  jne 0x4138d0
+    jne .Lloc_004138d0                               # 004138b4
     test dl, dl                                      # 004138b6
-    je . + 0x14                                      # 004138b8  je 0x4138cc
+    je .Lloc_004138cc                                # 004138b8
     mov dl, byte ptr [eax + 1]                       # 004138ba
     cmp dl, byte ptr [ecx + 1]                       # 004138bd
-    jne . + 0x10                                     # 004138c0  jne 0x4138d0
+    jne .Lloc_004138d0                               # 004138c0
     add eax, 2                                       # 004138c2
     add ecx, 2                                       # 004138c5
     test dl, dl                                      # 004138c8
-    jne . - 0x1a                                     # 004138ca  jne 0x4138b0
+    jne .Lloc_004138b0                               # 004138ca
+.globl loc_004138cc
+loc_004138cc:
+.Lloc_004138cc:
     {load} xor eax, eax                              # 004138cc
-    jmp . + 0x7                                      # 004138ce  jmp 0x4138d5
+    jmp .Lloc_004138d5                               # 004138ce
+.globl loc_004138d0
+loc_004138d0:
+.Lloc_004138d0:
     {load} sbb eax, eax                              # 004138d0
     or eax, 1                                        # 004138d2
+.globl loc_004138d5
+loc_004138d5:
+.Lloc_004138d5:
     test eax, eax                                    # 004138d5
-    jne . + 0xa4                                     # 004138d7  jne 0x41397b
+    {disp32} jne loc_0041397b                        # 004138d7
     cmp word ptr [ebp - 0x2a], 1                     # 004138dd
-    jne . + 0x184                                    # 004138e2  jne 0x413a66
+    {disp32} jne loc_00413a66                        # 004138e2
     cmp word ptr [ebp - 0x28], ax                    # 004138e8
-    jne . + 0x9a                                     # 004138ec  jne 0x413986
-    push 0x44fa60                                    # 004138f2
+    {disp32} jne loc_00413986                        # 004138ec
+    push OFFSET FLAT:data_0044fa60                   # 004138f2
     push ebx                                         # 004138f7
-    call . - 0xa2e8                                  # 004138f8  call 0x409610
+    call sc_sprintf                                  # 004138f8
     lea eax, [ebp - 0xac4]                           # 004138fd
     push eax                                         # 00413903
     lea eax, [ebp - 0xb44]                           # 00413904
@@ -3786,46 +5090,62 @@
     lea eax, [ebp - 0xfc4]                           # 00413943
     push eax                                         # 00413949
     lea eax, [ebx + 0x400]                           # 0041394a
-    push 0x44fb78                                    # 00413950
+    push OFFSET FLAT:data_0044fb78                   # 00413950
     push eax                                         # 00413955
-    call . - 0xa346                                  # 00413956  call 0x409610
+    call sc_sprintf                                  # 00413956
     lea eax, [ebp - 0x9c4]                           # 0041395b
     push eax                                         # 00413961
     lea eax, [ebx + 0x800]                           # 00413962
-    push 0x44fc7c                                    # 00413968
+    push OFFSET FLAT:data_0044fc7c                   # 00413968
     push eax                                         # 0041396d
-    call . - 0xa35e                                  # 0041396e  call 0x409610
+    call sc_sprintf                                  # 0041396e
     add esp, 0x48                                    # 00413973
-    jmp . + 0x1cea                                   # 00413976  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00413976
+.globl loc_0041397b
+loc_0041397b:
     cmp word ptr [ebp - 0x2a], 1                     # 0041397b
-    jne . + 0xe6                                     # 00413980  jne 0x413a66
-    mov ecx, 0x44fa58                                # 00413986
+    {disp32} jne loc_00413a66                        # 00413980
+.globl loc_00413986
+loc_00413986:
+    mov ecx, OFFSET FLAT:data_0044fa58               # 00413986
     lea eax, [ebp - 0x9c4]                           # 0041398b
+.globl loc_00413991
+loc_00413991:
+.Lloc_00413991:
     mov dl, byte ptr [eax]                           # 00413991
     cmp dl, byte ptr [ecx]                           # 00413993
-    jne . + 0x1c                                     # 00413995  jne 0x4139b1
+    jne .Lloc_004139b1                               # 00413995
     test dl, dl                                      # 00413997
-    je . + 0x14                                      # 00413999  je 0x4139ad
+    je .Lloc_004139ad                                # 00413999
     mov dl, byte ptr [eax + 1]                       # 0041399b
     cmp dl, byte ptr [ecx + 1]                       # 0041399e
-    jne . + 0x10                                     # 004139a1  jne 0x4139b1
+    jne .Lloc_004139b1                               # 004139a1
     add eax, 2                                       # 004139a3
     add ecx, 2                                       # 004139a6
     test dl, dl                                      # 004139a9
-    jne . - 0x1a                                     # 004139ab  jne 0x413991
+    jne .Lloc_00413991                               # 004139ab
+.globl loc_004139ad
+loc_004139ad:
+.Lloc_004139ad:
     {load} xor eax, eax                              # 004139ad
-    jmp . + 0x7                                      # 004139af  jmp 0x4139b6
+    jmp .Lloc_004139b6                               # 004139af
+.globl loc_004139b1
+loc_004139b1:
+.Lloc_004139b1:
     {load} sbb eax, eax                              # 004139b1
     or eax, 1                                        # 004139b3
+.globl loc_004139b6
+loc_004139b6:
+.Lloc_004139b6:
     test eax, eax                                    # 004139b6
-    jne . + 0xae                                     # 004139b8  jne 0x413a66
+    {disp32} jne loc_00413a66                        # 004139b8
     cmp word ptr [ebp - 0x28], 1                     # 004139be
-    jne . + 0x199                                    # 004139c3  jne 0x413b5c
+    {disp32} jne loc_00413b5c                        # 004139c3
     cmp word ptr [ebp - 0x26], ax                    # 004139c9
-    jne . + 0xa4                                     # 004139cd  jne 0x413a71
-    push 0x44fa60                                    # 004139d3
+    {disp32} jne loc_00413a71                        # 004139cd
+    push OFFSET FLAT:data_0044fa60                   # 004139d3
     push ebx                                         # 004139d8
-    call . - 0xa3c9                                  # 004139d9  call 0x409610
+    call sc_sprintf                                  # 004139d9
     lea eax, [ebp - 0xa44]                           # 004139de
     push eax                                         # 004139e4
     lea eax, [ebp - 0xac4]                           # 004139e5
@@ -3851,48 +5171,64 @@
     lea eax, [ebp - 0xfc4]                           # 00413a2b
     push eax                                         # 00413a31
     lea eax, [ebx + 0x400]                           # 00413a32
-    push 0x44fb9c                                    # 00413a38
+    push OFFSET FLAT:data_0044fb9c                   # 00413a38
     push eax                                         # 00413a3d
-    call . - 0xa42e                                  # 00413a3e  call 0x409610
+    call sc_sprintf                                  # 00413a3e
     add esp, 0x40                                    # 00413a43
     lea eax, [ebp - 0x944]                           # 00413a46
     push eax                                         # 00413a4c
     lea eax, [ebx + 0x800]                           # 00413a4d
-    push 0x44fc7c                                    # 00413a53
+    push OFFSET FLAT:data_0044fc7c                   # 00413a53
     push eax                                         # 00413a58
-    call . - 0xa449                                  # 00413a59  call 0x409610
+    call sc_sprintf                                  # 00413a59
     add esp, 0xc                                     # 00413a5e
-    jmp . + 0x1bff                                   # 00413a61  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00413a61
+.globl loc_00413a66
+loc_00413a66:
     cmp word ptr [ebp - 0x28], 1                     # 00413a66
-    jne . + 0xf1                                     # 00413a6b  jne 0x413b5c
-    mov ecx, 0x44fa58                                # 00413a71
+    {disp32} jne loc_00413b5c                        # 00413a6b
+.globl loc_00413a71
+loc_00413a71:
+    mov ecx, OFFSET FLAT:data_0044fa58               # 00413a71
     lea eax, [ebp - 0x944]                           # 00413a76
     {disp8} nop dword ptr [eax]                      # 00413a7c
+.globl loc_00413a80
+loc_00413a80:
+.Lloc_00413a80:
     mov dl, byte ptr [eax]                           # 00413a80
     cmp dl, byte ptr [ecx]                           # 00413a82
-    jne . + 0x1c                                     # 00413a84  jne 0x413aa0
+    jne .Lloc_00413aa0                               # 00413a84
     test dl, dl                                      # 00413a86
-    je . + 0x14                                      # 00413a88  je 0x413a9c
+    je .Lloc_00413a9c                                # 00413a88
     mov dl, byte ptr [eax + 1]                       # 00413a8a
     cmp dl, byte ptr [ecx + 1]                       # 00413a8d
-    jne . + 0x10                                     # 00413a90  jne 0x413aa0
+    jne .Lloc_00413aa0                               # 00413a90
     add eax, 2                                       # 00413a92
     add ecx, 2                                       # 00413a95
     test dl, dl                                      # 00413a98
-    jne . - 0x1a                                     # 00413a9a  jne 0x413a80
+    jne .Lloc_00413a80                               # 00413a9a
+.globl loc_00413a9c
+loc_00413a9c:
+.Lloc_00413a9c:
     {load} xor eax, eax                              # 00413a9c
-    jmp . + 0x7                                      # 00413a9e  jmp 0x413aa5
+    jmp .Lloc_00413aa5                               # 00413a9e
+.globl loc_00413aa0
+loc_00413aa0:
+.Lloc_00413aa0:
     {load} sbb eax, eax                              # 00413aa0
     or eax, 1                                        # 00413aa2
+.globl loc_00413aa5
+loc_00413aa5:
+.Lloc_00413aa5:
     test eax, eax                                    # 00413aa5
-    jne . + 0xb5                                     # 00413aa7  jne 0x413b5c
+    {disp32} jne loc_00413b5c                        # 00413aa7
     cmp word ptr [ebp - 0x26], 1                     # 00413aad
-    jne . + 0x1a3                                    # 00413ab2  jne 0x413c55
+    {disp32} jne loc_00413c55                        # 00413ab2
     cmp word ptr [ebp - 0x24], ax                    # 00413ab8
-    jne . + 0xab                                     # 00413abc  jne 0x413b67
-    push 0x44fa60                                    # 00413ac2
+    {disp32} jne loc_00413b67                        # 00413abc
+    push OFFSET FLAT:data_0044fa60                   # 00413ac2
     push ebx                                         # 00413ac7
-    call . - 0xa4b8                                  # 00413ac8  call 0x409610
+    call sc_sprintf                                  # 00413ac8
     lea eax, [ebp - 0x9c4]                           # 00413acd
     push eax                                         # 00413ad3
     lea eax, [ebp - 0xa44]                           # 00413ad4
@@ -3920,47 +5256,63 @@
     lea eax, [ebp - 0xfc4]                           # 00413b21
     push eax                                         # 00413b27
     lea eax, [ebx + 0x400]                           # 00413b28
-    push 0x44fbc0                                    # 00413b2e
+    push OFFSET FLAT:data_0044fbc0                   # 00413b2e
     push eax                                         # 00413b33
-    call . - 0xa524                                  # 00413b34  call 0x409610
+    call sc_sprintf                                  # 00413b34
     add esp, 0x44                                    # 00413b39
     lea eax, [ebp - 0x8c4]                           # 00413b3c
     push eax                                         # 00413b42
     lea eax, [ebx + 0x800]                           # 00413b43
-    push 0x44fc7c                                    # 00413b49
+    push OFFSET FLAT:data_0044fc7c                   # 00413b49
     push eax                                         # 00413b4e
-    call . - 0xa53f                                  # 00413b4f  call 0x409610
+    call sc_sprintf                                  # 00413b4f
     add esp, 0xc                                     # 00413b54
-    jmp . + 0x1b09                                   # 00413b57  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00413b57
+.globl loc_00413b5c
+loc_00413b5c:
     cmp word ptr [ebp - 0x26], 1                     # 00413b5c
-    jne . + 0xf4                                     # 00413b61  jne 0x413c55
-    mov ecx, 0x44fa58                                # 00413b67
+    {disp32} jne loc_00413c55                        # 00413b61
+.globl loc_00413b67
+loc_00413b67:
+    mov ecx, OFFSET FLAT:data_0044fa58               # 00413b67
     lea eax, [ebp - 0x8c4]                           # 00413b6c
+.globl loc_00413b72
+loc_00413b72:
+.Lloc_00413b72:
     mov dl, byte ptr [eax]                           # 00413b72
     cmp dl, byte ptr [ecx]                           # 00413b74
-    jne . + 0x1c                                     # 00413b76  jne 0x413b92
+    jne .Lloc_00413b92                               # 00413b76
     test dl, dl                                      # 00413b78
-    je . + 0x14                                      # 00413b7a  je 0x413b8e
+    je .Lloc_00413b8e                                # 00413b7a
     mov dl, byte ptr [eax + 1]                       # 00413b7c
     cmp dl, byte ptr [ecx + 1]                       # 00413b7f
-    jne . + 0x10                                     # 00413b82  jne 0x413b92
+    jne .Lloc_00413b92                               # 00413b82
     add eax, 2                                       # 00413b84
     add ecx, 2                                       # 00413b87
     test dl, dl                                      # 00413b8a
-    jne . - 0x1a                                     # 00413b8c  jne 0x413b72
+    jne .Lloc_00413b72                               # 00413b8c
+.globl loc_00413b8e
+loc_00413b8e:
+.Lloc_00413b8e:
     {load} xor eax, eax                              # 00413b8e
-    jmp . + 0x7                                      # 00413b90  jmp 0x413b97
+    jmp .Lloc_00413b97                               # 00413b90
+.globl loc_00413b92
+loc_00413b92:
+.Lloc_00413b92:
     {load} sbb eax, eax                              # 00413b92
     or eax, 1                                        # 00413b94
+.globl loc_00413b97
+loc_00413b97:
+.Lloc_00413b97:
     test eax, eax                                    # 00413b97
-    jne . + 0xbc                                     # 00413b99  jne 0x413c55
+    {disp32} jne loc_00413c55                        # 00413b99
     cmp word ptr [ebp - 0x24], 1                     # 00413b9f
-    jne . + 0x1ba                                    # 00413ba4  jne 0x413d5e
+    {disp32} jne loc_00413d5e                        # 00413ba4
     cmp word ptr [ebp - 0x22], ax                    # 00413baa
-    jne . + 0xb2                                     # 00413bae  jne 0x413c60
-    push 0x44fa60                                    # 00413bb4
+    {disp32} jne loc_00413c60                        # 00413bae
+    push OFFSET FLAT:data_0044fa60                   # 00413bb4
     push ebx                                         # 00413bb9
-    call . - 0xa5aa                                  # 00413bba  call 0x409610
+    call sc_sprintf                                  # 00413bba
     lea eax, [ebp - 0x944]                           # 00413bbf
     push eax                                         # 00413bc5
     lea eax, [ebp - 0x9c4]                           # 00413bc6
@@ -3990,49 +5342,65 @@
     lea eax, [ebp - 0xfc4]                           # 00413c1a
     push eax                                         # 00413c20
     lea eax, [ebx + 0x400]                           # 00413c21
-    push 0x44fbe8                                    # 00413c27
+    push OFFSET FLAT:data_0044fbe8                   # 00413c27
     push eax                                         # 00413c2c
-    call . - 0xa61d                                  # 00413c2d  call 0x409610
+    call sc_sprintf                                  # 00413c2d
     add esp, 0x48                                    # 00413c32
     lea eax, [ebp - 0x844]                           # 00413c35
     push eax                                         # 00413c3b
     lea eax, [ebx + 0x800]                           # 00413c3c
-    push 0x44fc7c                                    # 00413c42
+    push OFFSET FLAT:data_0044fc7c                   # 00413c42
     push eax                                         # 00413c47
-    call . - 0xa638                                  # 00413c48  call 0x409610
+    call sc_sprintf                                  # 00413c48
     add esp, 0xc                                     # 00413c4d
-    jmp . + 0x1a10                                   # 00413c50  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00413c50
+.globl loc_00413c55
+loc_00413c55:
     cmp word ptr [ebp - 0x24], 1                     # 00413c55
-    jne . + 0x104                                    # 00413c5a  jne 0x413d5e
-    mov ecx, 0x44fa58                                # 00413c60
+    {disp32} jne loc_00413d5e                        # 00413c5a
+.globl loc_00413c60
+loc_00413c60:
+    mov ecx, OFFSET FLAT:data_0044fa58               # 00413c60
     lea eax, [ebp - 0x844]                           # 00413c65
     {disp8} nop dword ptr [eax + eax]                # 00413c6b
+.globl loc_00413c70
+loc_00413c70:
+.Lloc_00413c70:
     mov dl, byte ptr [eax]                           # 00413c70
     cmp dl, byte ptr [ecx]                           # 00413c72
-    jne . + 0x1c                                     # 00413c74  jne 0x413c90
+    jne .Lloc_00413c90                               # 00413c74
     test dl, dl                                      # 00413c76
-    je . + 0x14                                      # 00413c78  je 0x413c8c
+    je .Lloc_00413c8c                                # 00413c78
     mov dl, byte ptr [eax + 1]                       # 00413c7a
     cmp dl, byte ptr [ecx + 1]                       # 00413c7d
-    jne . + 0x10                                     # 00413c80  jne 0x413c90
+    jne .Lloc_00413c90                               # 00413c80
     add eax, 2                                       # 00413c82
     add ecx, 2                                       # 00413c85
     test dl, dl                                      # 00413c88
-    jne . - 0x1a                                     # 00413c8a  jne 0x413c70
+    jne .Lloc_00413c70                               # 00413c8a
+.globl loc_00413c8c
+loc_00413c8c:
+.Lloc_00413c8c:
     {load} xor eax, eax                              # 00413c8c
-    jmp . + 0x7                                      # 00413c8e  jmp 0x413c95
+    jmp .Lloc_00413c95                               # 00413c8e
+.globl loc_00413c90
+loc_00413c90:
+.Lloc_00413c90:
     {load} sbb eax, eax                              # 00413c90
     or eax, 1                                        # 00413c92
+.globl loc_00413c95
+loc_00413c95:
+.Lloc_00413c95:
     test eax, eax                                    # 00413c95
-    jne . + 0xc7                                     # 00413c97  jne 0x413d5e
+    {disp32} jne loc_00413d5e                        # 00413c97
     mov ax, word ptr [ebp - 0x22]                    # 00413c9d
     cmp ax, 1                                        # 00413ca1
-    jne . + 0x1c7                                    # 00413ca5  jne 0x413e6c
+    {disp32} jne loc_00413e6c                        # 00413ca5
     cmp word ptr [ebp - 0x20], 0                     # 00413cab
-    jne . + 0xbc                                     # 00413cb0  jne 0x413d6c
-    push 0x44fa60                                    # 00413cb6
+    {disp32} jne loc_00413d6c                        # 00413cb0
+    push OFFSET FLAT:data_0044fa60                   # 00413cb6
     push ebx                                         # 00413cbb
-    call . - 0xa6ac                                  # 00413cbc  call 0x409610
+    call sc_sprintf                                  # 00413cbc
     lea eax, [ebp - 0x8c4]                           # 00413cc1
     push eax                                         # 00413cc7
     lea eax, [ebp - 0x944]                           # 00413cc8
@@ -4064,48 +5432,64 @@
     lea eax, [ebp - 0xfc4]                           # 00413d23
     push eax                                         # 00413d29
     lea eax, [ebx + 0x400]                           # 00413d2a
-    push 0x44fc14                                    # 00413d30
+    push OFFSET FLAT:data_0044fc14                   # 00413d30
     push eax                                         # 00413d35
-    call . - 0xa726                                  # 00413d36  call 0x409610
+    call sc_sprintf                                  # 00413d36
     add esp, 0x4c                                    # 00413d3b
     lea eax, [ebp - 0x7c4]                           # 00413d3e
     push eax                                         # 00413d44
     lea eax, [ebx + 0x800]                           # 00413d45
-    push 0x44fc7c                                    # 00413d4b
+    push OFFSET FLAT:data_0044fc7c                   # 00413d4b
     push eax                                         # 00413d50
-    call . - 0xa741                                  # 00413d51  call 0x409610
+    call sc_sprintf                                  # 00413d51
     add esp, 0xc                                     # 00413d56
-    jmp . + 0x1907                                   # 00413d59  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00413d59
+.globl loc_00413d5e
+loc_00413d5e:
     mov ax, word ptr [ebp - 0x22]                    # 00413d5e
     cmp ax, 1                                        # 00413d62
-    jne . + 0x106                                    # 00413d66  jne 0x413e6c
-    mov ecx, 0x44fa58                                # 00413d6c
+    {disp32} jne loc_00413e6c                        # 00413d66
+.globl loc_00413d6c
+loc_00413d6c:
+    mov ecx, OFFSET FLAT:data_0044fa58               # 00413d6c
     lea eax, [ebp - 0x7c4]                           # 00413d71
+.globl loc_00413d77
+loc_00413d77:
+.Lloc_00413d77:
     mov dl, byte ptr [eax]                           # 00413d77
     cmp dl, byte ptr [ecx]                           # 00413d79
-    jne . + 0x1c                                     # 00413d7b  jne 0x413d97
+    jne .Lloc_00413d97                               # 00413d7b
     test dl, dl                                      # 00413d7d
-    je . + 0x14                                      # 00413d7f  je 0x413d93
+    je .Lloc_00413d93                                # 00413d7f
     mov dl, byte ptr [eax + 1]                       # 00413d81
     cmp dl, byte ptr [ecx + 1]                       # 00413d84
-    jne . + 0x10                                     # 00413d87  jne 0x413d97
+    jne .Lloc_00413d97                               # 00413d87
     add eax, 2                                       # 00413d89
     add ecx, 2                                       # 00413d8c
     test dl, dl                                      # 00413d8f
-    jne . - 0x1a                                     # 00413d91  jne 0x413d77
+    jne .Lloc_00413d77                               # 00413d91
+.globl loc_00413d93
+loc_00413d93:
+.Lloc_00413d93:
     {load} xor eax, eax                              # 00413d93
-    jmp . + 0x7                                      # 00413d95  jmp 0x413d9c
+    jmp .Lloc_00413d9c                               # 00413d95
+.globl loc_00413d97
+loc_00413d97:
+.Lloc_00413d97:
     {load} sbb eax, eax                              # 00413d97
     or eax, 1                                        # 00413d99
+.globl loc_00413d9c
+loc_00413d9c:
+.Lloc_00413d9c:
     test eax, eax                                    # 00413d9c
-    jne . + 0xca                                     # 00413d9e  jne 0x413e68
+    {disp32} jne loc_00413e68                        # 00413d9e
     cmp word ptr [ebp - 0x20], 1                     # 00413da4
-    jne . + 0xbf                                     # 00413da9  jne 0x413e68
+    {disp32} jne loc_00413e68                        # 00413da9
     cmp word ptr [ebp - 0x1e], ax                    # 00413daf
-    jne . + 0xb5                                     # 00413db3  jne 0x413e68
-    push 0x44fa60                                    # 00413db9
+    {disp32} jne loc_00413e68                        # 00413db3
+    push OFFSET FLAT:data_0044fa60                   # 00413db9
     push ebx                                         # 00413dbe
-    call . - 0xa7af                                  # 00413dbf  call 0x409610
+    call sc_sprintf                                  # 00413dbf
     lea eax, [ebp - 0x844]                           # 00413dc4
     push eax                                         # 00413dca
     lea eax, [ebp - 0x8c4]                           # 00413dcb
@@ -4139,113 +5523,141 @@
     lea eax, [ebp - 0xfc4]                           # 00413e2d
     push eax                                         # 00413e33
     lea eax, [ebx + 0x400]                           # 00413e34
-    push 0x44fc44                                    # 00413e3a
+    push OFFSET FLAT:data_0044fc44                   # 00413e3a
     push eax                                         # 00413e3f
-    call . - 0xa830                                  # 00413e40  call 0x409610
+    call sc_sprintf                                  # 00413e40
     add esp, 0x50                                    # 00413e45
     lea eax, [ebp - 0x744]                           # 00413e48
     push eax                                         # 00413e4e
     lea eax, [ebx + 0x800]                           # 00413e4f
-    push 0x44fc7c                                    # 00413e55
+    push OFFSET FLAT:data_0044fc7c                   # 00413e55
     push eax                                         # 00413e5a
-    call . - 0xa84b                                  # 00413e5b  call 0x409610
+    call sc_sprintf                                  # 00413e5b
     add esp, 0xc                                     # 00413e60
-    jmp . + 0x17fd                                   # 00413e63  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00413e63
+.globl loc_00413e68
+loc_00413e68:
     mov ax, word ptr [ebp - 0x22]                    # 00413e68
+.globl loc_00413e6c
+loc_00413e6c:
     mov cx, word ptr [ebp - 0x40]                    # 00413e6c
     cmp cx, 0xf                                      # 00413e70
-    jne . + 0x19                                     # 00413e74  jne 0x413e8d
+    jne .Lloc_00413e8d                               # 00413e74
     mov cx, word ptr [ebp - 0x3c]                    # 00413e76
     test cx, cx                                      # 00413e7a
-    jne . + 0x10b                                    # 00413e7d  jne 0x413f88
-    push 0x44fc90                                    # 00413e83
-    jmp . - 0x16f0                                   # 00413e88  jmp 0x412798
+    {disp32} jne loc_00413f88                        # 00413e7d
+    push OFFSET FLAT:data_0044fc90                   # 00413e83
+    {disp32} jmp loc_00412798                        # 00413e88
+.globl loc_00413e8d
+loc_00413e8d:
+.Lloc_00413e8d:
     cmp cx, 0xd                                      # 00413e8d
-    jne . + 0x41                                     # 00413e91  jne 0x413ed2
+    jne .Lloc_00413ed2                               # 00413e91
     mov cx, word ptr [ebp - 0x3c]                    # 00413e93
     test cx, cx                                      # 00413e97
-    jne . + 0xee                                     # 00413e9a  jne 0x413f88
-    push 0x44fc90                                    # 00413ea0
+    {disp32} jne loc_00413f88                        # 00413e9a
+    push OFFSET FLAT:data_0044fc90                   # 00413ea0
     push ebx                                         # 00413ea5
-    call . - 0xa896                                  # 00413ea6  call 0x409610
+    call sc_sprintf                                  # 00413ea6
     lea eax, [ebp - 0xfc4]                           # 00413eab
     push eax                                         # 00413eb1
     lea eax, [ebp - 0xec4]                           # 00413eb2
     push eax                                         # 00413eb8
     lea eax, [ebx + 0x400]                           # 00413eb9
-    push 0x44fa68                                    # 00413ebf
+    push OFFSET FLAT:data_0044fa68                   # 00413ebf
     push eax                                         # 00413ec4
-    call . - 0xa8b5                                  # 00413ec5  call 0x409610
+    call sc_sprintf                                  # 00413ec5
     add esp, 0x18                                    # 00413eca
-    jmp . + 0x1793                                   # 00413ecd  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00413ecd
+.globl loc_00413ed2
+loc_00413ed2:
+.Lloc_00413ed2:
     cmp cx, 0x10                                     # 00413ed2
-    jne . + 0x19                                     # 00413ed6  jne 0x413eef
+    jne .Lloc_00413eef                               # 00413ed6
     mov cx, word ptr [ebp - 0x3c]                    # 00413ed8
     test cx, cx                                      # 00413edc
-    jne . + 0xa9                                     # 00413edf  jne 0x413f88
-    push 0x44fc90                                    # 00413ee5
-    jmp . - 0x17c4                                   # 00413eea  jmp 0x412726
+    {disp32} jne loc_00413f88                        # 00413edf
+    push OFFSET FLAT:data_0044fc90                   # 00413ee5
+    {disp32} jmp loc_00412726                        # 00413eea
+.globl loc_00413eef
+loc_00413eef:
+.Lloc_00413eef:
     cmp cx, 0xe                                      # 00413eef
-    jne . + 0x41                                     # 00413ef3  jne 0x413f34
+    jne .Lloc_00413f34                               # 00413ef3
     mov cx, word ptr [ebp - 0x3c]                    # 00413ef5
     test cx, cx                                      # 00413ef9
-    jne . + 0x8c                                     # 00413efc  jne 0x413f88
-    push 0x44fc90                                    # 00413f02
+    {disp32} jne loc_00413f88                        # 00413efc
+    push OFFSET FLAT:data_0044fc90                   # 00413f02
     push ebx                                         # 00413f07
-    call . - 0xa8f8                                  # 00413f08  call 0x409610
+    call sc_sprintf                                  # 00413f08
     lea eax, [ebp - 0xec4]                           # 00413f0d
     push eax                                         # 00413f13
     lea eax, [ebp - 0xfc4]                           # 00413f14
     push eax                                         # 00413f1a
     lea eax, [ebx + 0x400]                           # 00413f1b
-    push 0x44fa68                                    # 00413f21
+    push OFFSET FLAT:data_0044fa68                   # 00413f21
     push eax                                         # 00413f26
-    call . - 0xa917                                  # 00413f27  call 0x409610
+    call sc_sprintf                                  # 00413f27
     add esp, 0x18                                    # 00413f2c
-    jmp . + 0x1731                                   # 00413f2f  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00413f2f
+.globl loc_00413f34
+loc_00413f34:
+.Lloc_00413f34:
     cmp cx, 6                                        # 00413f34
-    jne . + 0x3d                                     # 00413f38  jne 0x413f75
+    jne .Lloc_00413f75                               # 00413f38
     mov cx, word ptr [ebp - 0x3c]                    # 00413f3a
     test cx, cx                                      # 00413f3e
-    jne . + 0x47                                     # 00413f41  jne 0x413f88
-    push 0x44fc90                                    # 00413f43
+    jne .Lloc_00413f88                               # 00413f41
+    push OFFSET FLAT:data_0044fc90                   # 00413f43
     push ebx                                         # 00413f48
-    call . - 0xa939                                  # 00413f49  call 0x409610
+    call sc_sprintf                                  # 00413f49
     lea eax, [ebp - 0xec4]                           # 00413f4e
     push eax                                         # 00413f54
     lea eax, [ebp - 0xfc4]                           # 00413f55
     push eax                                         # 00413f5b
     lea eax, [ebx + 0x400]                           # 00413f5c
-    push 0x44f8c4                                    # 00413f62
+    push OFFSET FLAT:data_0044f8c4                   # 00413f62
     push eax                                         # 00413f67
-    call . - 0xa958                                  # 00413f68  call 0x409610
+    call sc_sprintf                                  # 00413f68
     add esp, 0x18                                    # 00413f6d
-    jmp . + 0x16f0                                   # 00413f70  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00413f70
+.globl loc_00413f75
+loc_00413f75:
+.Lloc_00413f75:
     test cx, cx                                      # 00413f75
-    jne . + 0xc                                      # 00413f78  jne 0x413f84
-    push 0x44fc90                                    # 00413f7a
-    jmp . - 0x176f                                   # 00413f7f  jmp 0x412810
+    jne .Lloc_00413f84                               # 00413f78
+    push OFFSET FLAT:data_0044fc90                   # 00413f7a
+    {disp32} jmp loc_00412810                        # 00413f7f
+.globl loc_00413f84
+loc_00413f84:
+.Lloc_00413f84:
     mov cx, word ptr [ebp - 0x3c]                    # 00413f84
+.globl loc_00413f88
+loc_00413f88:
+.Lloc_00413f88:
     cmp word ptr [ebp - 0x3e], 0                     # 00413f88
-    jne . + 0x34                                     # 00413f8d  jne 0x413fc1
-    push 0x44fc90                                    # 00413f8f
+    jne .Lloc_00413fc1                               # 00413f8d
+    push OFFSET FLAT:data_0044fc90                   # 00413f8f
     push ebx                                         # 00413f94
-    call . - 0xa985                                  # 00413f95  call 0x409610
+    call sc_sprintf                                  # 00413f95
     lea eax, [ebp - 0xf44]                           # 00413f9a
     push eax                                         # 00413fa0
     lea eax, [ebp - 0xfc4]                           # 00413fa1
     push eax                                         # 00413fa7
     lea eax, [ebx + 0x400]                           # 00413fa8
-    push 0x44fac8                                    # 00413fae
+    push OFFSET FLAT:data_0044fac8                   # 00413fae
     push eax                                         # 00413fb3
-    call . - 0xa9a4                                  # 00413fb4  call 0x409610
+    call sc_sprintf                                  # 00413fb4
     add esp, 0x18                                    # 00413fb9
-    jmp . + 0x16a4                                   # 00413fbc  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00413fbc
+.globl loc_00413fc1
+loc_00413fc1:
+.Lloc_00413fc1:
     test cx, cx                                      # 00413fc1
-    jne . + 0x3b                                     # 00413fc4  jne 0x413fff
-    push 0x44fc90                                    # 00413fc6
+    jne .Lloc_00413fff                               # 00413fc4
+    push OFFSET FLAT:data_0044fc90                   # 00413fc6
     push ebx                                         # 00413fcb
-    call . - 0xa9bc                                  # 00413fcc  call 0x409610
+    call sc_sprintf                                  # 00413fcc
     lea eax, [ebp - 0xec4]                           # 00413fd1
     push eax                                         # 00413fd7
     lea eax, [ebp - 0xf44]                           # 00413fd8
@@ -4253,16 +5665,19 @@
     lea eax, [ebp - 0xfc4]                           # 00413fdf
     push eax                                         # 00413fe5
     lea eax, [ebx + 0x400]                           # 00413fe6
-    push 0x44fad0                                    # 00413fec
+    push OFFSET FLAT:data_0044fad0                   # 00413fec
     push eax                                         # 00413ff1
-    call . - 0xa9e2                                  # 00413ff2  call 0x409610
+    call sc_sprintf                                  # 00413ff2
     add esp, 0x1c                                    # 00413ff7
-    jmp . + 0x1666                                   # 00413ffa  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00413ffa
+.globl loc_00413fff
+loc_00413fff:
+.Lloc_00413fff:
     cmp word ptr [ebp - 0x3a], 0                     # 00413fff
-    jne . + 0x42                                     # 00414004  jne 0x414046
-    push 0x44fc90                                    # 00414006
+    jne .Lloc_00414046                               # 00414004
+    push OFFSET FLAT:data_0044fc90                   # 00414006
     push ebx                                         # 0041400b
-    call . - 0xa9fc                                  # 0041400c  call 0x409610
+    call sc_sprintf                                  # 0041400c
     lea eax, [ebp - 0xe44]                           # 00414011
     push eax                                         # 00414017
     lea eax, [ebp - 0xec4]                           # 00414018
@@ -4272,16 +5687,19 @@
     lea eax, [ebp - 0xfc4]                           # 00414026
     push eax                                         # 0041402c
     lea eax, [ebx + 0x400]                           # 0041402d
-    push 0x44fadc                                    # 00414033
+    push OFFSET FLAT:data_0044fadc                   # 00414033
     push eax                                         # 00414038
-    call . - 0xaa29                                  # 00414039  call 0x409610
+    call sc_sprintf                                  # 00414039
     add esp, 0x20                                    # 0041403e
-    jmp . + 0x161f                                   # 00414041  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00414041
+.globl loc_00414046
+loc_00414046:
+.Lloc_00414046:
     test si, si                                      # 00414046
-    jne . + 0x49                                     # 00414049  jne 0x414092
-    push 0x44fc90                                    # 0041404b
+    jne .Lloc_00414092                               # 00414049
+    push OFFSET FLAT:data_0044fc90                   # 0041404b
     push ebx                                         # 00414050
-    call . - 0xaa41                                  # 00414051  call 0x409610
+    call sc_sprintf                                  # 00414051
     lea eax, [ebp - 0xdc4]                           # 00414056
     push eax                                         # 0041405c
     lea eax, [ebp - 0xe44]                           # 0041405d
@@ -4293,16 +5711,19 @@
     lea eax, [ebp - 0xfc4]                           # 00414072
     push eax                                         # 00414078
     lea eax, [ebx + 0x400]                           # 00414079
-    push 0x44fae8                                    # 0041407f
+    push OFFSET FLAT:data_0044fae8                   # 0041407f
     push eax                                         # 00414084
-    call . - 0xaa75                                  # 00414085  call 0x409610
+    call sc_sprintf                                  # 00414085
     add esp, 0x24                                    # 0041408a
-    jmp . + 0x15d3                                   # 0041408d  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 0041408d
+.globl loc_00414092
+loc_00414092:
+.Lloc_00414092:
     test di, di                                      # 00414092
-    jne . + 0x50                                     # 00414095  jne 0x4140e5
-    push 0x44fc90                                    # 00414097
+    jne .Lloc_004140e5                               # 00414095
+    push OFFSET FLAT:data_0044fc90                   # 00414097
     push ebx                                         # 0041409c
-    call . - 0xaa8d                                  # 0041409d  call 0x409610
+    call sc_sprintf                                  # 0041409d
     lea eax, [ebp - 0xd44]                           # 004140a2
     push eax                                         # 004140a8
     lea eax, [ebp - 0xdc4]                           # 004140a9
@@ -4316,16 +5737,19 @@
     lea eax, [ebp - 0xfc4]                           # 004140c5
     push eax                                         # 004140cb
     lea eax, [ebx + 0x400]                           # 004140cc
-    push 0x44faf8                                    # 004140d2
+    push OFFSET FLAT:data_0044faf8                   # 004140d2
     push eax                                         # 004140d7
-    call . - 0xaac8                                  # 004140d8  call 0x409610
+    call sc_sprintf                                  # 004140d8
     add esp, 0x28                                    # 004140dd
-    jmp . + 0x1580                                   # 004140e0  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 004140e0
+.globl loc_004140e5
+loc_004140e5:
+.Lloc_004140e5:
     cmp word ptr [ebp - 0x34], 0                     # 004140e5
-    jne . + 0x57                                     # 004140ea  jne 0x414141
-    push 0x44fc90                                    # 004140ec
+    jne .Lloc_00414141                               # 004140ea
+    push OFFSET FLAT:data_0044fc90                   # 004140ec
     push ebx                                         # 004140f1
-    call . - 0xaae2                                  # 004140f2  call 0x409610
+    call sc_sprintf                                  # 004140f2
     lea eax, [ebp - 0xcc4]                           # 004140f7
     push eax                                         # 004140fd
     lea eax, [ebp - 0xd44]                           # 004140fe
@@ -4341,16 +5765,19 @@
     lea eax, [ebp - 0xfc4]                           # 00414121
     push eax                                         # 00414127
     lea eax, [ebx + 0x400]                           # 00414128
-    push 0x44fb0c                                    # 0041412e
+    push OFFSET FLAT:data_0044fb0c                   # 0041412e
     push eax                                         # 00414133
-    call . - 0xab24                                  # 00414134  call 0x409610
+    call sc_sprintf                                  # 00414134
     add esp, 0x2c                                    # 00414139
-    jmp . + 0x1524                                   # 0041413c  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 0041413c
+.globl loc_00414141
+loc_00414141:
+.Lloc_00414141:
     cmp word ptr [ebp - 0x32], 0                     # 00414141
-    jne . + 0x5e                                     # 00414146  jne 0x4141a4
-    push 0x44fc90                                    # 00414148
+    jne .Lloc_004141a4                               # 00414146
+    push OFFSET FLAT:data_0044fc90                   # 00414148
     push ebx                                         # 0041414d
-    call . - 0xab3e                                  # 0041414e  call 0x409610
+    call sc_sprintf                                  # 0041414e
     lea eax, [ebp - 0xc44]                           # 00414153
     push eax                                         # 00414159
     lea eax, [ebp - 0xcc4]                           # 0041415a
@@ -4368,16 +5795,19 @@
     lea eax, [ebp - 0xfc4]                           # 00414184
     push eax                                         # 0041418a
     lea eax, [ebx + 0x400]                           # 0041418b
-    push 0x44fb24                                    # 00414191
+    push OFFSET FLAT:data_0044fb24                   # 00414191
     push eax                                         # 00414196
-    call . - 0xab87                                  # 00414197  call 0x409610
+    call sc_sprintf                                  # 00414197
     add esp, 0x30                                    # 0041419c
-    jmp . + 0x14c1                                   # 0041419f  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 0041419f
+.globl loc_004141a4
+loc_004141a4:
+.Lloc_004141a4:
     cmp word ptr [ebp - 0x30], 0                     # 004141a4
-    jne . + 0x65                                     # 004141a9  jne 0x41420e
-    push 0x44fc90                                    # 004141ab
+    jne .Lloc_0041420e                               # 004141a9
+    push OFFSET FLAT:data_0044fc90                   # 004141ab
     push ebx                                         # 004141b0
-    call . - 0xaba1                                  # 004141b1  call 0x409610
+    call sc_sprintf                                  # 004141b1
     lea eax, [ebp - 0xbc4]                           # 004141b6
     push eax                                         # 004141bc
     lea eax, [ebp - 0xc44]                           # 004141bd
@@ -4397,16 +5827,19 @@
     lea eax, [ebp - 0xfc4]                           # 004141ee
     push eax                                         # 004141f4
     lea eax, [ebx + 0x400]                           # 004141f5
-    push 0x44fb3c                                    # 004141fb
+    push OFFSET FLAT:data_0044fb3c                   # 004141fb
     push eax                                         # 00414200
-    call . - 0xabf1                                  # 00414201  call 0x409610
+    call sc_sprintf                                  # 00414201
     add esp, 0x34                                    # 00414206
-    jmp . + 0x1457                                   # 00414209  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00414209
+.globl loc_0041420e
+loc_0041420e:
+.Lloc_0041420e:
     cmp word ptr [ebp - 0x2e], 0                     # 0041420e
-    jne . + 0x6c                                     # 00414213  jne 0x41427f
-    push 0x44fc90                                    # 00414215
+    jne .Lloc_0041427f                               # 00414213
+    push OFFSET FLAT:data_0044fc90                   # 00414215
     push ebx                                         # 0041421a
-    call . - 0xac0b                                  # 0041421b  call 0x409610
+    call sc_sprintf                                  # 0041421b
     lea eax, [ebp - 0xb44]                           # 00414220
     push eax                                         # 00414226
     lea eax, [ebp - 0xbc4]                           # 00414227
@@ -4428,16 +5861,19 @@
     lea eax, [ebp - 0xfc4]                           # 0041425f
     push eax                                         # 00414265
     lea eax, [ebx + 0x400]                           # 00414266
-    push 0x44fb58                                    # 0041426c
+    push OFFSET FLAT:data_0044fb58                   # 0041426c
     push eax                                         # 00414271
-    call . - 0xac62                                  # 00414272  call 0x409610
+    call sc_sprintf                                  # 00414272
     add esp, 0x38                                    # 00414277
-    jmp . + 0x13e6                                   # 0041427a  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 0041427a
+.globl loc_0041427f
+loc_0041427f:
+.Lloc_0041427f:
     cmp word ptr [ebp - 0x2c], 0                     # 0041427f
-    jne . + 0x73                                     # 00414284  jne 0x4142f7
-    push 0x44fc90                                    # 00414286
+    jne .Lloc_004142f7                               # 00414284
+    push OFFSET FLAT:data_0044fc90                   # 00414286
     push ebx                                         # 0041428b
-    call . - 0xac7c                                  # 0041428c  call 0x409610
+    call sc_sprintf                                  # 0041428c
     lea eax, [ebp - 0xac4]                           # 00414291
     push eax                                         # 00414297
     lea eax, [ebp - 0xb44]                           # 00414298
@@ -4461,16 +5897,19 @@
     lea eax, [ebp - 0xfc4]                           # 004142d7
     push eax                                         # 004142dd
     lea eax, [ebx + 0x400]                           # 004142de
-    push 0x44fb78                                    # 004142e4
+    push OFFSET FLAT:data_0044fb78                   # 004142e4
     push eax                                         # 004142e9
-    call . - 0xacda                                  # 004142ea  call 0x409610
+    call sc_sprintf                                  # 004142ea
     add esp, 0x3c                                    # 004142ef
-    jmp . + 0x136e                                   # 004142f2  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 004142f2
+.globl loc_004142f7
+loc_004142f7:
+.Lloc_004142f7:
     cmp word ptr [ebp - 0x2a], 0                     # 004142f7
-    jne . + 0x7a                                     # 004142fc  jne 0x414376
-    push 0x44fc90                                    # 004142fe
+    jne .Lloc_00414376                               # 004142fc
+    push OFFSET FLAT:data_0044fc90                   # 004142fe
     push ebx                                         # 00414303
-    call . - 0xacf4                                  # 00414304  call 0x409610
+    call sc_sprintf                                  # 00414304
     lea eax, [ebp - 0xa44]                           # 00414309
     push eax                                         # 0041430f
     lea eax, [ebp - 0xac4]                           # 00414310
@@ -4496,16 +5935,19 @@
     lea eax, [ebp - 0xfc4]                           # 00414356
     push eax                                         # 0041435c
     lea eax, [ebx + 0x400]                           # 0041435d
-    push 0x44fb9c                                    # 00414363
+    push OFFSET FLAT:data_0044fb9c                   # 00414363
     push eax                                         # 00414368
-    call . - 0xad59                                  # 00414369  call 0x409610
+    call sc_sprintf                                  # 00414369
     add esp, 0x40                                    # 0041436e
-    jmp . + 0x12ef                                   # 00414371  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00414371
+.globl loc_00414376
+loc_00414376:
+.Lloc_00414376:
     cmp word ptr [ebp - 0x28], 0                     # 00414376
-    jne . + 0x85                                     # 0041437b  jne 0x414400
-    push 0x44fc90                                    # 00414381
+    {disp32} jne loc_00414400                        # 0041437b
+    push OFFSET FLAT:data_0044fc90                   # 00414381
     push ebx                                         # 00414386
-    call . - 0xad77                                  # 00414387  call 0x409610
+    call sc_sprintf                                  # 00414387
     lea eax, [ebp - 0x9c4]                           # 0041438c
     push eax                                         # 00414392
     lea eax, [ebp - 0xa44]                           # 00414393
@@ -4533,16 +5975,18 @@
     lea eax, [ebp - 0xfc4]                           # 004143e0
     push eax                                         # 004143e6
     lea eax, [ebx + 0x400]                           # 004143e7
-    push 0x44fbc0                                    # 004143ed
+    push OFFSET FLAT:data_0044fbc0                   # 004143ed
     push eax                                         # 004143f2
-    call . - 0xade3                                  # 004143f3  call 0x409610
+    call sc_sprintf                                  # 004143f3
     add esp, 0x44                                    # 004143f8
-    jmp . + 0x1265                                   # 004143fb  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 004143fb
+.globl loc_00414400
+loc_00414400:
     cmp word ptr [ebp - 0x26], 0                     # 00414400
-    jne . + 0x8c                                     # 00414405  jne 0x414491
-    push 0x44fc90                                    # 0041440b
+    {disp32} jne loc_00414491                        # 00414405
+    push OFFSET FLAT:data_0044fc90                   # 0041440b
     push ebx                                         # 00414410
-    call . - 0xae01                                  # 00414411  call 0x409610
+    call sc_sprintf                                  # 00414411
     lea eax, [ebp - 0x944]                           # 00414416
     push eax                                         # 0041441c
     lea eax, [ebp - 0x9c4]                           # 0041441d
@@ -4572,16 +6016,18 @@
     lea eax, [ebp - 0xfc4]                           # 00414471
     push eax                                         # 00414477
     lea eax, [ebx + 0x400]                           # 00414478
-    push 0x44fbe8                                    # 0041447e
+    push OFFSET FLAT:data_0044fbe8                   # 0041447e
     push eax                                         # 00414483
-    call . - 0xae74                                  # 00414484  call 0x409610
+    call sc_sprintf                                  # 00414484
     add esp, 0x48                                    # 00414489
-    jmp . + 0x11d4                                   # 0041448c  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 0041448c
+.globl loc_00414491
+loc_00414491:
     cmp word ptr [ebp - 0x24], 0                     # 00414491
-    jne . + 0x93                                     # 00414496  jne 0x414529
-    push 0x44fc90                                    # 0041449c
+    {disp32} jne loc_00414529                        # 00414496
+    push OFFSET FLAT:data_0044fc90                   # 0041449c
     push ebx                                         # 004144a1
-    call . - 0xae92                                  # 004144a2  call 0x409610
+    call sc_sprintf                                  # 004144a2
     lea eax, [ebp - 0x8c4]                           # 004144a7
     push eax                                         # 004144ad
     lea eax, [ebp - 0x944]                           # 004144ae
@@ -4613,16 +6059,18 @@
     lea eax, [ebp - 0xfc4]                           # 00414509
     push eax                                         # 0041450f
     lea eax, [ebx + 0x400]                           # 00414510
-    push 0x44fc14                                    # 00414516
+    push OFFSET FLAT:data_0044fc14                   # 00414516
     push eax                                         # 0041451b
-    call . - 0xaf0c                                  # 0041451c  call 0x409610
+    call sc_sprintf                                  # 0041451c
     add esp, 0x4c                                    # 00414521
-    jmp . + 0x113c                                   # 00414524  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00414524
+.globl loc_00414529
+loc_00414529:
     test ax, ax                                      # 00414529
-    jne . + 0x1134                                   # 0041452c  jne 0x415660
-    push 0x44fc90                                    # 00414532
+    {disp32} jne loc_00415660                        # 0041452c
+    push OFFSET FLAT:data_0044fc90                   # 00414532
     push ebx                                         # 00414537
-    call . - 0xaf28                                  # 00414538  call 0x409610
+    call sc_sprintf                                  # 00414538
     lea eax, [ebp - 0x844]                           # 0041453d
     push eax                                         # 00414543
     lea eax, [ebp - 0x8c4]                           # 00414544
@@ -4656,128 +6104,166 @@
     lea eax, [ebp - 0xfc4]                           # 004145a6
     push eax                                         # 004145ac
     lea eax, [ebx + 0x400]                           # 004145ad
-    push 0x44fc44                                    # 004145b3
+    push OFFSET FLAT:data_0044fc44                   # 004145b3
     push eax                                         # 004145b8
-    call . - 0xafa9                                  # 004145b9  call 0x409610
+    call sc_sprintf                                  # 004145b9
     add esp, 0x50                                    # 004145be
-    jmp . + 0x109f                                   # 004145c1  jmp 0x415660
-    mov ecx, 0x44f870                                # 004145c6
+    {disp32} jmp loc_00415660                        # 004145c1
+.globl loc_004145c6
+loc_004145c6:
+    mov ecx, OFFSET FLAT:data_0044f870               # 004145c6
     lea eax, [ebp - 0x1044]                          # 004145cb
+.globl loc_004145d1
+loc_004145d1:
+.Lloc_004145d1:
     mov dl, byte ptr [eax]                           # 004145d1
     cmp dl, byte ptr [ecx]                           # 004145d3
     mov byte ptr [ebp - 0x1045], dl                  # 004145d5
     mov dx, word ptr [ebp - 0x42]                    # 004145db
-    jne . + 0x30                                     # 004145df  jne 0x41460f
+    jne .Lloc_0041460f                               # 004145df
     cmp byte ptr [ebp - 0x1045], 0                   # 004145e1
-    je . + 0x23                                      # 004145e8  je 0x41460b
+    je .Lloc_0041460b                                # 004145e8
     mov dl, byte ptr [eax + 1]                       # 004145ea
     cmp dl, byte ptr [ecx + 1]                       # 004145ed
     mov byte ptr [ebp - 0x1045], dl                  # 004145f0
     mov dx, word ptr [ebp - 0x42]                    # 004145f6
-    jne . + 0x15                                     # 004145fa  jne 0x41460f
+    jne .Lloc_0041460f                               # 004145fa
     add eax, 2                                       # 004145fc
     add ecx, 2                                       # 004145ff
     cmp byte ptr [ebp - 0x1045], 0                   # 00414602
-    jne . - 0x38                                     # 00414609  jne 0x4145d1
+    jne .Lloc_004145d1                               # 00414609
+.globl loc_0041460b
+loc_0041460b:
+.Lloc_0041460b:
     {load} xor eax, eax                              # 0041460b
-    jmp . + 0x7                                      # 0041460d  jmp 0x414614
+    jmp .Lloc_00414614                               # 0041460d
+.globl loc_0041460f
+loc_0041460f:
+.Lloc_0041460f:
     {load} sbb eax, eax                              # 0041460f
     or eax, 1                                        # 00414611
+.globl loc_00414614
+loc_00414614:
+.Lloc_00414614:
     test eax, eax                                    # 00414614
-    jne . + 0x75c                                    # 00414616  jne 0x414d72
+    {disp32} jne loc_00414d72                        # 00414616
     cmp di, 0xe                                      # 0041461c
-    jne . + 0x41                                     # 00414620  jne 0x414661
+    jne .Lloc_00414661                               # 00414620
     mov ax, word ptr [ebp - 0x3c]                    # 00414622
     test ax, ax                                      # 00414626
-    jne . + 0x107                                    # 00414629  jne 0x414730
-    push 0x44fc98                                    # 0041462f
+    {disp32} jne loc_00414730                        # 00414629
+    push OFFSET FLAT:data_0044fc98                   # 0041462f
     push ebx                                         # 00414634
-    call . - 0xb025                                  # 00414635  call 0x409610
+    call sc_sprintf                                  # 00414635
     lea eax, [ebp - 0xec4]                           # 0041463a
     push eax                                         # 00414640
     lea eax, [ebp - 0xfc4]                           # 00414641
     push eax                                         # 00414647
     lea eax, [ebx + 0x400]                           # 00414648
-    push 0x44fa68                                    # 0041464e
+    push OFFSET FLAT:data_0044fa68                   # 0041464e
     push eax                                         # 00414653
-    call . - 0xb044                                  # 00414654  call 0x409610
+    call sc_sprintf                                  # 00414654
     add esp, 0x18                                    # 00414659
-    jmp . + 0x1004                                   # 0041465c  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 0041465c
+.globl loc_00414661
+loc_00414661:
+.Lloc_00414661:
     cmp di, 0x10                                     # 00414661
-    jne . + 0x19                                     # 00414665  jne 0x41467e
+    jne .Lloc_0041467e                               # 00414665
     mov ax, word ptr [ebp - 0x3c]                    # 00414667
     test ax, ax                                      # 0041466b
-    jne . + 0xc2                                     # 0041466e  jne 0x414730
-    push 0x44fc98                                    # 00414674
-    jmp . - 0x1f53                                   # 00414679  jmp 0x412726
+    {disp32} jne loc_00414730                        # 0041466e
+    push OFFSET FLAT:data_0044fc98                   # 00414674
+    {disp32} jmp loc_00412726                        # 00414679
+.globl loc_0041467e
+loc_0041467e:
+.Lloc_0041467e:
     cmp di, 0xd                                      # 0041467e
-    jne . + 0x41                                     # 00414682  jne 0x4146c3
+    jne .Lloc_004146c3                               # 00414682
     mov ax, word ptr [ebp - 0x3c]                    # 00414684
     test ax, ax                                      # 00414688
-    jne . + 0xa5                                     # 0041468b  jne 0x414730
-    push 0x44fc98                                    # 00414691
+    {disp32} jne loc_00414730                        # 0041468b
+    push OFFSET FLAT:data_0044fc98                   # 00414691
     push ebx                                         # 00414696
-    call . - 0xb087                                  # 00414697  call 0x409610
+    call sc_sprintf                                  # 00414697
     lea eax, [ebp - 0xfc4]                           # 0041469c
     push eax                                         # 004146a2
     lea eax, [ebp - 0xec4]                           # 004146a3
     push eax                                         # 004146a9
     lea eax, [ebx + 0x400]                           # 004146aa
-    push 0x44fa68                                    # 004146b0
+    push OFFSET FLAT:data_0044fa68                   # 004146b0
     push eax                                         # 004146b5
-    call . - 0xb0a6                                  # 004146b6  call 0x409610
+    call sc_sprintf                                  # 004146b6
     add esp, 0x18                                    # 004146bb
-    jmp . + 0xfa2                                    # 004146be  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 004146be
+.globl loc_004146c3
+loc_004146c3:
+.Lloc_004146c3:
     cmp di, 0xf                                      # 004146c3
-    jne . + 0x15                                     # 004146c7  jne 0x4146dc
+    jne .Lloc_004146dc                               # 004146c7
     mov ax, word ptr [ebp - 0x3c]                    # 004146c9
     test ax, ax                                      # 004146cd
-    jne . + 0x60                                     # 004146d0  jne 0x414730
-    push 0x44fc98                                    # 004146d2
-    jmp . - 0x1f3f                                   # 004146d7  jmp 0x412798
+    jne .Lloc_00414730                               # 004146d0
+    push OFFSET FLAT:data_0044fc98                   # 004146d2
+    {disp32} jmp loc_00412798                        # 004146d7
+.globl loc_004146dc
+loc_004146dc:
+.Lloc_004146dc:
     cmp di, 6                                        # 004146dc
-    jne . + 0x3d                                     # 004146e0  jne 0x41471d
+    jne .Lloc_0041471d                               # 004146e0
     mov ax, word ptr [ebp - 0x3c]                    # 004146e2
     test ax, ax                                      # 004146e6
-    jne . + 0x47                                     # 004146e9  jne 0x414730
-    push 0x44fc98                                    # 004146eb
+    jne .Lloc_00414730                               # 004146e9
+    push OFFSET FLAT:data_0044fc98                   # 004146eb
     push ebx                                         # 004146f0
-    call . - 0xb0e1                                  # 004146f1  call 0x409610
+    call sc_sprintf                                  # 004146f1
     lea eax, [ebp - 0xec4]                           # 004146f6
     push eax                                         # 004146fc
     lea eax, [ebp - 0xfc4]                           # 004146fd
     push eax                                         # 00414703
     lea eax, [ebx + 0x400]                           # 00414704
-    push 0x44f8c4                                    # 0041470a
+    push OFFSET FLAT:data_0044f8c4                   # 0041470a
     push eax                                         # 0041470f
-    call . - 0xb100                                  # 00414710  call 0x409610
+    call sc_sprintf                                  # 00414710
     add esp, 0x18                                    # 00414715
-    jmp . + 0xf48                                    # 00414718  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00414718
+.globl loc_0041471d
+loc_0041471d:
+.Lloc_0041471d:
     test di, di                                      # 0041471d
-    jne . + 0xc                                      # 00414720  jne 0x41472c
-    push 0x44fc98                                    # 00414722
-    jmp . - 0x1f17                                   # 00414727  jmp 0x412810
+    jne .Lloc_0041472c                               # 00414720
+    push OFFSET FLAT:data_0044fc98                   # 00414722
+    {disp32} jmp loc_00412810                        # 00414727
+.globl loc_0041472c
+loc_0041472c:
+.Lloc_0041472c:
     mov ax, word ptr [ebp - 0x3c]                    # 0041472c
+.globl loc_00414730
+loc_00414730:
+.Lloc_00414730:
     test si, si                                      # 00414730
-    jne . + 0x34                                     # 00414733  jne 0x414767
-    push 0x44fc98                                    # 00414735
+    jne .Lloc_00414767                               # 00414733
+    push OFFSET FLAT:data_0044fc98                   # 00414735
     push ebx                                         # 0041473a
-    call . - 0xb12b                                  # 0041473b  call 0x409610
+    call sc_sprintf                                  # 0041473b
     lea eax, [ebp - 0xf44]                           # 00414740
     push eax                                         # 00414746
     lea eax, [ebp - 0xfc4]                           # 00414747
     push eax                                         # 0041474d
     lea eax, [ebx + 0x400]                           # 0041474e
-    push 0x44fac8                                    # 00414754
+    push OFFSET FLAT:data_0044fac8                   # 00414754
     push eax                                         # 00414759
-    call . - 0xb14a                                  # 0041475a  call 0x409610
+    call sc_sprintf                                  # 0041475a
     add esp, 0x18                                    # 0041475f
-    jmp . + 0xefe                                    # 00414762  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00414762
+.globl loc_00414767
+loc_00414767:
+.Lloc_00414767:
     test ax, ax                                      # 00414767
-    jne . + 0x3b                                     # 0041476a  jne 0x4147a5
-    push 0x44fc98                                    # 0041476c
+    jne .Lloc_004147a5                               # 0041476a
+    push OFFSET FLAT:data_0044fc98                   # 0041476c
     push ebx                                         # 00414771
-    call . - 0xb162                                  # 00414772  call 0x409610
+    call sc_sprintf                                  # 00414772
     lea eax, [ebp - 0xec4]                           # 00414777
     push eax                                         # 0041477d
     lea eax, [ebp - 0xf44]                           # 0041477e
@@ -4785,16 +6271,19 @@
     lea eax, [ebp - 0xfc4]                           # 00414785
     push eax                                         # 0041478b
     lea eax, [ebx + 0x400]                           # 0041478c
-    push 0x44fad0                                    # 00414792
+    push OFFSET FLAT:data_0044fad0                   # 00414792
     push eax                                         # 00414797
-    call . - 0xb188                                  # 00414798  call 0x409610
+    call sc_sprintf                                  # 00414798
     add esp, 0x1c                                    # 0041479d
-    jmp . + 0xec0                                    # 004147a0  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 004147a0
+.globl loc_004147a5
+loc_004147a5:
+.Lloc_004147a5:
     cmp word ptr [ebp - 0x3a], 0                     # 004147a5
-    jne . + 0x42                                     # 004147aa  jne 0x4147ec
-    push 0x44fc98                                    # 004147ac
+    jne .Lloc_004147ec                               # 004147aa
+    push OFFSET FLAT:data_0044fc98                   # 004147ac
     push ebx                                         # 004147b1
-    call . - 0xb1a2                                  # 004147b2  call 0x409610
+    call sc_sprintf                                  # 004147b2
     lea eax, [ebp - 0xe44]                           # 004147b7
     push eax                                         # 004147bd
     lea eax, [ebp - 0xec4]                           # 004147be
@@ -4804,16 +6293,19 @@
     lea eax, [ebp - 0xfc4]                           # 004147cc
     push eax                                         # 004147d2
     lea eax, [ebx + 0x400]                           # 004147d3
-    push 0x44fadc                                    # 004147d9
+    push OFFSET FLAT:data_0044fadc                   # 004147d9
     push eax                                         # 004147de
-    call . - 0xb1cf                                  # 004147df  call 0x409610
+    call sc_sprintf                                  # 004147df
     add esp, 0x20                                    # 004147e4
-    jmp . + 0xe79                                    # 004147e7  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 004147e7
+.globl loc_004147ec
+loc_004147ec:
+.Lloc_004147ec:
     cmp word ptr [ebp - 0x38], 0                     # 004147ec
-    jne . + 0x49                                     # 004147f1  jne 0x41483a
-    push 0x44fc98                                    # 004147f3
+    jne .Lloc_0041483a                               # 004147f1
+    push OFFSET FLAT:data_0044fc98                   # 004147f3
     push ebx                                         # 004147f8
-    call . - 0xb1e9                                  # 004147f9  call 0x409610
+    call sc_sprintf                                  # 004147f9
     lea eax, [ebp - 0xdc4]                           # 004147fe
     push eax                                         # 00414804
     lea eax, [ebp - 0xe44]                           # 00414805
@@ -4825,16 +6317,19 @@
     lea eax, [ebp - 0xfc4]                           # 0041481a
     push eax                                         # 00414820
     lea eax, [ebx + 0x400]                           # 00414821
-    push 0x44fae8                                    # 00414827
+    push OFFSET FLAT:data_0044fae8                   # 00414827
     push eax                                         # 0041482c
-    call . - 0xb21d                                  # 0041482d  call 0x409610
+    call sc_sprintf                                  # 0041482d
     add esp, 0x24                                    # 00414832
-    jmp . + 0xe2b                                    # 00414835  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00414835
+.globl loc_0041483a
+loc_0041483a:
+.Lloc_0041483a:
     cmp word ptr [ebp - 0x36], 0                     # 0041483a
-    jne . + 0x50                                     # 0041483f  jne 0x41488f
-    push 0x44fc98                                    # 00414841
+    jne .Lloc_0041488f                               # 0041483f
+    push OFFSET FLAT:data_0044fc98                   # 00414841
     push ebx                                         # 00414846
-    call . - 0xb237                                  # 00414847  call 0x409610
+    call sc_sprintf                                  # 00414847
     lea eax, [ebp - 0xd44]                           # 0041484c
     push eax                                         # 00414852
     lea eax, [ebp - 0xdc4]                           # 00414853
@@ -4848,16 +6343,19 @@
     lea eax, [ebp - 0xfc4]                           # 0041486f
     push eax                                         # 00414875
     lea eax, [ebx + 0x400]                           # 00414876
-    push 0x44faf8                                    # 0041487c
+    push OFFSET FLAT:data_0044faf8                   # 0041487c
     push eax                                         # 00414881
-    call . - 0xb272                                  # 00414882  call 0x409610
+    call sc_sprintf                                  # 00414882
     add esp, 0x28                                    # 00414887
-    jmp . + 0xdd6                                    # 0041488a  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 0041488a
+.globl loc_0041488f
+loc_0041488f:
+.Lloc_0041488f:
     cmp word ptr [ebp - 0x34], 0                     # 0041488f
-    jne . + 0x57                                     # 00414894  jne 0x4148eb
-    push 0x44fc98                                    # 00414896
+    jne .Lloc_004148eb                               # 00414894
+    push OFFSET FLAT:data_0044fc98                   # 00414896
     push ebx                                         # 0041489b
-    call . - 0xb28c                                  # 0041489c  call 0x409610
+    call sc_sprintf                                  # 0041489c
     lea eax, [ebp - 0xcc4]                           # 004148a1
     push eax                                         # 004148a7
     lea eax, [ebp - 0xd44]                           # 004148a8
@@ -4873,16 +6371,19 @@
     lea eax, [ebp - 0xfc4]                           # 004148cb
     push eax                                         # 004148d1
     lea eax, [ebx + 0x400]                           # 004148d2
-    push 0x44fb0c                                    # 004148d8
+    push OFFSET FLAT:data_0044fb0c                   # 004148d8
     push eax                                         # 004148dd
-    call . - 0xb2ce                                  # 004148de  call 0x409610
+    call sc_sprintf                                  # 004148de
     add esp, 0x2c                                    # 004148e3
-    jmp . + 0xd7a                                    # 004148e6  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 004148e6
+.globl loc_004148eb
+loc_004148eb:
+.Lloc_004148eb:
     cmp word ptr [ebp - 0x32], 0                     # 004148eb
-    jne . + 0x5e                                     # 004148f0  jne 0x41494e
-    push 0x44fc98                                    # 004148f2
+    jne .Lloc_0041494e                               # 004148f0
+    push OFFSET FLAT:data_0044fc98                   # 004148f2
     push ebx                                         # 004148f7
-    call . - 0xb2e8                                  # 004148f8  call 0x409610
+    call sc_sprintf                                  # 004148f8
     lea eax, [ebp - 0xc44]                           # 004148fd
     push eax                                         # 00414903
     lea eax, [ebp - 0xcc4]                           # 00414904
@@ -4900,16 +6401,19 @@
     lea eax, [ebp - 0xfc4]                           # 0041492e
     push eax                                         # 00414934
     lea eax, [ebx + 0x400]                           # 00414935
-    push 0x44fb24                                    # 0041493b
+    push OFFSET FLAT:data_0044fb24                   # 0041493b
     push eax                                         # 00414940
-    call . - 0xb331                                  # 00414941  call 0x409610
+    call sc_sprintf                                  # 00414941
     add esp, 0x30                                    # 00414946
-    jmp . + 0xd17                                    # 00414949  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00414949
+.globl loc_0041494e
+loc_0041494e:
+.Lloc_0041494e:
     cmp word ptr [ebp - 0x30], 0                     # 0041494e
-    jne . + 0x65                                     # 00414953  jne 0x4149b8
-    push 0x44fc98                                    # 00414955
+    jne .Lloc_004149b8                               # 00414953
+    push OFFSET FLAT:data_0044fc98                   # 00414955
     push ebx                                         # 0041495a
-    call . - 0xb34b                                  # 0041495b  call 0x409610
+    call sc_sprintf                                  # 0041495b
     lea eax, [ebp - 0xbc4]                           # 00414960
     push eax                                         # 00414966
     lea eax, [ebp - 0xc44]                           # 00414967
@@ -4929,16 +6433,19 @@
     lea eax, [ebp - 0xfc4]                           # 00414998
     push eax                                         # 0041499e
     lea eax, [ebx + 0x400]                           # 0041499f
-    push 0x44fb3c                                    # 004149a5
+    push OFFSET FLAT:data_0044fb3c                   # 004149a5
     push eax                                         # 004149aa
-    call . - 0xb39b                                  # 004149ab  call 0x409610
+    call sc_sprintf                                  # 004149ab
     add esp, 0x34                                    # 004149b0
-    jmp . + 0xcad                                    # 004149b3  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 004149b3
+.globl loc_004149b8
+loc_004149b8:
+.Lloc_004149b8:
     cmp word ptr [ebp - 0x2e], 0                     # 004149b8
-    jne . + 0x6c                                     # 004149bd  jne 0x414a29
-    push 0x44fc98                                    # 004149bf
+    jne .Lloc_00414a29                               # 004149bd
+    push OFFSET FLAT:data_0044fc98                   # 004149bf
     push ebx                                         # 004149c4
-    call . - 0xb3b5                                  # 004149c5  call 0x409610
+    call sc_sprintf                                  # 004149c5
     lea eax, [ebp - 0xb44]                           # 004149ca
     push eax                                         # 004149d0
     lea eax, [ebp - 0xbc4]                           # 004149d1
@@ -4960,16 +6467,19 @@
     lea eax, [ebp - 0xfc4]                           # 00414a09
     push eax                                         # 00414a0f
     lea eax, [ebx + 0x400]                           # 00414a10
-    push 0x44fb58                                    # 00414a16
+    push OFFSET FLAT:data_0044fb58                   # 00414a16
     push eax                                         # 00414a1b
-    call . - 0xb40c                                  # 00414a1c  call 0x409610
+    call sc_sprintf                                  # 00414a1c
     add esp, 0x38                                    # 00414a21
-    jmp . + 0xc3c                                    # 00414a24  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00414a24
+.globl loc_00414a29
+loc_00414a29:
+.Lloc_00414a29:
     cmp word ptr [ebp - 0x2c], 0                     # 00414a29
-    jne . + 0x73                                     # 00414a2e  jne 0x414aa1
-    push 0x44fc98                                    # 00414a30
+    jne .Lloc_00414aa1                               # 00414a2e
+    push OFFSET FLAT:data_0044fc98                   # 00414a30
     push ebx                                         # 00414a35
-    call . - 0xb426                                  # 00414a36  call 0x409610
+    call sc_sprintf                                  # 00414a36
     lea eax, [ebp - 0xac4]                           # 00414a3b
     push eax                                         # 00414a41
     lea eax, [ebp - 0xb44]                           # 00414a42
@@ -4993,16 +6503,19 @@
     lea eax, [ebp - 0xfc4]                           # 00414a81
     push eax                                         # 00414a87
     lea eax, [ebx + 0x400]                           # 00414a88
-    push 0x44fb78                                    # 00414a8e
+    push OFFSET FLAT:data_0044fb78                   # 00414a8e
     push eax                                         # 00414a93
-    call . - 0xb484                                  # 00414a94  call 0x409610
+    call sc_sprintf                                  # 00414a94
     add esp, 0x3c                                    # 00414a99
-    jmp . + 0xbc4                                    # 00414a9c  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00414a9c
+.globl loc_00414aa1
+loc_00414aa1:
+.Lloc_00414aa1:
     cmp word ptr [ebp - 0x2a], 0                     # 00414aa1
-    jne . + 0x7a                                     # 00414aa6  jne 0x414b20
-    push 0x44fc98                                    # 00414aa8
+    jne .Lloc_00414b20                               # 00414aa6
+    push OFFSET FLAT:data_0044fc98                   # 00414aa8
     push ebx                                         # 00414aad
-    call . - 0xb49e                                  # 00414aae  call 0x409610
+    call sc_sprintf                                  # 00414aae
     lea eax, [ebp - 0xa44]                           # 00414ab3
     push eax                                         # 00414ab9
     lea eax, [ebp - 0xac4]                           # 00414aba
@@ -5028,16 +6541,19 @@
     lea eax, [ebp - 0xfc4]                           # 00414b00
     push eax                                         # 00414b06
     lea eax, [ebx + 0x400]                           # 00414b07
-    push 0x44fb9c                                    # 00414b0d
+    push OFFSET FLAT:data_0044fb9c                   # 00414b0d
     push eax                                         # 00414b12
-    call . - 0xb503                                  # 00414b13  call 0x409610
+    call sc_sprintf                                  # 00414b13
     add esp, 0x40                                    # 00414b18
-    jmp . + 0xb45                                    # 00414b1b  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00414b1b
+.globl loc_00414b20
+loc_00414b20:
+.Lloc_00414b20:
     cmp word ptr [ebp - 0x28], 0                     # 00414b20
-    jne . + 0x85                                     # 00414b25  jne 0x414baa
-    push 0x44fc98                                    # 00414b2b
+    {disp32} jne loc_00414baa                        # 00414b25
+    push OFFSET FLAT:data_0044fc98                   # 00414b2b
     push ebx                                         # 00414b30
-    call . - 0xb521                                  # 00414b31  call 0x409610
+    call sc_sprintf                                  # 00414b31
     lea eax, [ebp - 0x9c4]                           # 00414b36
     push eax                                         # 00414b3c
     lea eax, [ebp - 0xa44]                           # 00414b3d
@@ -5065,16 +6581,18 @@
     lea eax, [ebp - 0xfc4]                           # 00414b8a
     push eax                                         # 00414b90
     lea eax, [ebx + 0x400]                           # 00414b91
-    push 0x44fbc0                                    # 00414b97
+    push OFFSET FLAT:data_0044fbc0                   # 00414b97
     push eax                                         # 00414b9c
-    call . - 0xb58d                                  # 00414b9d  call 0x409610
+    call sc_sprintf                                  # 00414b9d
     add esp, 0x44                                    # 00414ba2
-    jmp . + 0xabb                                    # 00414ba5  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00414ba5
+.globl loc_00414baa
+loc_00414baa:
     cmp word ptr [ebp - 0x26], 0                     # 00414baa
-    jne . + 0x8c                                     # 00414baf  jne 0x414c3b
-    push 0x44fc98                                    # 00414bb5
+    {disp32} jne loc_00414c3b                        # 00414baf
+    push OFFSET FLAT:data_0044fc98                   # 00414bb5
     push ebx                                         # 00414bba
-    call . - 0xb5ab                                  # 00414bbb  call 0x409610
+    call sc_sprintf                                  # 00414bbb
     lea eax, [ebp - 0x944]                           # 00414bc0
     push eax                                         # 00414bc6
     lea eax, [ebp - 0x9c4]                           # 00414bc7
@@ -5104,16 +6622,18 @@
     lea eax, [ebp - 0xfc4]                           # 00414c1b
     push eax                                         # 00414c21
     lea eax, [ebx + 0x400]                           # 00414c22
-    push 0x44fbe8                                    # 00414c28
+    push OFFSET FLAT:data_0044fbe8                   # 00414c28
     push eax                                         # 00414c2d
-    call . - 0xb61e                                  # 00414c2e  call 0x409610
+    call sc_sprintf                                  # 00414c2e
     add esp, 0x48                                    # 00414c33
-    jmp . + 0xa2a                                    # 00414c36  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00414c36
+.globl loc_00414c3b
+loc_00414c3b:
     cmp word ptr [ebp - 0x24], 0                     # 00414c3b
-    jne . + 0x93                                     # 00414c40  jne 0x414cd3
-    push 0x44fc98                                    # 00414c46
+    {disp32} jne loc_00414cd3                        # 00414c40
+    push OFFSET FLAT:data_0044fc98                   # 00414c46
     push ebx                                         # 00414c4b
-    call . - 0xb63c                                  # 00414c4c  call 0x409610
+    call sc_sprintf                                  # 00414c4c
     lea eax, [ebp - 0x8c4]                           # 00414c51
     push eax                                         # 00414c57
     lea eax, [ebp - 0x944]                           # 00414c58
@@ -5145,16 +6665,18 @@
     lea eax, [ebp - 0xfc4]                           # 00414cb3
     push eax                                         # 00414cb9
     lea eax, [ebx + 0x400]                           # 00414cba
-    push 0x44fc14                                    # 00414cc0
+    push OFFSET FLAT:data_0044fc14                   # 00414cc0
     push eax                                         # 00414cc5
-    call . - 0xb6b6                                  # 00414cc6  call 0x409610
+    call sc_sprintf                                  # 00414cc6
     add esp, 0x4c                                    # 00414ccb
-    jmp . + 0x992                                    # 00414cce  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00414cce
+.globl loc_00414cd3
+loc_00414cd3:
     cmp word ptr [ebp - 0x22], 0                     # 00414cd3
-    jne . + 0x988                                    # 00414cd8  jne 0x415660
-    push 0x44fc98                                    # 00414cde
+    {disp32} jne loc_00415660                        # 00414cd8
+    push OFFSET FLAT:data_0044fc98                   # 00414cde
     push ebx                                         # 00414ce3
-    call . - 0xb6d4                                  # 00414ce4  call 0x409610
+    call sc_sprintf                                  # 00414ce4
     lea eax, [ebp - 0x844]                           # 00414ce9
     push eax                                         # 00414cef
     lea eax, [ebp - 0x8c4]                           # 00414cf0
@@ -5188,79 +6710,105 @@
     lea eax, [ebp - 0xfc4]                           # 00414d52
     push eax                                         # 00414d58
     lea eax, [ebx + 0x400]                           # 00414d59
-    push 0x44fc44                                    # 00414d5f
+    push OFFSET FLAT:data_0044fc44                   # 00414d5f
     push eax                                         # 00414d64
-    call . - 0xb755                                  # 00414d65  call 0x409610
+    call sc_sprintf                                  # 00414d65
     add esp, 0x50                                    # 00414d6a
-    jmp . + 0x8f3                                    # 00414d6d  jmp 0x415660
-    mov ecx, 0x44f880                                # 00414d72
+    {disp32} jmp loc_00415660                        # 00414d6d
+.globl loc_00414d72
+loc_00414d72:
+    mov ecx, OFFSET FLAT:data_0044f880               # 00414d72
     lea eax, [ebp - 0x1044]                          # 00414d77
     nop dword ptr [eax]                              # 00414d7d
+.globl loc_00414d80
+loc_00414d80:
+.Lloc_00414d80:
     mov dl, byte ptr [eax]                           # 00414d80
     cmp dl, byte ptr [ecx]                           # 00414d82
     mov byte ptr [ebp - 0x1045], dl                  # 00414d84
     mov dx, word ptr [ebp - 0x42]                    # 00414d8a
-    jne . + 0x30                                     # 00414d8e  jne 0x414dbe
+    jne .Lloc_00414dbe                               # 00414d8e
     cmp byte ptr [ebp - 0x1045], 0                   # 00414d90
-    je . + 0x23                                      # 00414d97  je 0x414dba
+    je .Lloc_00414dba                                # 00414d97
     mov dl, byte ptr [eax + 1]                       # 00414d99
     cmp dl, byte ptr [ecx + 1]                       # 00414d9c
     mov byte ptr [ebp - 0x1045], dl                  # 00414d9f
     mov dx, word ptr [ebp - 0x42]                    # 00414da5
-    jne . + 0x15                                     # 00414da9  jne 0x414dbe
+    jne .Lloc_00414dbe                               # 00414da9
     add eax, 2                                       # 00414dab
     add ecx, 2                                       # 00414dae
     cmp byte ptr [ebp - 0x1045], 0                   # 00414db1
-    jne . - 0x38                                     # 00414db8  jne 0x414d80
+    jne .Lloc_00414d80                               # 00414db8
+.globl loc_00414dba
+loc_00414dba:
+.Lloc_00414dba:
     {load} xor eax, eax                              # 00414dba
-    jmp . + 0x7                                      # 00414dbc  jmp 0x414dc3
+    jmp .Lloc_00414dc3                               # 00414dbc
+.globl loc_00414dbe
+loc_00414dbe:
+.Lloc_00414dbe:
     {load} sbb eax, eax                              # 00414dbe
     or eax, 1                                        # 00414dc0
+.globl loc_00414dc3
+loc_00414dc3:
+.Lloc_00414dc3:
     test eax, eax                                    # 00414dc3
-    jne . + 0x698                                    # 00414dc5  jne 0x41545d
+    {disp32} jne loc_0041545d                        # 00414dc5
     cmp di, 6                                        # 00414dcb
-    jne . + 0x3d                                     # 00414dcf  jne 0x414e0c
+    jne .Lloc_00414e0c                               # 00414dcf
     mov ax, word ptr [ebp - 0x3c]                    # 00414dd1
     test ax, ax                                      # 00414dd5
-    jne . + 0x47                                     # 00414dd8  jne 0x414e1f
-    push 0x44fca0                                    # 00414dda
+    jne .Lloc_00414e1f                               # 00414dd8
+    push OFFSET FLAT:data_0044fca0                   # 00414dda
     push ebx                                         # 00414ddf
-    call . - 0xb7d0                                  # 00414de0  call 0x409610
+    call sc_sprintf                                  # 00414de0
     lea eax, [ebp - 0xec4]                           # 00414de5
     push eax                                         # 00414deb
     lea eax, [ebp - 0xfc4]                           # 00414dec
     push eax                                         # 00414df2
     lea eax, [ebx + 0x400]                           # 00414df3
-    push 0x44f8c4                                    # 00414df9
+    push OFFSET FLAT:data_0044f8c4                   # 00414df9
     push eax                                         # 00414dfe
-    call . - 0xb7ef                                  # 00414dff  call 0x409610
+    call sc_sprintf                                  # 00414dff
     add esp, 0x18                                    # 00414e04
-    jmp . + 0x859                                    # 00414e07  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00414e07
+.globl loc_00414e0c
+loc_00414e0c:
+.Lloc_00414e0c:
     test di, di                                      # 00414e0c
-    jne . + 0xc                                      # 00414e0f  jne 0x414e1b
-    push 0x44fca0                                    # 00414e11
-    jmp . - 0x2606                                   # 00414e16  jmp 0x412810
+    jne .Lloc_00414e1b                               # 00414e0f
+    push OFFSET FLAT:data_0044fca0                   # 00414e11
+    {disp32} jmp loc_00412810                        # 00414e16
+.globl loc_00414e1b
+loc_00414e1b:
+.Lloc_00414e1b:
     mov ax, word ptr [ebp - 0x3c]                    # 00414e1b
+.globl loc_00414e1f
+loc_00414e1f:
+.Lloc_00414e1f:
     test si, si                                      # 00414e1f
-    jne . + 0x34                                     # 00414e22  jne 0x414e56
-    push 0x44fca0                                    # 00414e24
+    jne .Lloc_00414e56                               # 00414e22
+    push OFFSET FLAT:data_0044fca0                   # 00414e24
     push ebx                                         # 00414e29
-    call . - 0xb81a                                  # 00414e2a  call 0x409610
+    call sc_sprintf                                  # 00414e2a
     lea eax, [ebp - 0xf44]                           # 00414e2f
     push eax                                         # 00414e35
     lea eax, [ebp - 0xfc4]                           # 00414e36
     push eax                                         # 00414e3c
     lea eax, [ebx + 0x400]                           # 00414e3d
-    push 0x44fac8                                    # 00414e43
+    push OFFSET FLAT:data_0044fac8                   # 00414e43
     push eax                                         # 00414e48
-    call . - 0xb839                                  # 00414e49  call 0x409610
+    call sc_sprintf                                  # 00414e49
     add esp, 0x18                                    # 00414e4e
-    jmp . + 0x80f                                    # 00414e51  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00414e51
+.globl loc_00414e56
+loc_00414e56:
+.Lloc_00414e56:
     test ax, ax                                      # 00414e56
-    jne . + 0x3b                                     # 00414e59  jne 0x414e94
-    push 0x44fca0                                    # 00414e5b
+    jne .Lloc_00414e94                               # 00414e59
+    push OFFSET FLAT:data_0044fca0                   # 00414e5b
     push ebx                                         # 00414e60
-    call . - 0xb851                                  # 00414e61  call 0x409610
+    call sc_sprintf                                  # 00414e61
     lea eax, [ebp - 0xec4]                           # 00414e66
     push eax                                         # 00414e6c
     lea eax, [ebp - 0xf44]                           # 00414e6d
@@ -5268,16 +6816,19 @@
     lea eax, [ebp - 0xfc4]                           # 00414e74
     push eax                                         # 00414e7a
     lea eax, [ebx + 0x400]                           # 00414e7b
-    push 0x44fad0                                    # 00414e81
+    push OFFSET FLAT:data_0044fad0                   # 00414e81
     push eax                                         # 00414e86
-    call . - 0xb877                                  # 00414e87  call 0x409610
+    call sc_sprintf                                  # 00414e87
     add esp, 0x1c                                    # 00414e8c
-    jmp . + 0x7d1                                    # 00414e8f  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00414e8f
+.globl loc_00414e94
+loc_00414e94:
+.Lloc_00414e94:
     cmp word ptr [ebp - 0x3a], 0                     # 00414e94
-    jne . + 0x42                                     # 00414e99  jne 0x414edb
-    push 0x44fca0                                    # 00414e9b
+    jne .Lloc_00414edb                               # 00414e99
+    push OFFSET FLAT:data_0044fca0                   # 00414e9b
     push ebx                                         # 00414ea0
-    call . - 0xb891                                  # 00414ea1  call 0x409610
+    call sc_sprintf                                  # 00414ea1
     lea eax, [ebp - 0xe44]                           # 00414ea6
     push eax                                         # 00414eac
     lea eax, [ebp - 0xec4]                           # 00414ead
@@ -5287,16 +6838,19 @@
     lea eax, [ebp - 0xfc4]                           # 00414ebb
     push eax                                         # 00414ec1
     lea eax, [ebx + 0x400]                           # 00414ec2
-    push 0x44fadc                                    # 00414ec8
+    push OFFSET FLAT:data_0044fadc                   # 00414ec8
     push eax                                         # 00414ecd
-    call . - 0xb8be                                  # 00414ece  call 0x409610
+    call sc_sprintf                                  # 00414ece
     add esp, 0x20                                    # 00414ed3
-    jmp . + 0x78a                                    # 00414ed6  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00414ed6
+.globl loc_00414edb
+loc_00414edb:
+.Lloc_00414edb:
     cmp word ptr [ebp - 0x38], 0                     # 00414edb
-    jne . + 0x49                                     # 00414ee0  jne 0x414f29
-    push 0x44fca0                                    # 00414ee2
+    jne .Lloc_00414f29                               # 00414ee0
+    push OFFSET FLAT:data_0044fca0                   # 00414ee2
     push ebx                                         # 00414ee7
-    call . - 0xb8d8                                  # 00414ee8  call 0x409610
+    call sc_sprintf                                  # 00414ee8
     lea eax, [ebp - 0xdc4]                           # 00414eed
     push eax                                         # 00414ef3
     lea eax, [ebp - 0xe44]                           # 00414ef4
@@ -5308,16 +6862,19 @@
     lea eax, [ebp - 0xfc4]                           # 00414f09
     push eax                                         # 00414f0f
     lea eax, [ebx + 0x400]                           # 00414f10
-    push 0x44fae8                                    # 00414f16
+    push OFFSET FLAT:data_0044fae8                   # 00414f16
     push eax                                         # 00414f1b
-    call . - 0xb90c                                  # 00414f1c  call 0x409610
+    call sc_sprintf                                  # 00414f1c
     add esp, 0x24                                    # 00414f21
-    jmp . + 0x73c                                    # 00414f24  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00414f24
+.globl loc_00414f29
+loc_00414f29:
+.Lloc_00414f29:
     cmp word ptr [ebp - 0x36], 0                     # 00414f29
-    jne . + 0x50                                     # 00414f2e  jne 0x414f7e
-    push 0x44fca0                                    # 00414f30
+    jne .Lloc_00414f7e                               # 00414f2e
+    push OFFSET FLAT:data_0044fca0                   # 00414f30
     push ebx                                         # 00414f35
-    call . - 0xb926                                  # 00414f36  call 0x409610
+    call sc_sprintf                                  # 00414f36
     lea eax, [ebp - 0xd44]                           # 00414f3b
     push eax                                         # 00414f41
     lea eax, [ebp - 0xdc4]                           # 00414f42
@@ -5331,16 +6888,19 @@
     lea eax, [ebp - 0xfc4]                           # 00414f5e
     push eax                                         # 00414f64
     lea eax, [ebx + 0x400]                           # 00414f65
-    push 0x44faf8                                    # 00414f6b
+    push OFFSET FLAT:data_0044faf8                   # 00414f6b
     push eax                                         # 00414f70
-    call . - 0xb961                                  # 00414f71  call 0x409610
+    call sc_sprintf                                  # 00414f71
     add esp, 0x28                                    # 00414f76
-    jmp . + 0x6e7                                    # 00414f79  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00414f79
+.globl loc_00414f7e
+loc_00414f7e:
+.Lloc_00414f7e:
     cmp word ptr [ebp - 0x34], 0                     # 00414f7e
-    jne . + 0x57                                     # 00414f83  jne 0x414fda
-    push 0x44fca0                                    # 00414f85
+    jne .Lloc_00414fda                               # 00414f83
+    push OFFSET FLAT:data_0044fca0                   # 00414f85
     push ebx                                         # 00414f8a
-    call . - 0xb97b                                  # 00414f8b  call 0x409610
+    call sc_sprintf                                  # 00414f8b
     lea eax, [ebp - 0xcc4]                           # 00414f90
     push eax                                         # 00414f96
     lea eax, [ebp - 0xd44]                           # 00414f97
@@ -5356,16 +6916,19 @@
     lea eax, [ebp - 0xfc4]                           # 00414fba
     push eax                                         # 00414fc0
     lea eax, [ebx + 0x400]                           # 00414fc1
-    push 0x44fb0c                                    # 00414fc7
+    push OFFSET FLAT:data_0044fb0c                   # 00414fc7
     push eax                                         # 00414fcc
-    call . - 0xb9bd                                  # 00414fcd  call 0x409610
+    call sc_sprintf                                  # 00414fcd
     add esp, 0x2c                                    # 00414fd2
-    jmp . + 0x68b                                    # 00414fd5  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00414fd5
+.globl loc_00414fda
+loc_00414fda:
+.Lloc_00414fda:
     cmp word ptr [ebp - 0x32], 0                     # 00414fda
-    jne . + 0x5e                                     # 00414fdf  jne 0x41503d
-    push 0x44fca0                                    # 00414fe1
+    jne .Lloc_0041503d                               # 00414fdf
+    push OFFSET FLAT:data_0044fca0                   # 00414fe1
     push ebx                                         # 00414fe6
-    call . - 0xb9d7                                  # 00414fe7  call 0x409610
+    call sc_sprintf                                  # 00414fe7
     lea eax, [ebp - 0xc44]                           # 00414fec
     push eax                                         # 00414ff2
     lea eax, [ebp - 0xcc4]                           # 00414ff3
@@ -5383,16 +6946,19 @@
     lea eax, [ebp - 0xfc4]                           # 0041501d
     push eax                                         # 00415023
     lea eax, [ebx + 0x400]                           # 00415024
-    push 0x44fb24                                    # 0041502a
+    push OFFSET FLAT:data_0044fb24                   # 0041502a
     push eax                                         # 0041502f
-    call . - 0xba20                                  # 00415030  call 0x409610
+    call sc_sprintf                                  # 00415030
     add esp, 0x30                                    # 00415035
-    jmp . + 0x628                                    # 00415038  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00415038
+.globl loc_0041503d
+loc_0041503d:
+.Lloc_0041503d:
     cmp word ptr [ebp - 0x30], 0                     # 0041503d
-    jne . + 0x65                                     # 00415042  jne 0x4150a7
-    push 0x44fca0                                    # 00415044
+    jne .Lloc_004150a7                               # 00415042
+    push OFFSET FLAT:data_0044fca0                   # 00415044
     push ebx                                         # 00415049
-    call . - 0xba3a                                  # 0041504a  call 0x409610
+    call sc_sprintf                                  # 0041504a
     lea eax, [ebp - 0xbc4]                           # 0041504f
     push eax                                         # 00415055
     lea eax, [ebp - 0xc44]                           # 00415056
@@ -5412,16 +6978,19 @@
     lea eax, [ebp - 0xfc4]                           # 00415087
     push eax                                         # 0041508d
     lea eax, [ebx + 0x400]                           # 0041508e
-    push 0x44fb3c                                    # 00415094
+    push OFFSET FLAT:data_0044fb3c                   # 00415094
     push eax                                         # 00415099
-    call . - 0xba8a                                  # 0041509a  call 0x409610
+    call sc_sprintf                                  # 0041509a
     add esp, 0x34                                    # 0041509f
-    jmp . + 0x5be                                    # 004150a2  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 004150a2
+.globl loc_004150a7
+loc_004150a7:
+.Lloc_004150a7:
     cmp word ptr [ebp - 0x2e], 0                     # 004150a7
-    jne . + 0x6c                                     # 004150ac  jne 0x415118
-    push 0x44fca0                                    # 004150ae
+    jne .Lloc_00415118                               # 004150ac
+    push OFFSET FLAT:data_0044fca0                   # 004150ae
     push ebx                                         # 004150b3
-    call . - 0xbaa4                                  # 004150b4  call 0x409610
+    call sc_sprintf                                  # 004150b4
     lea eax, [ebp - 0xb44]                           # 004150b9
     push eax                                         # 004150bf
     lea eax, [ebp - 0xbc4]                           # 004150c0
@@ -5443,16 +7012,19 @@
     lea eax, [ebp - 0xfc4]                           # 004150f8
     push eax                                         # 004150fe
     lea eax, [ebx + 0x400]                           # 004150ff
-    push 0x44fb58                                    # 00415105
+    push OFFSET FLAT:data_0044fb58                   # 00415105
     push eax                                         # 0041510a
-    call . - 0xbafb                                  # 0041510b  call 0x409610
+    call sc_sprintf                                  # 0041510b
     add esp, 0x38                                    # 00415110
-    jmp . + 0x54d                                    # 00415113  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00415113
+.globl loc_00415118
+loc_00415118:
+.Lloc_00415118:
     cmp word ptr [ebp - 0x2c], 0                     # 00415118
-    jne . + 0x73                                     # 0041511d  jne 0x415190
-    push 0x44fca0                                    # 0041511f
+    jne .Lloc_00415190                               # 0041511d
+    push OFFSET FLAT:data_0044fca0                   # 0041511f
     push ebx                                         # 00415124
-    call . - 0xbb15                                  # 00415125  call 0x409610
+    call sc_sprintf                                  # 00415125
     lea eax, [ebp - 0xac4]                           # 0041512a
     push eax                                         # 00415130
     lea eax, [ebp - 0xb44]                           # 00415131
@@ -5476,16 +7048,19 @@
     lea eax, [ebp - 0xfc4]                           # 00415170
     push eax                                         # 00415176
     lea eax, [ebx + 0x400]                           # 00415177
-    push 0x44fb78                                    # 0041517d
+    push OFFSET FLAT:data_0044fb78                   # 0041517d
     push eax                                         # 00415182
-    call . - 0xbb73                                  # 00415183  call 0x409610
+    call sc_sprintf                                  # 00415183
     add esp, 0x3c                                    # 00415188
-    jmp . + 0x4d5                                    # 0041518b  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 0041518b
+.globl loc_00415190
+loc_00415190:
+.Lloc_00415190:
     cmp word ptr [ebp - 0x2a], 0                     # 00415190
-    jne . + 0x7a                                     # 00415195  jne 0x41520f
-    push 0x44fca0                                    # 00415197
+    jne .Lloc_0041520f                               # 00415195
+    push OFFSET FLAT:data_0044fca0                   # 00415197
     push ebx                                         # 0041519c
-    call . - 0xbb8d                                  # 0041519d  call 0x409610
+    call sc_sprintf                                  # 0041519d
     lea eax, [ebp - 0xa44]                           # 004151a2
     push eax                                         # 004151a8
     lea eax, [ebp - 0xac4]                           # 004151a9
@@ -5511,16 +7086,19 @@
     lea eax, [ebp - 0xfc4]                           # 004151ef
     push eax                                         # 004151f5
     lea eax, [ebx + 0x400]                           # 004151f6
-    push 0x44fb9c                                    # 004151fc
+    push OFFSET FLAT:data_0044fb9c                   # 004151fc
     push eax                                         # 00415201
-    call . - 0xbbf2                                  # 00415202  call 0x409610
+    call sc_sprintf                                  # 00415202
     add esp, 0x40                                    # 00415207
-    jmp . + 0x456                                    # 0041520a  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 0041520a
+.globl loc_0041520f
+loc_0041520f:
+.Lloc_0041520f:
     cmp word ptr [ebp - 0x28], 0                     # 0041520f
-    jne . + 0x81                                     # 00415214  jne 0x415295
-    push 0x44fca0                                    # 00415216
+    jne .Lloc_00415295                               # 00415214
+    push OFFSET FLAT:data_0044fca0                   # 00415216
     push ebx                                         # 0041521b
-    call . - 0xbc0c                                  # 0041521c  call 0x409610
+    call sc_sprintf                                  # 0041521c
     lea eax, [ebp - 0x9c4]                           # 00415221
     push eax                                         # 00415227
     lea eax, [ebp - 0xa44]                           # 00415228
@@ -5548,16 +7126,19 @@
     lea eax, [ebp - 0xfc4]                           # 00415275
     push eax                                         # 0041527b
     lea eax, [ebx + 0x400]                           # 0041527c
-    push 0x44fbc0                                    # 00415282
+    push OFFSET FLAT:data_0044fbc0                   # 00415282
     push eax                                         # 00415287
-    call . - 0xbc78                                  # 00415288  call 0x409610
+    call sc_sprintf                                  # 00415288
     add esp, 0x44                                    # 0041528d
-    jmp . + 0x3d0                                    # 00415290  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00415290
+.globl loc_00415295
+loc_00415295:
+.Lloc_00415295:
     cmp word ptr [ebp - 0x26], 0                     # 00415295
-    jne . + 0x8c                                     # 0041529a  jne 0x415326
-    push 0x44fca0                                    # 004152a0
+    {disp32} jne loc_00415326                        # 0041529a
+    push OFFSET FLAT:data_0044fca0                   # 004152a0
     push ebx                                         # 004152a5
-    call . - 0xbc96                                  # 004152a6  call 0x409610
+    call sc_sprintf                                  # 004152a6
     lea eax, [ebp - 0x944]                           # 004152ab
     push eax                                         # 004152b1
     lea eax, [ebp - 0x9c4]                           # 004152b2
@@ -5587,16 +7168,18 @@
     lea eax, [ebp - 0xfc4]                           # 00415306
     push eax                                         # 0041530c
     lea eax, [ebx + 0x400]                           # 0041530d
-    push 0x44fbe8                                    # 00415313
+    push OFFSET FLAT:data_0044fbe8                   # 00415313
     push eax                                         # 00415318
-    call . - 0xbd09                                  # 00415319  call 0x409610
+    call sc_sprintf                                  # 00415319
     add esp, 0x48                                    # 0041531e
-    jmp . + 0x33f                                    # 00415321  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00415321
+.globl loc_00415326
+loc_00415326:
     cmp word ptr [ebp - 0x24], 0                     # 00415326
-    jne . + 0x93                                     # 0041532b  jne 0x4153be
-    push 0x44fca0                                    # 00415331
+    {disp32} jne loc_004153be                        # 0041532b
+    push OFFSET FLAT:data_0044fca0                   # 00415331
     push ebx                                         # 00415336
-    call . - 0xbd27                                  # 00415337  call 0x409610
+    call sc_sprintf                                  # 00415337
     lea eax, [ebp - 0x8c4]                           # 0041533c
     push eax                                         # 00415342
     lea eax, [ebp - 0x944]                           # 00415343
@@ -5628,16 +7211,18 @@
     lea eax, [ebp - 0xfc4]                           # 0041539e
     push eax                                         # 004153a4
     lea eax, [ebx + 0x400]                           # 004153a5
-    push 0x44fc14                                    # 004153ab
+    push OFFSET FLAT:data_0044fc14                   # 004153ab
     push eax                                         # 004153b0
-    call . - 0xbda1                                  # 004153b1  call 0x409610
+    call sc_sprintf                                  # 004153b1
     add esp, 0x4c                                    # 004153b6
-    jmp . + 0x2a7                                    # 004153b9  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 004153b9
+.globl loc_004153be
+loc_004153be:
     cmp word ptr [ebp - 0x22], 0                     # 004153be
-    jne . + 0x29d                                    # 004153c3  jne 0x415660
-    push 0x44fca0                                    # 004153c9
+    {disp32} jne loc_00415660                        # 004153c3
+    push OFFSET FLAT:data_0044fca0                   # 004153c9
     push ebx                                         # 004153ce
-    call . - 0xbdbf                                  # 004153cf  call 0x409610
+    call sc_sprintf                                  # 004153cf
     lea eax, [ebp - 0x844]                           # 004153d4
     push eax                                         # 004153da
     lea eax, [ebp - 0x8c4]                           # 004153db
@@ -5671,159 +7256,216 @@
     lea eax, [ebp - 0xfc4]                           # 0041543d
     push eax                                         # 00415443
     lea eax, [ebx + 0x400]                           # 00415444
-    push 0x44fc44                                    # 0041544a
+    push OFFSET FLAT:data_0044fc44                   # 0041544a
     push eax                                         # 0041544f
-    call . - 0xbe40                                  # 00415450  call 0x409610
+    call sc_sprintf                                  # 00415450
     add esp, 0x50                                    # 00415455
-    jmp . + 0x208                                    # 00415458  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 00415458
+.globl loc_0041545d
+loc_0041545d:
     cmp dx, 6                                        # 0041545d
-    jne . + 0x143                                    # 00415461  jne 0x4155a4
+    {disp32} jne loc_004155a4                        # 00415461
     cmp di, 1                                        # 00415467
-    jne . + 0x1d2                                    # 0041546b  jne 0x41563d
-    mov ecx, 0x44fcac                                # 00415471
+    {disp32} jne loc_0041563d                        # 0041546b
+    mov ecx, OFFSET FLAT:data_0044fcac               # 00415471
     lea eax, [ebp - 0xf44]                           # 00415476
     {disp8} nop dword ptr [eax]                      # 0041547c
+.globl loc_00415480
+loc_00415480:
+.Lloc_00415480:
     mov dl, byte ptr [eax]                           # 00415480
     cmp dl, byte ptr [ecx]                           # 00415482
-    jne . + 0x1c                                     # 00415484  jne 0x4154a0
+    jne .Lloc_004154a0                               # 00415484
     test dl, dl                                      # 00415486
-    je . + 0x14                                      # 00415488  je 0x41549c
+    je .Lloc_0041549c                                # 00415488
     mov dl, byte ptr [eax + 1]                       # 0041548a
     cmp dl, byte ptr [ecx + 1]                       # 0041548d
-    jne . + 0x10                                     # 00415490  jne 0x4154a0
+    jne .Lloc_004154a0                               # 00415490
     add eax, 2                                       # 00415492
     add ecx, 2                                       # 00415495
     test dl, dl                                      # 00415498
-    jne . - 0x1a                                     # 0041549a  jne 0x415480
+    jne .Lloc_00415480                               # 0041549a
+.globl loc_0041549c
+loc_0041549c:
+.Lloc_0041549c:
     {load} xor esi, esi                              # 0041549c
-    jmp . + 0x7                                      # 0041549e  jmp 0x4154a5
+    jmp .Lloc_004154a5                               # 0041549e
+.globl loc_004154a0
+loc_004154a0:
+.Lloc_004154a0:
     {load} sbb esi, esi                              # 004154a0
     or esi, 1                                        # 004154a2
+.globl loc_004154a5
+loc_004154a5:
+.Lloc_004154a5:
     mov cx, word ptr [ebp - 0x3e]                    # 004154a5
     mov ax, word ptr [ebp - 0x3c]                    # 004154a9
     test esi, esi                                    # 004154ad
-    jne . + 0x18e                                    # 004154af  jne 0x41563d
+    {disp32} jne loc_0041563d                        # 004154af
     cmp cx, 1                                        # 004154b5
-    jne . + 0x62                                     # 004154b9  jne 0x41551b
+    jne .Lloc_0041551b                               # 004154b9
     test ax, ax                                      # 004154bb
-    jne . + 0x5d                                     # 004154be  jne 0x41551b
+    jne .Lloc_0041551b                               # 004154be
     lea ecx, [ebp - 0xec4]                           # 004154c0
     lea eax, [ebp - 0x1044]                          # 004154c6
     {disp8} nop dword ptr [eax]                      # 004154cc
+.globl loc_004154d0
+loc_004154d0:
+.Lloc_004154d0:
     mov dl, byte ptr [eax]                           # 004154d0
     cmp dl, byte ptr [ecx]                           # 004154d2
-    jne . + 0x1c                                     # 004154d4  jne 0x4154f0
+    jne .Lloc_004154f0                               # 004154d4
     test dl, dl                                      # 004154d6
-    je . + 0x14                                      # 004154d8  je 0x4154ec
+    je .Lloc_004154ec                                # 004154d8
     mov dl, byte ptr [eax + 1]                       # 004154da
     cmp dl, byte ptr [ecx + 1]                       # 004154dd
-    jne . + 0x10                                     # 004154e0  jne 0x4154f0
+    jne .Lloc_004154f0                               # 004154e0
     add eax, 2                                       # 004154e2
     add ecx, 2                                       # 004154e5
     test dl, dl                                      # 004154e8
-    jne . - 0x1a                                     # 004154ea  jne 0x4154d0
+    jne .Lloc_004154d0                               # 004154ea
+.globl loc_004154ec
+loc_004154ec:
+.Lloc_004154ec:
     {load} xor eax, eax                              # 004154ec
-    jmp . + 0x7                                      # 004154ee  jmp 0x4154f5
+    jmp .Lloc_004154f5                               # 004154ee
+.globl loc_004154f0
+loc_004154f0:
+.Lloc_004154f0:
     {load} sbb eax, eax                              # 004154f0
     or eax, 1                                        # 004154f2
+.globl loc_004154f5
+loc_004154f5:
+.Lloc_004154f5:
     test eax, eax                                    # 004154f5
-    jne . + 0x1c                                     # 004154f7  jne 0x415513
+    jne .Lloc_00415513                               # 004154f7
     lea eax, [ebp - 0x1044]                          # 004154f9
     push eax                                         # 004154ff
-    push 0x44fcb0                                    # 00415500
+    push OFFSET FLAT:data_0044fcb0                   # 00415500
     push ebx                                         # 00415505
-    call . - 0xbef6                                  # 00415506  call 0x409610
+    call sc_sprintf                                  # 00415506
     add esp, 0xc                                     # 0041550b
-    jmp . + 0x152                                    # 0041550e  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 0041550e
+.globl loc_00415513
+loc_00415513:
+.Lloc_00415513:
     mov ax, word ptr [ebp - 0x3c]                    # 00415513
     mov cx, word ptr [ebp - 0x3e]                    # 00415517
+.globl loc_0041551b
+loc_0041551b:
+.Lloc_0041551b:
     test esi, esi                                    # 0041551b
-    jne . + 0x120                                    # 0041551d  jne 0x41563d
+    {disp32} jne loc_0041563d                        # 0041551d
     cmp cx, 1                                        # 00415523
-    jne . + 0x116                                    # 00415527  jne 0x41563d
+    {disp32} jne loc_0041563d                        # 00415527
     test ax, ax                                      # 0041552d
-    jne . + 0x130                                    # 00415530  jne 0x415660
+    {disp32} jne loc_00415660                        # 00415530
     lea eax, [ebp - 0xec4]                           # 00415536
     push eax                                         # 0041553c
     lea eax, [ebp - 0x1044]                          # 0041553d
     push eax                                         # 00415543
-    push 0x44f8e4                                    # 00415544
+    push OFFSET FLAT:data_0044f8e4                   # 00415544
     push ebx                                         # 00415549
-    call . - 0xbf3a                                  # 0041554a  call 0x409610
+    call sc_sprintf                                  # 0041554a
     lea eax, [ebp - 0x1044]                          # 0041554f
     push eax                                         # 00415555
     lea eax, [ebx + 0x400]                           # 00415556
-    push 0x44fcb0                                    # 0041555c
+    push OFFSET FLAT:data_0044fcb0                   # 0041555c
     push eax                                         # 00415561
-    call . - 0xbf52                                  # 00415562  call 0x409610
+    call sc_sprintf                                  # 00415562
     add esp, 0x1c                                    # 00415567
-    jmp . + 0xf6                                     # 0041556a  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 0041556a
+.globl loc_0041556f
+loc_0041556f:
     mov dx, word ptr [ebp - 0x42]                    # 0041556f
     cmp ax, 2                                        # 00415573
-    jne . + 0x2d                                     # 00415577  jne 0x4155a4
+    jne .Lloc_004155a4                               # 00415577
     cmp dx, 1                                        # 00415579
-    jne . + 0x27                                     # 0041557d  jne 0x4155a4
+    jne .Lloc_004155a4                               # 0041557d
     cmp word ptr [ebp - 0x40], 0                     # 0041557f
-    jne . + 0xdc                                     # 00415584  jne 0x415660
+    {disp32} jne loc_00415660                        # 00415584
     lea eax, [ebp - 0xfc4]                           # 0041558a
     push eax                                         # 00415590
-    push 0x44f8ac                                    # 00415591
+    push OFFSET FLAT:data_0044f8ac                   # 00415591
     push ebx                                         # 00415596
-    call . - 0xbf87                                  # 00415597  call 0x409610
+    call sc_sprintf                                  # 00415597
     add esp, 0xc                                     # 0041559c
-    jmp . + 0xc1                                     # 0041559f  jmp 0x415660
+    {disp32} jmp loc_00415660                        # 0041559f
+.globl loc_004155a4
+loc_004155a4:
+.Lloc_004155a4:
     cmp dx, 0xe                                      # 004155a4
-    jne . + 0x25                                     # 004155a8  jne 0x4155cd
+    jne .Lloc_004155cd                               # 004155a8
     cmp word ptr [ebp - 0x3e], 0                     # 004155aa
-    jne . + 0xb1                                     # 004155af  jne 0x415660
+    {disp32} jne loc_00415660                        # 004155af
     lea eax, [ebp - 0xf44]                           # 004155b5
     push eax                                         # 004155bb
     lea eax, [ebp - 0x1044]                          # 004155bc
     push eax                                         # 004155c2
-    push 0x44fa68                                    # 004155c3
-    jmp . + 0x8f                                     # 004155c8  jmp 0x415657
+    push OFFSET FLAT:data_0044fa68                   # 004155c3
+    {disp32} jmp loc_00415657                        # 004155c8
+.globl loc_004155cd
+loc_004155cd:
+.Lloc_004155cd:
     cmp dx, 0x10                                     # 004155cd
-    jne . + 0x22                                     # 004155d1  jne 0x4155f3
+    jne .Lloc_004155f3                               # 004155d1
     cmp word ptr [ebp - 0x3e], 0                     # 004155d3
-    jne . + 0x88                                     # 004155d8  jne 0x415660
+    {disp32} jne loc_00415660                        # 004155d8
     lea eax, [ebp - 0xf44]                           # 004155de
     push eax                                         # 004155e4
     lea eax, [ebp - 0x1044]                          # 004155e5
     push eax                                         # 004155eb
-    push 0x44fa9c                                    # 004155ec
-    jmp . + 0x66                                     # 004155f1  jmp 0x415657
+    push OFFSET FLAT:data_0044fa9c                   # 004155ec
+    jmp .Lloc_00415657                               # 004155f1
+.globl loc_004155f3
+loc_004155f3:
+.Lloc_004155f3:
     cmp dx, 0xd                                      # 004155f3
-    jne . + 0x1e                                     # 004155f7  jne 0x415615
+    jne .Lloc_00415615                               # 004155f7
     cmp word ptr [ebp - 0x3e], 0                     # 004155f9
-    jne . + 0x62                                     # 004155fe  jne 0x415660
+    jne .Lloc_00415660                               # 004155fe
     lea eax, [ebp - 0x1044]                          # 00415600
     push eax                                         # 00415606
     lea eax, [ebp - 0xf44]                           # 00415607
     push eax                                         # 0041560d
-    push 0x44fa68                                    # 0041560e
-    jmp . + 0x44                                     # 00415613  jmp 0x415657
+    push OFFSET FLAT:data_0044fa68                   # 0041560e
+    jmp .Lloc_00415657                               # 00415613
+.globl loc_00415615
+loc_00415615:
+.Lloc_00415615:
     cmp dx, 0xf                                      # 00415615
-    jne . + 0x1e                                     # 00415619  jne 0x415637
+    jne .Lloc_00415637                               # 00415619
     cmp word ptr [ebp - 0x3e], 0                     # 0041561b
-    jne . + 0x40                                     # 00415620  jne 0x415660
+    jne .Lloc_00415660                               # 00415620
     lea eax, [ebp - 0x1044]                          # 00415622
     push eax                                         # 00415628
     lea eax, [ebp - 0xf44]                           # 00415629
     push eax                                         # 0041562f
-    push 0x44fa9c                                    # 00415630
-    jmp . + 0x22                                     # 00415635  jmp 0x415657
+    push OFFSET FLAT:data_0044fa9c                   # 00415630
+    jmp .Lloc_00415657                               # 00415635
+.globl loc_00415637
+loc_00415637:
+.Lloc_00415637:
     cmp dx, 6                                        # 00415637
-    jne . + 0x25                                     # 0041563b  jne 0x415660
+    jne .Lloc_00415660                               # 0041563b
+.globl loc_0041563d
+loc_0041563d:
     cmp word ptr [ebp - 0x3e], 0                     # 0041563d
-    jne . + 0x1e                                     # 00415642  jne 0x415660
+    jne .Lloc_00415660                               # 00415642
     lea eax, [ebp - 0xf44]                           # 00415644
     push eax                                         # 0041564a
     lea eax, [ebp - 0x1044]                          # 0041564b
     push eax                                         # 00415651
-    push 0x44f8c4                                    # 00415652
+    push OFFSET FLAT:data_0044f8c4                   # 00415652
+.globl loc_00415657
+loc_00415657:
+.Lloc_00415657:
     push ebx                                         # 00415657
-    call . - 0xc048                                  # 00415658  call 0x409610
+    call sc_sprintf                                  # 00415658
     add esp, 0x10                                    # 0041565d
+.globl loc_00415660
+loc_00415660:
+.Lloc_00415660:
     cmp byte ptr [ebp - 0x1046], 0                   # 00415660
     mov ecx, dword ptr [ebp - 4]                     # 00415667
     pop edi                                          # 0041566a
@@ -5831,11 +7473,13 @@
     {load} xor ecx, ebp                              # 0041566e
     pop esi                                          # 00415670
     pop ebx                                          # 00415671
-    call . + 0xb212                                  # 00415672  call 0x420884
+    call sc_security_check_cookie                    # 00415672
     {load} mov esp, ebp                              # 00415677
     pop ebp                                          # 00415679
     ret                                              # 0041567a
-    call . + 0xb12f                                  # 0041567b  call 0x4207aa
+.globl loc_0041567b
+loc_0041567b:
+    call sc_report_rangecheckfailure                 # 0041567b
     int3                                             # 00415680
     int3                                             # 00415681
     int3                                             # 00415682

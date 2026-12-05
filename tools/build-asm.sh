@@ -10,6 +10,11 @@ replacement_objects=()
 linker_options=()
 exact=false
 output=build/asm/sc_layout.exe
+declare -A slots=()
+while IFS=$'\t' read -r address _; do
+    slots["$address"]=1
+done < asm/original/ranges.tsv
+
 while (( $# )); do
     if [[ $1 == --exact ]]; then
         exact=true
@@ -25,10 +30,13 @@ while (( $# )); do
         echo "Usage: tools/build-asm.sh [--replace SYMBOL_OR_VA OBJECT]..." >&2
         exit 2
     fi
-    address=$(awk -F '\t' -v symbol="$2" \
-        'BEGIN { va = tolower(symbol); sub(/^0x/, "", va) }
-         NR > 1 && ($1 == va || $5 == symbol || "_sc_va_" $1 == symbol) { print $1 }' \
-        asm/original/ranges.tsv)
+    address=${2,,}
+    address=${address#0x}
+    address=${address#_sc_va_}
+    if [[ ! $address =~ ^[0-9a-f]{8}$ || ! ${slots[$address]+defined} ]]; then
+        address=$(awk -F '\t' -v symbol="$2" 'NR > 1 && $5 == symbol { print $1 }' \
+            asm/original/ranges.tsv)
+    fi
     if [[ ! $address =~ ^[0-9a-f]{8}$ ]]; then
         echo "No unique original slot for $2" >&2
         exit 2

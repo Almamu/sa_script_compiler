@@ -12,6 +12,11 @@
 // 0x02B23260
 CTextKeyList g_DisplayedTextKeys;
 
+CTextKeyList::CTextKeyList()
+{
+    InitTextKeyList();
+}
+
 // 0x0041D180 ?AddToListOfDisplayedTextKeys@CTextKeyList@@QAEXPBD0D@Z
 void CTextKeyList::AddToListOfDisplayedTextKeys(const char* pszKey, const char* pszMissionName, bool bInMission)
 {

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$title · Assembly diff</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --body: #f5f7fb;
+      --panel: #fff;
+      --text: #172034;
+      --muted: #506078;
+      --line: #d7dfe9;
+      --old: #ffede9;
+      --new: #e6f4ec;
+      --fixup: #fef2d4;
+      --accent: #2058bc;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --body: #121721;
+        --panel: #191f2c;
+        --text: #e4ecfa;
+        --muted: #a4b2c8;
+        --line: #333f53;
+        --old: #3a2729;
+        --new: #223b31;
+        --fixup: #3d3422;
+        --accent: #98bcff;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--body); color: var(--text); font: 14px/1.45 system-ui, sans-serif; }
+    main { padding: clamp(12px, 2.5vw, 36px); }
+    h1 { font-size: clamp(19px, 3vw, 27px); margin: 0 0 4px; overflow-wrap: anywhere; }
+    .meta, .hint { margin: 4px 0; color: var(--muted); overflow-wrap: anywhere; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 15px 0 8px; }
+    .toolbar label { margin-right: 8px; }
+    button {
+      background: var(--panel); color: var(--text); border: 1px solid var(--line);
+      border-radius: 5px; padding: 5px 10px; font: inherit; cursor: pointer;
+    }
+    button:disabled { opacity: .48; cursor: default; }
+    button:focus-visible, input:focus-visible, .viewport:focus-visible { outline: 2px solid var(--accent); }
+    .viewport { max-height: 74vh; overflow: auto; border: 1px solid var(--line); background: var(--panel); }
+    table { border-collapse: separate; border-spacing: 0; table-layout: fixed; width: 100%; min-width: 930px; }
+    th {
+      position: sticky; top: 0; z-index: 1; background: var(--body);
+      text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line);
+    }
+    td { padding: 6px 12px; vertical-align: top; border-bottom: 1px solid var(--line); }
+    th + th, td + td { border-left: 1px solid var(--line); }
+    tr:last-child td { border-bottom: 0; }
+    .removed { background: var(--old); }
+    .added { background: var(--new); }
+    .unresolved { background: var(--fixup); }
+    .selected td { box-shadow: inset 0 2px var(--accent), inset 0 -2px var(--accent); }
+    code { font: 12px/1.45 ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
+    .address, .bytes, .source-location { display: block; color: var(--muted); }
+    .bytes, .source-location { font-size: 11px; }
+    .source-code { white-space: pre-wrap; }
+    .empty { color: var(--muted); }
+    tr[hidden] { display: none; }
+    .function { border: 1px solid var(--line); background: var(--panel); margin: 8px 0; border-radius: 5px; }
+    .function summary { cursor: pointer; padding: 9px 12px; overflow-wrap: anywhere; }
+    .function summary .meta { margin-left: 8px; }
+    .function > p { padding: 0 12px 6px; }
+    .function[open] summary { border-bottom: 1px solid var(--line); }
+    .function .viewport { border-width: 1px 0 0; }
+    input[type="search"] {
+      margin-left: 8px; width: min(42vw, 320px); padding: 6px 9px; font: inherit;
+      color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>$title</h1>
+    <p class="meta">$details</p>
+    <p class="hint">$source_hint</p>
+$report
+    <div id="single-diff"$single_hidden>
+    <div class="toolbar" aria-label="Diff controls">
+      <label><input id="changes-only" type="checkbox"$changes_disabled> Changes only</label>
+      <button id="previous" type="button" disabled>Previous change</button>
+      <button id="next" type="button" disabled>Next change</button>
+      <span id="position" class="meta" aria-live="polite"></span>
+    </div>
+    <div class="viewport" tabindex="0" role="region" aria-label="Aligned assembly and C++ source">
+      <table>
+        <colgroup><col style="width: 34%"><col style="width: 32%"><col style="width: 34%"></colgroup>
+        <thead><tr><th scope="col">Original assembly</th><th scope="col">C++ source</th><th scope="col">Compiled assembly</th></tr></thead>
+        <tbody>
+$rows
+        </tbody>
+      </table>
+    </div>
+    </div>
+  </main>
+  <script>
+    const changes = Array.from(document.querySelectorAll("#single-diff tbody tr[data-change]"));
+    const unchanged = Array.from(document.querySelectorAll("#single-diff tbody tr:not([data-change])"));
+    const only = document.getElementById("changes-only");
+    const previous = document.getElementById("previous");
+    const next = document.getElementById("next");
+    const position = document.getElementById("position");
+    let current = -1;
+
+    function update() {
+      previous.disabled = current <= 0;
+      next.disabled = current + 1 >= changes.length;
+      position.textContent = current < 0
+        ? changes.length + (changes.length === 1 ? " changed row" : " changed rows")
+        : (current + 1) + " of " + changes.length + " changed rows";
+    }
+
+    function jump(index) {
+      if (index < 0 || index >= changes.length) return;
+      if (current >= 0) changes[current].classList.remove("selected");
+      current = index;
+      changes[current].classList.add("selected");
+      changes[current].scrollIntoView({ block: "center", inline: "nearest" });
+      update();
+    }
+
+    only.addEventListener("change", () => {
+      unchanged.forEach(row => row.hidden = only.checked);
+    });
+    previous.addEventListener("click", () => jump(current - 1));
+    next.addEventListener("click", () => jump(current + 1));
+    update();
+
+    const filter = document.getElementById("function-filter");
+    if (filter) {
+      const entries = Array.from(document.querySelectorAll(".function"));
+      function applyFilter() {
+        const query = filter.value.toLowerCase().trim();
+        let visible = 0;
+        entries.forEach(entry => {
+          entry.hidden = !entry.querySelector("summary").textContent.toLowerCase().includes(query);
+          if (!entry.hidden) visible++;
+        });
+        document.getElementById("filter-count").textContent = visible + " functions shown";
+      }
+      filter.addEventListener("input", applyFilter);
+      applyFilter();
+      const linked = document.getElementById(window.location.hash.slice(1));
+      if (linked && linked.classList.contains("function")) {
+        linked.open = true;
+        linked.scrollIntoView();
+      }
+    }
+  </script>
+</body>
+</html>
