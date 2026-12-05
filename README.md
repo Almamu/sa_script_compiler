@@ -45,6 +45,8 @@ The build uses Microsoft `cl.exe`, `rc.exe`, and `link.exe` and writes
 Run the executable with Wine from your script project's working directory.
 The patched compiler expects `TouchInterface_SA.h` and `HID_Base.h` there.
 
+For the Capstone assembly and the fixed-address GNU ld build, see [Original assembly](asm/README.md).
+
 ### GTA:SA scripts
 
 To build the original GTA:SA main.scm with the decomp, clone this repo https://github.com/Sergeanur/UndefinifiedGrove and follow the scripts building instruction with the original R* compiler, after you can replace the original sc.exe with the decompiled one.

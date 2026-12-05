@@ -1,0 +1,166 @@
+# Original VA 0x0040cc80 through 0x0040cee0 (exclusive) ?WriteResourcesUsedByScriptFiles@@YAXXZ
+.section .sc._sc_va_0040cc80,"xr"
+    .byte 0x55                                       # 0040cc80  push ebp
+    .byte 0x8b, 0xec                                 # 0040cc81  mov ebp, esp
+    .byte 0x81, 0xec, 0xcc, 0x02, 0x00, 0x00         # 0040cc83  sub esp, 0x2cc
+    .byte 0xa1, 0xf0, 0xa9, 0x49, 0x00               # 0040cc89  mov eax, dword ptr [0x49a9f0]
+    .byte 0x33, 0xc5                                 # 0040cc8e  xor eax, ebp
+    .byte 0x89, 0x45, 0xfc                           # 0040cc90  mov dword ptr [ebp - 4], eax
+    .byte 0x53                                       # 0040cc93  push ebx
+    .byte 0x56                                       # 0040cc94  push esi
+    .byte 0x57                                       # 0040cc95  push edi
+    .byte 0x0f, 0x10, 0x05, 0x00, 0x44, 0x44, 0x00   # 0040cc96  movups xmm0, xmmword ptr [0x444400]
+    .byte 0xa1, 0x18, 0x44, 0x44, 0x00               # 0040cc9d  mov eax, dword ptr [0x444418]
+    .byte 0x89, 0x85, 0x54, 0xfe, 0xff, 0xff         # 0040cca2  mov dword ptr [ebp - 0x1ac], eax
+    .byte 0x0f, 0x11, 0x85, 0x3c, 0xfe, 0xff, 0xff   # 0040cca8  movups xmmword ptr [ebp - 0x1c4], xmm0
+    .byte 0x0f, 0xb6, 0x05, 0x1c, 0x44, 0x44, 0x00   # 0040ccaf  movzx eax, byte ptr [0x44441c]
+    .byte 0xf3, 0x0f, 0x7e, 0x05, 0x10, 0x44, 0x44, 0x00 # 0040ccb6  movq xmm0, qword ptr [0x444410]
+    .byte 0x66, 0x0f, 0xd6, 0x85, 0x4c, 0xfe, 0xff, 0xff # 0040ccbe  movq qword ptr [ebp - 0x1b4], xmm0
+    .byte 0x0f, 0x10, 0x05, 0x20, 0x44, 0x44, 0x00   # 0040ccc6  movups xmm0, xmmword ptr [0x444420]
+    .byte 0x88, 0x85, 0x58, 0xfe, 0xff, 0xff         # 0040cccd  mov byte ptr [ebp - 0x1a8], al
+    .byte 0x0f, 0xb6, 0x05, 0x38, 0x44, 0x44, 0x00   # 0040ccd3  movzx eax, byte ptr [0x444438]
+    .byte 0x0f, 0x11, 0x85, 0x7c, 0xfe, 0xff, 0xff   # 0040ccda  movups xmmword ptr [ebp - 0x184], xmm0
+    .byte 0x88, 0x85, 0x94, 0xfe, 0xff, 0xff         # 0040cce1  mov byte ptr [ebp - 0x16c], al
+    .byte 0xf3, 0x0f, 0x7e, 0x05, 0x30, 0x44, 0x44, 0x00 # 0040cce7  movq xmm0, qword ptr [0x444430]
+    .byte 0xa1, 0x5c, 0x44, 0x44, 0x00               # 0040ccef  mov eax, dword ptr [0x44445c]
+    .byte 0x66, 0x0f, 0xd6, 0x85, 0x8c, 0xfe, 0xff, 0xff # 0040ccf4  movq qword ptr [ebp - 0x174], xmm0
+    .byte 0x0f, 0x10, 0x05, 0x3c, 0x44, 0x44, 0x00   # 0040ccfc  movups xmm0, xmmword ptr [0x44443c]
+    .byte 0x89, 0x85, 0xdc, 0xfe, 0xff, 0xff         # 0040cd03  mov dword ptr [ebp - 0x124], eax
+    .byte 0x0f, 0xb6, 0x05, 0x60, 0x44, 0x44, 0x00   # 0040cd09  movzx eax, byte ptr [0x444460]
+    .byte 0x0f, 0x11, 0x85, 0xbc, 0xfe, 0xff, 0xff   # 0040cd10  movups xmmword ptr [ebp - 0x144], xmm0
+    .byte 0x88, 0x85, 0xe0, 0xfe, 0xff, 0xff         # 0040cd17  mov byte ptr [ebp - 0x120], al
+    .byte 0x0f, 0x10, 0x05, 0x4c, 0x44, 0x44, 0x00   # 0040cd1d  movups xmm0, xmmword ptr [0x44444c]
+    .byte 0x0f, 0xb7, 0x05, 0x84, 0x44, 0x44, 0x00   # 0040cd24  movzx eax, word ptr [0x444484]
+    .byte 0x66, 0x89, 0x85, 0x1c, 0xff, 0xff, 0xff   # 0040cd2b  mov word ptr [ebp - 0xe4], ax
+    .byte 0x0f, 0xb6, 0x05, 0x86, 0x44, 0x44, 0x00   # 0040cd32  movzx eax, byte ptr [0x444486]
+    .byte 0x0f, 0x11, 0x85, 0xcc, 0xfe, 0xff, 0xff   # 0040cd39  movups xmmword ptr [ebp - 0x134], xmm0
+    .byte 0x88, 0x85, 0x1e, 0xff, 0xff, 0xff         # 0040cd40  mov byte ptr [ebp - 0xe2], al
+    .byte 0x0f, 0x10, 0x05, 0x64, 0x44, 0x44, 0x00   # 0040cd46  movups xmm0, xmmword ptr [0x444464]
+    .byte 0x0f, 0xb7, 0x05, 0xa0, 0x44, 0x44, 0x00   # 0040cd4d  movzx eax, word ptr [0x4444a0]
+    .byte 0x66, 0x89, 0x85, 0x54, 0xff, 0xff, 0xff   # 0040cd54  mov word ptr [ebp - 0xac], ax
+    .byte 0xa1, 0xc4, 0x44, 0x44, 0x00               # 0040cd5b  mov eax, dword ptr [0x4444c4]
+    .byte 0x0f, 0x11, 0x85, 0xfc, 0xfe, 0xff, 0xff   # 0040cd60  movups xmmword ptr [ebp - 0x104], xmm0
+    .byte 0x89, 0x45, 0x9c                           # 0040cd67  mov dword ptr [ebp - 0x64], eax
+    .byte 0x0f, 0x10, 0x05, 0x74, 0x44, 0x44, 0x00   # 0040cd6a  movups xmm0, xmmword ptr [0x444474]
+    .byte 0x0f, 0xb7, 0x05, 0xc8, 0x44, 0x44, 0x00   # 0040cd71  movzx eax, word ptr [0x4444c8]
+    .byte 0x66, 0x89, 0x45, 0xa0                     # 0040cd78  mov word ptr [ebp - 0x60], ax
+    .byte 0xa1, 0xe4, 0x44, 0x44, 0x00               # 0040cd7c  mov eax, dword ptr [0x4444e4]
+    .byte 0x0f, 0x11, 0x85, 0x0c, 0xff, 0xff, 0xff   # 0040cd81  movups xmmword ptr [ebp - 0xf4], xmm0
+    .byte 0x89, 0x45, 0xd4                           # 0040cd88  mov dword ptr [ebp - 0x2c], eax
+    .byte 0x0f, 0x10, 0x05, 0x88, 0x44, 0x44, 0x00   # 0040cd8b  movups xmm0, xmmword ptr [0x444488]
+    .byte 0x0f, 0xb6, 0x05, 0xe8, 0x44, 0x44, 0x00   # 0040cd92  movzx eax, byte ptr [0x4444e8]
+    .byte 0x0f, 0x11, 0x85, 0x3c, 0xff, 0xff, 0xff   # 0040cd99  movups xmmword ptr [ebp - 0xc4], xmm0
+    .byte 0x33, 0xdb                                 # 0040cda0  xor ebx, ebx
+    .byte 0x88, 0x45, 0xd8                           # 0040cda2  mov byte ptr [ebp - 0x28], al
+    .byte 0xf3, 0x0f, 0x7e, 0x05, 0x98, 0x44, 0x44, 0x00 # 0040cda5  movq xmm0, qword ptr [0x444498]
+    .byte 0x8d, 0x85, 0x3c, 0xfe, 0xff, 0xff         # 0040cdad  lea eax, [ebp - 0x1c4]
+    .byte 0x66, 0x0f, 0xd6, 0x85, 0x4c, 0xff, 0xff, 0xff # 0040cdb3  movq qword ptr [ebp - 0xb4], xmm0
+    .byte 0x0f, 0x10, 0x05, 0xa4, 0x44, 0x44, 0x00   # 0040cdbb  movups xmm0, xmmword ptr [0x4444a4]
+    .byte 0x0f, 0x11, 0x85, 0x7c, 0xff, 0xff, 0xff   # 0040cdc2  movups xmmword ptr [ebp - 0x84], xmm0
+    .byte 0x89, 0x85, 0x34, 0xfd, 0xff, 0xff         # 0040cdc9  mov dword ptr [ebp - 0x2cc], eax
+    .byte 0x0f, 0x10, 0x05, 0xb4, 0x44, 0x44, 0x00   # 0040cdcf  movups xmm0, xmmword ptr [0x4444b4]
+    .byte 0x0f, 0x11, 0x45, 0x8c                     # 0040cdd6  movups xmmword ptr [ebp - 0x74], xmm0
+    .byte 0x0f, 0x10, 0x05, 0xcc, 0x44, 0x44, 0x00   # 0040cdda  movups xmm0, xmmword ptr [0x4444cc]
+    .byte 0x0f, 0x11, 0x45, 0xbc                     # 0040cde1  movups xmmword ptr [ebp - 0x44], xmm0
+    .byte 0xf3, 0x0f, 0x7e, 0x05, 0xdc, 0x44, 0x44, 0x00 # 0040cde5  movq xmm0, qword ptr [0x4444dc]
+    .byte 0x66, 0x0f, 0xd6, 0x45, 0xcc               # 0040cded  movq qword ptr [ebp - 0x34], xmm0
+    .byte 0x68, 0x34, 0x3c, 0x44, 0x00               # 0040cdf2  push 0x443c34
+    .byte 0x50                                       # 0040cdf7  push eax
+    .byte 0xe8, 0x4f, 0x78, 0x01, 0x00               # 0040cdf8  call 0x42464c
+    .byte 0x8b, 0xf8                                 # 0040cdfd  mov edi, eax
+    .byte 0x83, 0xc4, 0x08                           # 0040cdff  add esp, 8
+    .byte 0x85, 0xff                                 # 0040ce02  test edi, edi
+    .byte 0x0f, 0x84, 0x83, 0x00, 0x00, 0x00         # 0040ce04  je 0x40ce8d
+    .byte 0x8b, 0x34, 0xdd, 0x30, 0x3b, 0x58, 0x01   # 0040ce0a  mov esi, dword ptr [ebx*8 + 0x1583b30]
+    .byte 0x8b, 0x0e                                 # 0040ce11  mov ecx, dword ptr [esi]
+    .byte 0x89, 0x8d, 0x38, 0xfd, 0xff, 0xff         # 0040ce13  mov dword ptr [ebp - 0x2c8], ecx
+    .byte 0x3b, 0xce                                 # 0040ce19  cmp ecx, esi
+    .byte 0x74, 0x32                                 # 0040ce1b  je 0x40ce4f
+    .byte 0x0f, 0x1f, 0x00                           # 0040ce1d  nop dword ptr [eax]
+    .byte 0x83, 0xc1, 0x10                           # 0040ce20  add ecx, 0x10
+    .byte 0x83, 0x79, 0x14, 0x10                     # 0040ce23  cmp dword ptr [ecx + 0x14], 0x10
+    .byte 0x72, 0x02                                 # 0040ce27  jb 0x40ce2b
+    .byte 0x8b, 0x09                                 # 0040ce29  mov ecx, dword ptr [ecx]
+    .byte 0x51                                       # 0040ce2b  push ecx
+    .byte 0x68, 0xa0, 0x40, 0x44, 0x00               # 0040ce2c  push 0x4440a0
+    .byte 0x57                                       # 0040ce31  push edi
+    .byte 0xe8, 0xa9, 0xc7, 0xff, 0xff               # 0040ce32  call 0x4095e0
+    .byte 0x83, 0xc4, 0x0c                           # 0040ce37  add esp, 0xc
+    .byte 0x8d, 0x8d, 0x38, 0xfd, 0xff, 0xff         # 0040ce3a  lea ecx, [ebp - 0x2c8]
+    .byte 0xe8, 0x8b, 0xde, 0xff, 0xff               # 0040ce40  call 0x40acd0
+    .byte 0x8b, 0x8d, 0x38, 0xfd, 0xff, 0xff         # 0040ce45  mov ecx, dword ptr [ebp - 0x2c8]
+    .byte 0x3b, 0xce                                 # 0040ce4b  cmp ecx, esi
+    .byte 0x75, 0xd1                                 # 0040ce4d  jne 0x40ce20
+    .byte 0x68, 0xb4, 0x39, 0x44, 0x00               # 0040ce4f  push 0x4439b4
+    .byte 0x57                                       # 0040ce54  push edi
+    .byte 0xe8, 0x86, 0xc7, 0xff, 0xff               # 0040ce55  call 0x4095e0
+    .byte 0x57                                       # 0040ce5a  push edi
+    .byte 0xe8, 0xc5, 0x76, 0x01, 0x00               # 0040ce5b  call 0x424525
+    .byte 0x8b, 0x85, 0x34, 0xfd, 0xff, 0xff         # 0040ce60  mov eax, dword ptr [ebp - 0x2cc]
+    .byte 0x43                                       # 0040ce66  inc ebx
+    .byte 0x83, 0xc0, 0x40                           # 0040ce67  add eax, 0x40
+    .byte 0x83, 0xc4, 0x0c                           # 0040ce6a  add esp, 0xc
+    .byte 0x89, 0x85, 0x34, 0xfd, 0xff, 0xff         # 0040ce6d  mov dword ptr [ebp - 0x2cc], eax
+    .byte 0x83, 0xfb, 0x07                           # 0040ce73  cmp ebx, 7
+    .byte 0x0f, 0x8c, 0x76, 0xff, 0xff, 0xff         # 0040ce76  jl 0x40cdf2
+    .byte 0x5f                                       # 0040ce7c  pop edi
+    .byte 0x5e                                       # 0040ce7d  pop esi
+    .byte 0x5b                                       # 0040ce7e  pop ebx
+    .byte 0x8b, 0x4d, 0xfc                           # 0040ce7f  mov ecx, dword ptr [ebp - 4]
+    .byte 0x33, 0xcd                                 # 0040ce82  xor ecx, ebp
+    .byte 0xe8, 0xfb, 0x39, 0x01, 0x00               # 0040ce84  call 0x420884
+    .byte 0x8b, 0xe5                                 # 0040ce89  mov esp, ebp
+    .byte 0x5d                                       # 0040ce8b  pop ebp
+    .byte 0xc3                                       # 0040ce8c  ret
+    .byte 0xc1, 0xe3, 0x06                           # 0040ce8d  shl ebx, 6
+    .byte 0x8d, 0x85, 0x3c, 0xfe, 0xff, 0xff         # 0040ce90  lea eax, [ebp - 0x1c4]
+    .byte 0x03, 0xc3                                 # 0040ce96  add eax, ebx
+    .byte 0x50                                       # 0040ce98  push eax
+    .byte 0x8d, 0x85, 0x3c, 0xfd, 0xff, 0xff         # 0040ce99  lea eax, [ebp - 0x2c4]
+    .byte 0x68, 0xec, 0x44, 0x44, 0x00               # 0040ce9f  push 0x4444ec
+    .byte 0x50                                       # 0040cea4  push eax
+    .byte 0xe8, 0x66, 0xc7, 0xff, 0xff               # 0040cea5  call 0x409610
+    .byte 0x8b, 0x4d, 0xfc                           # 0040ceaa  mov ecx, dword ptr [ebp - 4]
+    .byte 0x83, 0xc4, 0x0c                           # 0040cead  add esp, 0xc
+    .byte 0x33, 0xcd                                 # 0040ceb0  xor ecx, ebp
+    .byte 0x5f                                       # 0040ceb2  pop edi
+    .byte 0x5e                                       # 0040ceb3  pop esi
+    .byte 0x5b                                       # 0040ceb4  pop ebx
+    .byte 0xe8, 0xca, 0x39, 0x01, 0x00               # 0040ceb5  call 0x420884
+    .byte 0x8b, 0xe5                                 # 0040ceba  mov esp, ebp
+    .byte 0x5d                                       # 0040cebc  pop ebp
+    .byte 0xc3                                       # 0040cebd  ret
+    .byte 0xcc                                       # 0040cebe  int3
+    .byte 0xcc                                       # 0040cebf  int3
+    .byte 0xcc                                       # 0040cec0  int3
+    .byte 0xcc                                       # 0040cec1  int3
+    .byte 0xcc                                       # 0040cec2  int3
+    .byte 0xcc                                       # 0040cec3  int3
+    .byte 0xcc                                       # 0040cec4  int3
+    .byte 0xcc                                       # 0040cec5  int3
+    .byte 0xcc                                       # 0040cec6  int3
+    .byte 0xcc                                       # 0040cec7  int3
+    .byte 0xcc                                       # 0040cec8  int3
+    .byte 0xcc                                       # 0040cec9  int3
+    .byte 0xcc                                       # 0040ceca  int3
+    .byte 0xcc                                       # 0040cecb  int3
+    .byte 0xcc                                       # 0040cecc  int3
+    .byte 0xcc                                       # 0040cecd  int3
+    .byte 0xcc                                       # 0040cece  int3
+    .byte 0xcc                                       # 0040cecf  int3
+    .byte 0xcc                                       # 0040ced0  int3
+    .byte 0xcc                                       # 0040ced1  int3
+    .byte 0xcc                                       # 0040ced2  int3
+    .byte 0xcc                                       # 0040ced3  int3
+    .byte 0xcc                                       # 0040ced4  int3
+    .byte 0xcc                                       # 0040ced5  int3
+    .byte 0xcc                                       # 0040ced6  int3
+    .byte 0xcc                                       # 0040ced7  int3
+    .byte 0xcc                                       # 0040ced8  int3
+    .byte 0xcc                                       # 0040ced9  int3
+    .byte 0xcc                                       # 0040ceda  int3
+    .byte 0xcc                                       # 0040cedb  int3
+    .byte 0xcc                                       # 0040cedc  int3
+    .byte 0xcc                                       # 0040cedd  int3
+    .byte 0xcc                                       # 0040cede  int3
+    .byte 0xcc                                       # 0040cedf  int3

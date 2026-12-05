@@ -1,0 +1,314 @@
+# Original VA 0x0041c700 through 0x0041cb50 (exclusive) main.cpp
+.section .sc._sc_va_0041c700,"xr"
+    .byte 0x55                                       # 0041c700  push ebp
+    .byte 0x8b, 0xec                                 # 0041c701  mov ebp, esp
+    .byte 0x81, 0xec, 0xc8, 0x00, 0x00, 0x00         # 0041c703  sub esp, 0xc8
+    .byte 0xa1, 0xf0, 0xa9, 0x49, 0x00               # 0041c709  mov eax, dword ptr [0x49a9f0]
+    .byte 0x33, 0xc5                                 # 0041c70e  xor eax, ebp
+    .byte 0x89, 0x45, 0xfc                           # 0041c710  mov dword ptr [ebp - 4], eax
+    .byte 0x56                                       # 0041c713  push esi
+    .byte 0x8b, 0x75, 0x10                           # 0041c714  mov esi, dword ptr [ebp + 0x10]
+    .byte 0x57                                       # 0041c717  push edi
+    .byte 0x8b, 0x7d, 0x08                           # 0041c718  mov edi, dword ptr [ebp + 8]
+    .byte 0x68, 0xa8, 0x25, 0xb2, 0x02               # 0041c71b  push 0x2b225a8
+    .byte 0x68, 0x00, 0x01, 0x00, 0x00               # 0041c720  push 0x100
+    .byte 0xff, 0x15, 0x6c, 0x20, 0x44, 0x00         # 0041c725  call dword ptr [0x44206c]
+    .byte 0x56                                       # 0041c72b  push esi
+    .byte 0xe8, 0xcf, 0xf5, 0xff, 0xff               # 0041c72c  call 0x41bd00
+    .byte 0x83, 0xc4, 0x04                           # 0041c731  add esp, 4
+    .byte 0xc7, 0x85, 0x54, 0xff, 0xff, 0xff, 0x03, 0x00, 0x00, 0x00 # 0041c734  mov dword ptr [ebp - 0xac], 3
+    .byte 0xc7, 0x85, 0x58, 0xff, 0xff, 0xff, 0xe0, 0xc4, 0x41, 0x00 # 0041c73e  mov dword ptr [ebp - 0xa8], 0x41c4e0
+    .byte 0xc7, 0x85, 0x5c, 0xff, 0xff, 0xff, 0x00, 0x00, 0x00, 0x00 # 0041c748  mov dword ptr [ebp - 0xa4], 0
+    .byte 0xc7, 0x85, 0x60, 0xff, 0xff, 0xff, 0x00, 0x00, 0x00, 0x00 # 0041c752  mov dword ptr [ebp - 0xa0], 0
+    .byte 0x6a, 0x69                                 # 0041c75c  push 0x69
+    .byte 0x57                                       # 0041c75e  push edi
+    .byte 0x89, 0xbd, 0x64, 0xff, 0xff, 0xff         # 0041c75f  mov dword ptr [ebp - 0x9c], edi
+    .byte 0xff, 0x15, 0x80, 0x21, 0x44, 0x00         # 0041c765  call dword ptr [0x442180]
+    .byte 0x68, 0x00, 0x7f, 0x00, 0x00               # 0041c76b  push 0x7f00
+    .byte 0x6a, 0x00                                 # 0041c770  push 0
+    .byte 0x89, 0x85, 0x68, 0xff, 0xff, 0xff         # 0041c772  mov dword ptr [ebp - 0x98], eax
+    .byte 0xff, 0x15, 0x64, 0x21, 0x44, 0x00         # 0041c778  call dword ptr [0x442164]
+    .byte 0x6a, 0x00                                 # 0041c77e  push 0
+    .byte 0x89, 0x85, 0x6c, 0xff, 0xff, 0xff         # 0041c780  mov dword ptr [ebp - 0x94], eax
+    .byte 0xff, 0x15, 0x24, 0x20, 0x44, 0x00         # 0041c786  call dword ptr [0x442024]
+    .byte 0x89, 0x85, 0x70, 0xff, 0xff, 0xff         # 0041c78c  mov dword ptr [ebp - 0x90], eax
+    .byte 0x8d, 0x85, 0x54, 0xff, 0xff, 0xff         # 0041c792  lea eax, [ebp - 0xac]
+    .byte 0x50                                       # 0041c798  push eax
+    .byte 0xc7, 0x85, 0x74, 0xff, 0xff, 0xff, 0x65, 0x00, 0x00, 0x00 # 0041c799  mov dword ptr [ebp - 0x8c], 0x65
+    .byte 0xc7, 0x85, 0x78, 0xff, 0xff, 0xff, 0x38, 0x0d, 0x45, 0x00 # 0041c7a3  mov dword ptr [ebp - 0x88], 0x450d38
+    .byte 0xff, 0x15, 0x84, 0x21, 0x44, 0x00         # 0041c7ad  call dword ptr [0x442184]
+    .byte 0x66, 0x85, 0xc0                           # 0041c7b3  test ax, ax
+    .byte 0x0f, 0x84, 0x16, 0x03, 0x00, 0x00         # 0041c7b6  je 0x41cad2
+    .byte 0x6a, 0x00                                 # 0041c7bc  push 0
+    .byte 0x57                                       # 0041c7be  push edi
+    .byte 0x6a, 0x00                                 # 0041c7bf  push 0
+    .byte 0x6a, 0x00                                 # 0041c7c1  push 0
+    .byte 0x68, 0x6d, 0x01, 0x00, 0x00               # 0041c7c3  push 0x16d
+    .byte 0x68, 0x58, 0x02, 0x00, 0x00               # 0041c7c8  push 0x258
+    .byte 0x68, 0x00, 0x00, 0x00, 0x80               # 0041c7cd  push 0x80000000
+    .byte 0x68, 0x00, 0x00, 0x00, 0x80               # 0041c7d2  push 0x80000000
+    .byte 0x68, 0x00, 0x00, 0xcf, 0x00               # 0041c7d7  push 0xcf0000
+    .byte 0x68, 0x48, 0x0d, 0x45, 0x00               # 0041c7dc  push 0x450d48
+    .byte 0x68, 0x38, 0x0d, 0x45, 0x00               # 0041c7e1  push 0x450d38
+    .byte 0x6a, 0x00                                 # 0041c7e6  push 0
+    .byte 0xff, 0x15, 0xa0, 0x21, 0x44, 0x00         # 0041c7e8  call dword ptr [0x4421a0]
+    .byte 0x0f, 0xb6, 0x0d, 0xe8, 0xa9, 0x49, 0x00   # 0041c7ee  movzx ecx, byte ptr [0x49a9e8]
+    .byte 0x8b, 0xf0                                 # 0041c7f5  mov esi, eax
+    .byte 0x80, 0x3d, 0x8e, 0x1c, 0xb2, 0x02, 0x00   # 0041c7f7  cmp byte ptr [0x2b21c8e], 0
+    .byte 0xb8, 0x02, 0x00, 0x00, 0x00               # 0041c7fe  mov eax, 2
+    .byte 0xff, 0x75, 0x14                           # 0041c803  push dword ptr [ebp + 0x14]
+    .byte 0x0f, 0x44, 0xc8                           # 0041c806  cmove ecx, eax
+    .byte 0xc6, 0x05, 0x88, 0x1c, 0xb2, 0x02, 0x01   # 0041c809  mov byte ptr [0x2b21c88], 1
+    .byte 0x56                                       # 0041c810  push esi
+    .byte 0x88, 0x0d, 0xe8, 0xa9, 0x49, 0x00         # 0041c811  mov byte ptr [0x49a9e8], cl
+    .byte 0xff, 0x15, 0x7c, 0x21, 0x44, 0x00         # 0041c817  call dword ptr [0x44217c]
+    .byte 0x56                                       # 0041c81d  push esi
+    .byte 0xff, 0x15, 0x6c, 0x21, 0x44, 0x00         # 0041c81e  call dword ptr [0x44216c]
+    .byte 0xe8, 0x27, 0x2c, 0xff, 0xff               # 0041c824  call 0x40f450
+    .byte 0x6a, 0x00                                 # 0041c829  push 0
+    .byte 0x68, 0x64, 0x0d, 0x45, 0x00               # 0041c82b  push 0x450d64
+    .byte 0xe8, 0x9b, 0x2e, 0xff, 0xff               # 0041c830  call 0x40f6d0
+    .byte 0x6a, 0x01                                 # 0041c835  push 1
+    .byte 0x68, 0x8c, 0x0d, 0x45, 0x00               # 0041c837  push 0x450d8c
+    .byte 0xe8, 0x8f, 0x2e, 0xff, 0xff               # 0041c83c  call 0x40f6d0
+    .byte 0xe8, 0x8a, 0x2c, 0xff, 0xff               # 0041c841  call 0x40f4d0
+    .byte 0x6a, 0x00                                 # 0041c846  push 0
+    .byte 0x68, 0xb4, 0x0d, 0x45, 0x00               # 0041c848  push 0x450db4
+    .byte 0xe8, 0xae, 0x36, 0xff, 0xff               # 0041c84d  call 0x40ff00
+    .byte 0x6a, 0x01                                 # 0041c852  push 1
+    .byte 0x68, 0xdc, 0x0d, 0x45, 0x00               # 0041c854  push 0x450ddc
+    .byte 0xe8, 0xa2, 0x36, 0xff, 0xff               # 0041c859  call 0x40ff00
+    .byte 0xe8, 0xad, 0x2c, 0xff, 0xff               # 0041c85e  call 0x40f510
+    .byte 0x6a, 0x00                                 # 0041c863  push 0
+    .byte 0x68, 0x04, 0x0e, 0x45, 0x00               # 0041c865  push 0x450e04
+    .byte 0xe8, 0x51, 0x38, 0xff, 0xff               # 0041c86a  call 0x4100c0
+    .byte 0x6a, 0x01                                 # 0041c86f  push 1
+    .byte 0x68, 0x28, 0x0e, 0x45, 0x00               # 0041c871  push 0x450e28
+    .byte 0xe8, 0x45, 0x38, 0xff, 0xff               # 0041c876  call 0x4100c0
+    .byte 0x68, 0x50, 0x0e, 0x45, 0x00               # 0041c87b  push 0x450e50
+    .byte 0xe8, 0x7b, 0x31, 0xff, 0xff               # 0041c880  call 0x40fa00
+    .byte 0xe8, 0x96, 0x2b, 0xff, 0xff               # 0041c885  call 0x40f420
+    .byte 0x68, 0x58, 0x0e, 0x45, 0x00               # 0041c88a  push 0x450e58
+    .byte 0xe8, 0xec, 0x2c, 0xff, 0xff               # 0041c88f  call 0x40f580
+    .byte 0x68, 0x68, 0x0e, 0x45, 0x00               # 0041c894  push 0x450e68
+    .byte 0xe8, 0xe2, 0x2c, 0xff, 0xff               # 0041c899  call 0x40f580
+    .byte 0x68, 0x74, 0x0e, 0x45, 0x00               # 0041c89e  push 0x450e74
+    .byte 0xe8, 0xd8, 0x2c, 0xff, 0xff               # 0041c8a3  call 0x40f580
+    .byte 0x83, 0xc4, 0x40                           # 0041c8a8  add esp, 0x40
+    .byte 0xb9, 0xa8, 0x26, 0xb2, 0x02               # 0041c8ab  mov ecx, 0x2b226a8
+    .byte 0x68, 0xb4, 0x0c, 0x45, 0x00               # 0041c8b0  push 0x450cb4
+    .byte 0xe8, 0x96, 0xef, 0xff, 0xff               # 0041c8b5  call 0x41b850
+    .byte 0x84, 0xc0                                 # 0041c8ba  test al, al
+    .byte 0x74, 0x52                                 # 0041c8bc  je 0x41c910
+    .byte 0x68, 0x98, 0x24, 0xb2, 0x02               # 0041c8be  push 0x2b22498
+    .byte 0x68, 0xac, 0x0c, 0x45, 0x00               # 0041c8c3  push 0x450cac
+    .byte 0xb9, 0xa8, 0x26, 0xb2, 0x02               # 0041c8c8  mov ecx, 0x2b226a8
+    .byte 0xe8, 0xde, 0xee, 0xff, 0xff               # 0041c8cd  call 0x41b7b0
+    .byte 0x8d, 0x85, 0x7c, 0xff, 0xff, 0xff         # 0041c8d2  lea eax, [ebp - 0x84]
+    .byte 0xb9, 0xa8, 0x26, 0xb2, 0x02               # 0041c8d8  mov ecx, 0x2b226a8
+    .byte 0x50                                       # 0041c8dd  push eax
+    .byte 0x68, 0xb4, 0x0c, 0x45, 0x00               # 0041c8de  push 0x450cb4
+    .byte 0xe8, 0xc8, 0xee, 0xff, 0xff               # 0041c8e3  call 0x41b7b0
+    .byte 0x8d, 0x85, 0x7c, 0xff, 0xff, 0xff         # 0041c8e8  lea eax, [ebp - 0x84]
+    .byte 0x50                                       # 0041c8ee  push eax
+    .byte 0x68, 0x98, 0x24, 0xb2, 0x02               # 0041c8ef  push 0x2b22498
+    .byte 0x68, 0xd4, 0x05, 0x45, 0x00               # 0041c8f4  push 0x4505d4
+    .byte 0x68, 0x90, 0x1c, 0xb2, 0x02               # 0041c8f9  push 0x2b21c90
+    .byte 0xe8, 0x0d, 0xcd, 0xfe, 0xff               # 0041c8fe  call 0x409610
+    .byte 0x68, 0x90, 0x1c, 0xb2, 0x02               # 0041c903  push 0x2b21c90
+    .byte 0xe8, 0x13, 0xfd, 0xff, 0xff               # 0041c908  call 0x41c620
+    .byte 0x83, 0xc4, 0x14                           # 0041c90d  add esp, 0x14
+    .byte 0x68, 0x80, 0x0e, 0x45, 0x00               # 0041c910  push 0x450e80
+    .byte 0xe8, 0xb6, 0xb8, 0xff, 0xff               # 0041c915  call 0x4181d0
+    .byte 0x68, 0xd8, 0x0e, 0x45, 0x00               # 0041c91a  push 0x450ed8
+    .byte 0xe8, 0x2c, 0xb7, 0xff, 0xff               # 0041c91f  call 0x418050
+    .byte 0x83, 0xc4, 0x08                           # 0041c924  add esp, 8
+    .byte 0x80, 0x3d, 0x89, 0x1c, 0xb2, 0x02, 0x00   # 0041c927  cmp byte ptr [0x2b21c89], 0
+    .byte 0x74, 0x0d                                 # 0041c92e  je 0x41c93d
+    .byte 0x68, 0x18, 0x0f, 0x45, 0x00               # 0041c930  push 0x450f18
+    .byte 0xe8, 0x56, 0xea, 0xff, 0xff               # 0041c935  call 0x41b390
+    .byte 0x83, 0xc4, 0x04                           # 0041c93a  add esp, 4
+    .byte 0x68, 0xec, 0x0c, 0x45, 0x00               # 0041c93d  push 0x450cec
+    .byte 0xb9, 0xa8, 0x26, 0xb2, 0x02               # 0041c942  mov ecx, 0x2b226a8
+    .byte 0xe8, 0x04, 0xef, 0xff, 0xff               # 0041c947  call 0x41b850
+    .byte 0x84, 0xc0                                 # 0041c94c  test al, al
+    .byte 0x0f, 0x84, 0x45, 0x01, 0x00, 0x00         # 0041c94e  je 0x41ca99
+    .byte 0x8d, 0x85, 0x7c, 0xff, 0xff, 0xff         # 0041c954  lea eax, [ebp - 0x84]
+    .byte 0xb9, 0xa8, 0x26, 0xb2, 0x02               # 0041c95a  mov ecx, 0x2b226a8
+    .byte 0x50                                       # 0041c95f  push eax
+    .byte 0x68, 0xec, 0x0c, 0x45, 0x00               # 0041c960  push 0x450cec
+    .byte 0xe8, 0x46, 0xee, 0xff, 0xff               # 0041c965  call 0x41b7b0
+    .byte 0xb9, 0x6c, 0x0f, 0x45, 0x00               # 0041c96a  mov ecx, 0x450f6c
+    .byte 0x8d, 0x85, 0x7c, 0xff, 0xff, 0xff         # 0041c96f  lea eax, [ebp - 0x84]
+    .byte 0x8a, 0x10                                 # 0041c975  mov dl, byte ptr [eax]
+    .byte 0x3a, 0x11                                 # 0041c977  cmp dl, byte ptr [ecx]
+    .byte 0x75, 0x1a                                 # 0041c979  jne 0x41c995
+    .byte 0x84, 0xd2                                 # 0041c97b  test dl, dl
+    .byte 0x74, 0x12                                 # 0041c97d  je 0x41c991
+    .byte 0x8a, 0x50, 0x01                           # 0041c97f  mov dl, byte ptr [eax + 1]
+    .byte 0x3a, 0x51, 0x01                           # 0041c982  cmp dl, byte ptr [ecx + 1]
+    .byte 0x75, 0x0e                                 # 0041c985  jne 0x41c995
+    .byte 0x83, 0xc0, 0x02                           # 0041c987  add eax, 2
+    .byte 0x83, 0xc1, 0x02                           # 0041c98a  add ecx, 2
+    .byte 0x84, 0xd2                                 # 0041c98d  test dl, dl
+    .byte 0x75, 0xe4                                 # 0041c98f  jne 0x41c975
+    .byte 0x33, 0xc0                                 # 0041c991  xor eax, eax
+    .byte 0xeb, 0x05                                 # 0041c993  jmp 0x41c99a
+    .byte 0x1b, 0xc0                                 # 0041c995  sbb eax, eax
+    .byte 0x83, 0xc8, 0x01                           # 0041c997  or eax, 1
+    .byte 0x85, 0xc0                                 # 0041c99a  test eax, eax
+    .byte 0x0f, 0x84, 0xef, 0x00, 0x00, 0x00         # 0041c99c  je 0x41ca91
+    .byte 0xb9, 0x74, 0x0f, 0x45, 0x00               # 0041c9a2  mov ecx, 0x450f74
+    .byte 0x8d, 0x85, 0x7c, 0xff, 0xff, 0xff         # 0041c9a7  lea eax, [ebp - 0x84]
+    .byte 0x0f, 0x1f, 0x00                           # 0041c9ad  nop dword ptr [eax]
+    .byte 0x8a, 0x10                                 # 0041c9b0  mov dl, byte ptr [eax]
+    .byte 0x3a, 0x11                                 # 0041c9b2  cmp dl, byte ptr [ecx]
+    .byte 0x75, 0x1a                                 # 0041c9b4  jne 0x41c9d0
+    .byte 0x84, 0xd2                                 # 0041c9b6  test dl, dl
+    .byte 0x74, 0x12                                 # 0041c9b8  je 0x41c9cc
+    .byte 0x8a, 0x50, 0x01                           # 0041c9ba  mov dl, byte ptr [eax + 1]
+    .byte 0x3a, 0x51, 0x01                           # 0041c9bd  cmp dl, byte ptr [ecx + 1]
+    .byte 0x75, 0x0e                                 # 0041c9c0  jne 0x41c9d0
+    .byte 0x83, 0xc0, 0x02                           # 0041c9c2  add eax, 2
+    .byte 0x83, 0xc1, 0x02                           # 0041c9c5  add ecx, 2
+    .byte 0x84, 0xd2                                 # 0041c9c8  test dl, dl
+    .byte 0x75, 0xe4                                 # 0041c9ca  jne 0x41c9b0
+    .byte 0x33, 0xc0                                 # 0041c9cc  xor eax, eax
+    .byte 0xeb, 0x05                                 # 0041c9ce  jmp 0x41c9d5
+    .byte 0x1b, 0xc0                                 # 0041c9d0  sbb eax, eax
+    .byte 0x83, 0xc8, 0x01                           # 0041c9d2  or eax, 1
+    .byte 0x85, 0xc0                                 # 0041c9d5  test eax, eax
+    .byte 0x0f, 0x84, 0xb4, 0x00, 0x00, 0x00         # 0041c9d7  je 0x41ca91
+    .byte 0xb9, 0xdc, 0x0c, 0x45, 0x00               # 0041c9dd  mov ecx, 0x450cdc
+    .byte 0x8d, 0x85, 0x7c, 0xff, 0xff, 0xff         # 0041c9e2  lea eax, [ebp - 0x84]
+    .byte 0x8a, 0x10                                 # 0041c9e8  mov dl, byte ptr [eax]
+    .byte 0x3a, 0x11                                 # 0041c9ea  cmp dl, byte ptr [ecx]
+    .byte 0x75, 0x1a                                 # 0041c9ec  jne 0x41ca08
+    .byte 0x84, 0xd2                                 # 0041c9ee  test dl, dl
+    .byte 0x74, 0x12                                 # 0041c9f0  je 0x41ca04
+    .byte 0x8a, 0x50, 0x01                           # 0041c9f2  mov dl, byte ptr [eax + 1]
+    .byte 0x3a, 0x51, 0x01                           # 0041c9f5  cmp dl, byte ptr [ecx + 1]
+    .byte 0x75, 0x0e                                 # 0041c9f8  jne 0x41ca08
+    .byte 0x83, 0xc0, 0x02                           # 0041c9fa  add eax, 2
+    .byte 0x83, 0xc1, 0x02                           # 0041c9fd  add ecx, 2
+    .byte 0x84, 0xd2                                 # 0041ca00  test dl, dl
+    .byte 0x75, 0xe4                                 # 0041ca02  jne 0x41c9e8
+    .byte 0x33, 0xc0                                 # 0041ca04  xor eax, eax
+    .byte 0xeb, 0x05                                 # 0041ca06  jmp 0x41ca0d
+    .byte 0x1b, 0xc0                                 # 0041ca08  sbb eax, eax
+    .byte 0x83, 0xc8, 0x01                           # 0041ca0a  or eax, 1
+    .byte 0x85, 0xc0                                 # 0041ca0d  test eax, eax
+    .byte 0x0f, 0x84, 0x84, 0x00, 0x00, 0x00         # 0041ca0f  je 0x41ca99
+    .byte 0xb9, 0x80, 0x0f, 0x45, 0x00               # 0041ca15  mov ecx, 0x450f80
+    .byte 0x8d, 0x85, 0x7c, 0xff, 0xff, 0xff         # 0041ca1a  lea eax, [ebp - 0x84]
+    .byte 0x8a, 0x10                                 # 0041ca20  mov dl, byte ptr [eax]
+    .byte 0x3a, 0x11                                 # 0041ca22  cmp dl, byte ptr [ecx]
+    .byte 0x75, 0x1a                                 # 0041ca24  jne 0x41ca40
+    .byte 0x84, 0xd2                                 # 0041ca26  test dl, dl
+    .byte 0x74, 0x12                                 # 0041ca28  je 0x41ca3c
+    .byte 0x8a, 0x50, 0x01                           # 0041ca2a  mov dl, byte ptr [eax + 1]
+    .byte 0x3a, 0x51, 0x01                           # 0041ca2d  cmp dl, byte ptr [ecx + 1]
+    .byte 0x75, 0x0e                                 # 0041ca30  jne 0x41ca40
+    .byte 0x83, 0xc0, 0x02                           # 0041ca32  add eax, 2
+    .byte 0x83, 0xc1, 0x02                           # 0041ca35  add ecx, 2
+    .byte 0x84, 0xd2                                 # 0041ca38  test dl, dl
+    .byte 0x75, 0xe4                                 # 0041ca3a  jne 0x41ca20
+    .byte 0x33, 0xc0                                 # 0041ca3c  xor eax, eax
+    .byte 0xeb, 0x05                                 # 0041ca3e  jmp 0x41ca45
+    .byte 0x1b, 0xc0                                 # 0041ca40  sbb eax, eax
+    .byte 0x83, 0xc8, 0x01                           # 0041ca42  or eax, 1
+    .byte 0x85, 0xc0                                 # 0041ca45  test eax, eax
+    .byte 0x75, 0x08                                 # 0041ca47  jne 0x41ca51
+    .byte 0x56                                       # 0041ca49  push esi
+    .byte 0x68, 0x4b, 0x9c, 0x00, 0x00               # 0041ca4a  push 0x9c4b
+    .byte 0xeb, 0x4e                                 # 0041ca4f  jmp 0x41ca9f
+    .byte 0xb9, 0x0c, 0x0d, 0x45, 0x00               # 0041ca51  mov ecx, 0x450d0c
+    .byte 0x8d, 0x85, 0x7c, 0xff, 0xff, 0xff         # 0041ca56  lea eax, [ebp - 0x84]
+    .byte 0x0f, 0x1f, 0x40, 0x00                     # 0041ca5c  nop dword ptr [eax]
+    .byte 0x8a, 0x10                                 # 0041ca60  mov dl, byte ptr [eax]
+    .byte 0x3a, 0x11                                 # 0041ca62  cmp dl, byte ptr [ecx]
+    .byte 0x75, 0x1a                                 # 0041ca64  jne 0x41ca80
+    .byte 0x84, 0xd2                                 # 0041ca66  test dl, dl
+    .byte 0x74, 0x12                                 # 0041ca68  je 0x41ca7c
+    .byte 0x8a, 0x50, 0x01                           # 0041ca6a  mov dl, byte ptr [eax + 1]
+    .byte 0x3a, 0x51, 0x01                           # 0041ca6d  cmp dl, byte ptr [ecx + 1]
+    .byte 0x75, 0x0e                                 # 0041ca70  jne 0x41ca80
+    .byte 0x83, 0xc0, 0x02                           # 0041ca72  add eax, 2
+    .byte 0x83, 0xc1, 0x02                           # 0041ca75  add ecx, 2
+    .byte 0x84, 0xd2                                 # 0041ca78  test dl, dl
+    .byte 0x75, 0xe4                                 # 0041ca7a  jne 0x41ca60
+    .byte 0x33, 0xc0                                 # 0041ca7c  xor eax, eax
+    .byte 0xeb, 0x05                                 # 0041ca7e  jmp 0x41ca85
+    .byte 0x1b, 0xc0                                 # 0041ca80  sbb eax, eax
+    .byte 0x83, 0xc8, 0x01                           # 0041ca82  or eax, 1
+    .byte 0x85, 0xc0                                 # 0041ca85  test eax, eax
+    .byte 0x75, 0x1e                                 # 0041ca87  jne 0x41caa7
+    .byte 0x56                                       # 0041ca89  push esi
+    .byte 0x68, 0x4a, 0x9c, 0x00, 0x00               # 0041ca8a  push 0x9c4a
+    .byte 0xeb, 0x0e                                 # 0041ca8f  jmp 0x41ca9f
+    .byte 0x56                                       # 0041ca91  push esi
+    .byte 0x68, 0x48, 0x9c, 0x00, 0x00               # 0041ca92  push 0x9c48
+    .byte 0xeb, 0x06                                 # 0041ca97  jmp 0x41ca9f
+    .byte 0x56                                       # 0041ca99  push esi
+    .byte 0x68, 0x49, 0x9c, 0x00, 0x00               # 0041ca9a  push 0x9c49
+    .byte 0xe8, 0xec, 0xef, 0xff, 0xff               # 0041ca9f  call 0x41ba90
+    .byte 0x83, 0xc4, 0x08                           # 0041caa4  add esp, 8
+    .byte 0x80, 0x3d, 0x91, 0x20, 0xb2, 0x02, 0x00   # 0041caa7  cmp byte ptr [0x2b22091], 0
+    .byte 0x74, 0x36                                 # 0041caae  je 0x41cae6
+    .byte 0x68, 0x45, 0x9c, 0x00, 0x00               # 0041cab0  push 0x9c45
+    .byte 0xe8, 0xf6, 0xf7, 0xff, 0xff               # 0041cab5  call 0x41c2b0
+    .byte 0x83, 0xc4, 0x04                           # 0041caba  add esp, 4
+    .byte 0x84, 0xc0                                 # 0041cabd  test al, al
+    .byte 0x74, 0x25                                 # 0041cabf  je 0x41cae6
+    .byte 0x80, 0x3d, 0x8f, 0x1c, 0xb2, 0x02, 0x00   # 0041cac1  cmp byte ptr [0x2b21c8f], 0
+    .byte 0x74, 0x1c                                 # 0041cac8  je 0x41cae6
+    .byte 0x6a, 0x00                                 # 0041caca  push 0
+    .byte 0xff, 0x15, 0x88, 0x21, 0x44, 0x00         # 0041cacc  call dword ptr [0x442188]
+    .byte 0x5f                                       # 0041cad2  pop edi
+    .byte 0x33, 0xc0                                 # 0041cad3  xor eax, eax
+    .byte 0x5e                                       # 0041cad5  pop esi
+    .byte 0x8b, 0x4d, 0xfc                           # 0041cad6  mov ecx, dword ptr [ebp - 4]
+    .byte 0x33, 0xcd                                 # 0041cad9  xor ecx, ebp
+    .byte 0xe8, 0xa4, 0x3d, 0x00, 0x00               # 0041cadb  call 0x420884
+    .byte 0x8b, 0xe5                                 # 0041cae0  mov esp, ebp
+    .byte 0x5d                                       # 0041cae2  pop ebp
+    .byte 0xc2, 0x10, 0x00                           # 0041cae3  ret 0x10
+    .byte 0x8b, 0x35, 0x9c, 0x21, 0x44, 0x00         # 0041cae6  mov esi, dword ptr [0x44219c]
+    .byte 0x8d, 0x85, 0x38, 0xff, 0xff, 0xff         # 0041caec  lea eax, [ebp - 0xc8]
+    .byte 0x6a, 0x00                                 # 0041caf2  push 0
+    .byte 0x6a, 0x00                                 # 0041caf4  push 0
+    .byte 0x6a, 0x00                                 # 0041caf6  push 0
+    .byte 0x50                                       # 0041caf8  push eax
+    .byte 0xff, 0xd6                                 # 0041caf9  call esi
+    .byte 0x85, 0xc0                                 # 0041cafb  test eax, eax
+    .byte 0x74, 0x37                                 # 0041cafd  je 0x41cb36
+    .byte 0x8b, 0x3d, 0x98, 0x21, 0x44, 0x00         # 0041caff  mov edi, dword ptr [0x442198]
+    .byte 0x53                                       # 0041cb05  push ebx
+    .byte 0x8b, 0x1d, 0x94, 0x21, 0x44, 0x00         # 0041cb06  mov ebx, dword ptr [0x442194]
+    .byte 0x0f, 0x1f, 0x40, 0x00                     # 0041cb0c  nop dword ptr [eax]
+    .byte 0x8d, 0x85, 0x38, 0xff, 0xff, 0xff         # 0041cb10  lea eax, [ebp - 0xc8]
+    .byte 0x50                                       # 0041cb16  push eax
+    .byte 0xff, 0xd7                                 # 0041cb17  call edi
+    .byte 0x8d, 0x85, 0x38, 0xff, 0xff, 0xff         # 0041cb19  lea eax, [ebp - 0xc8]
+    .byte 0x50                                       # 0041cb1f  push eax
+    .byte 0xff, 0xd3                                 # 0041cb20  call ebx
+    .byte 0x6a, 0x00                                 # 0041cb22  push 0
+    .byte 0x6a, 0x00                                 # 0041cb24  push 0
+    .byte 0x6a, 0x00                                 # 0041cb26  push 0
+    .byte 0x8d, 0x85, 0x38, 0xff, 0xff, 0xff         # 0041cb28  lea eax, [ebp - 0xc8]
+    .byte 0x50                                       # 0041cb2e  push eax
+    .byte 0xff, 0xd6                                 # 0041cb2f  call esi
+    .byte 0x85, 0xc0                                 # 0041cb31  test eax, eax
+    .byte 0x75, 0xdb                                 # 0041cb33  jne 0x41cb10
+    .byte 0x5b                                       # 0041cb35  pop ebx
+    .byte 0x8b, 0x4d, 0xfc                           # 0041cb36  mov ecx, dword ptr [ebp - 4]
+    .byte 0x8b, 0x85, 0x40, 0xff, 0xff, 0xff         # 0041cb39  mov eax, dword ptr [ebp - 0xc0]
+    .byte 0x33, 0xcd                                 # 0041cb3f  xor ecx, ebp
+    .byte 0x5f                                       # 0041cb41  pop edi
+    .byte 0x5e                                       # 0041cb42  pop esi
+    .byte 0xe8, 0x3c, 0x3d, 0x00, 0x00               # 0041cb43  call 0x420884
+    .byte 0x8b, 0xe5                                 # 0041cb48  mov esp, ebp
+    .byte 0x5d                                       # 0041cb4a  pop ebp
+    .byte 0xc2, 0x10, 0x00                           # 0041cb4b  ret 0x10
+    .byte 0xcc                                       # 0041cb4e  int3
+    .byte 0xcc                                       # 0041cb4f  int3
