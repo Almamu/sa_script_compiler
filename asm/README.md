@@ -17,7 +17,7 @@ tools/build-asm.sh
 
 The generator reads `ignored/OriginalData.part1/GTASA/data/sc.exe` and writes the local `asm/original/` tree. It takes split points from address comments in `src/` and from PE section boundaries. `ranges.tsv` lists the resulting address ranges and their source files. Some ranges include multiple routines or padding.
 
-Capstone annotates the x86 code. GNU assembler byte directives preserve the original instruction encodings. Data snippets preserve initialized bytes, and `.zero` reserves the original virtual tail. `relocations.tsv` records the original PE HIGHLOW fixups and their targets.
+Capstone decodes the x86 code. The generator emits Intel-syntax mnemonics when GNU `as` reproduces the original bytes without relocations. It tries GNU encoding hints for alternate encodings and falls back to `.byte` with a disassembly comment when the tested spellings differ. Data snippets preserve initialized bytes, and `.zero` reserves the original virtual tail. `relocations.tsv` records the original PE HIGHLOW fixups and their targets.
 
 `original.s` assembles each range into its own COFF input section. `ldscript.txt` includes the generated `asm/original/placements.ld`, which places each `_sc_va_*` symbol and its input section at the original address. The script also binds the original MSVC decorated names where they appear in the source comments. GNU ld rejects missing ranges, ranges that exceed their original slot, and decorated symbols that land at the wrong address.
 

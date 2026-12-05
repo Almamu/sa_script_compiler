@@ -1,4 +1,5 @@
 .code32
+.intel_syntax noprefix
 .ifndef SC_OMIT_00401000
 .include "text/00401000.s"
 .endif

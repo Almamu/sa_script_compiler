@@ -2,11 +2,15 @@
 """Generate address-indexed GNU assembly from the original PE32 image."""
 
 import argparse
+from bisect import bisect_left
 import csv
 import hashlib
+import os
 from pathlib import Path
 import re
 import struct
+import subprocess
+import tempfile
 
 from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 import pefile
@@ -16,6 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 ORIGINAL = ROOT / "ignored/OriginalData.part1/GTASA/data/sc.exe"
 ADDRESS = re.compile(r"^// 0x([0-9a-f]{6,8})(?:[ \t]+([^\n]*))?$", re.I | re.M)
 SLOT = ".sc._sc_va_"
+CODE_HEADER = (".code32", ".intel_syntax noprefix")
+DIRECT_TARGET = re.compile(r"(?:0x[0-9a-f]+|[0-9]+)")
 
 
 def source_addresses():
@@ -31,10 +37,118 @@ def byte_line(data):
     return "    .byte " + ", ".join(f"0x{byte:02x}" for byte in data)
 
 
-def code_lines(disassembler, data, start):
+def decode_code(disassembler, data, start):
     for address, size, mnemonic, operands in disassembler.disasm_lite(data, start):
         offset = address - start
-        yield f"{byte_line(data[offset:offset + size]):<52} # {address:08x}  {mnemonic} {operands}".rstrip()
+        encoding = data[offset:offset + size]
+        decoded = f"{mnemonic} {operands}".rstrip()
+        assembly = decoded
+        operation = mnemonic.split()[-1]
+        if (operation.startswith(("j", "loop")) or operation in ("call", "xbegin")) and DIRECT_TARGET.fullmatch(operands):
+            # Capstone prints an absolute destination. Express its displacement
+            # relative to this instruction's start so it works in any slot.
+            radix = 16 if operands.startswith("0x") else 10
+            displacement = (int(operands, radix) - address + 2**31) % 2**32 - 2**31
+            sign = "+" if displacement >= 0 else "-"
+            assembly = f"{mnemonic} . {sign} 0x{abs(displacement):x}"
+        yield address, encoding, decoded, assembly
+
+
+def probe_object(path):
+    """Read candidate boundaries, bytes and relocations from GAS's x86 COFF."""
+    data = path.read_bytes()
+    machine, count, _, symbols, symbol_count, optional_size = struct.unpack_from("<HHIIIH", data)
+    if machine != 0x14C or optional_size:
+        raise ValueError(f"Expected an x86 COFF object in {path}")
+
+    section = next(
+        index for index in range(count)
+        if data[20 + 40 * index:28 + 40 * index].rstrip(b"\0") == b".text"
+    )
+    size, raw, reloc, _, entries = struct.unpack_from("<IIIIH", data, 20 + 40 * section + 16)
+    offsets = {}
+    index = 0
+    while index < symbol_count:
+        name, value, owner, _, _, aux = struct.unpack_from("<8sIhHBB", data, symbols + 18 * index)
+        if owner == section + 1 and name.startswith(b"ck"):
+            offsets[int(name[2:])] = value
+        index += 1 + aux
+    fixups = sorted(offset for offset, _, _ in struct.iter_unpack("<IIH", data[reloc:reloc + 10 * entries]))
+    return data[raw:raw + size], offsets, fixups
+
+
+def exact_encodings(candidates):
+    """Return GNU as spellings that reproduce their bytes without relocations."""
+    active = sorted(candidates)
+    if not active:
+        return set()
+    with tempfile.TemporaryDirectory(prefix="sc-asm-") as directory:
+        source = Path(directory) / "probe.s"
+        obj = Path(directory) / "probe.o"
+        while active:
+            lines = [*CODE_HEADER, ".text"]
+            instructions_by_line = {}
+            for index, (assembly, _) in enumerate(active):
+                lines.append(f"ck{index:06d}:")
+                lines.append(f"    {assembly}")
+                instructions_by_line[len(lines)] = index
+            lines.append(f"ck{len(active):06d}:")
+            source.write_text("\n".join(lines) + "\n")
+            result = subprocess.run(
+                ["i686-w64-mingw32-as", "-o", str(obj), str(source)],
+                capture_output=True, text=True, env={**os.environ, "LC_ALL": "C"},
+            )
+            diagnostics = re.findall(r"^.*?:(\d+): (?:Error|Warning):", result.stderr, re.MULTILINE)
+            rejected = {
+                instructions_by_line[int(line)]
+                for line in diagnostics
+                if int(line) in instructions_by_line
+            }
+            if rejected:
+                active = [candidate for index, candidate in enumerate(active) if index not in rejected]
+                continue
+            if result.returncode:
+                raise RuntimeError(f"GNU as could not check the instruction encodings:\n{result.stderr}")
+            encoded, offsets, fixups = probe_object(obj)
+            exact = set()
+            for index, candidate in enumerate(active):
+                first, last = offsets[index], offsets[index + 1]
+                next_fixup = bisect_left(fixups, first)
+                if next_fixup < len(fixups) and fixups[next_fixup] < last:
+                    continue
+                if encoded[first:last] == candidate[1]:
+                    exact.add(candidate)
+            return exact
+    return set()
+
+
+def choose_spellings(candidates):
+    plain = exact_encodings(candidates)
+    alternatives = ("{load}", "{store}", "{disp8}", "{disp32}", "{nooptimize}")
+    pending = candidates - plain
+    alternate_encodings = exact_encodings({
+        (f"{prefix} {assembly}", encoding)
+        for assembly, encoding in pending
+        for prefix in alternatives
+    })
+    spellings = {candidate: candidate[0] for candidate in plain}
+    for assembly, encoding in pending:
+        for prefix in alternatives:
+            spelling = f"{prefix} {assembly}"
+            if (spelling, encoding) in alternate_encodings:
+                spellings[assembly, encoding] = spelling
+                break
+    return spellings
+
+
+def code_lines(instructions, spellings):
+    for address, encoding, decoded, assembly in instructions:
+        spelling = spellings.get((assembly, encoding))
+        if spelling is not None:
+            target = f"  {decoded}" if assembly != decoded else ""
+            yield f"    {spelling:<48} # {address:08x}{target}"
+        else:
+            yield f"{byte_line(encoding):<52} # {address:08x}  {decoded}"
 
 
 def data_lines(data, start, relocations):
@@ -67,7 +181,7 @@ def write_assembly(pe, output):
     disassembler = Cs(CS_ARCH_X86, CS_MODE_32)
     disassembler.skipdata = True
     manifest = ["start\tend\tsection\tsource\tsymbol\tannotation"]
-    master = [".code32"]
+    master = list(CODE_HEADER)
     placements = ["/* Generated by tools/gen-asm.py. */"]
     aliases = []
     sections = []
@@ -81,6 +195,25 @@ def write_assembly(pe, output):
         sections.append((name, start, end))
         placements.extend((f"    {name} 0x{start:08x} : SUBALIGN(1)", "    {", "        FILL(0)"))
         cuts = sorted({start, raw_end, end, *(address for address in names if start < address < end)})
+        if name == ".text":
+            decoded = {
+                first: list(decode_code(disassembler, raw[first - start:last - start], first))
+                for first, last in zip(cuts, cuts[1:])
+                if first < raw_end
+            }
+            spellings = choose_spellings({
+                (assembly, encoding)
+                for instructions in decoded.values()
+                for _, encoding, _, assembly in instructions
+                if not assembly.startswith(".")
+            })
+            total = sum(len(instructions) for instructions in decoded.values())
+            mnemonic_count = sum(
+                (assembly, encoding) in spellings
+                for instructions in decoded.values()
+                for _, encoding, _, assembly in instructions
+            )
+            print(f".text: {mnemonic_count:,} mnemonics and {total - mnemonic_count:,} byte directives")
         folder = output / name[1:]
         folder.mkdir(parents=True, exist_ok=True)
         for first, last in zip(cuts, cuts[1:]):
@@ -95,7 +228,7 @@ def write_assembly(pe, output):
             else:
                 data = raw[first - start:last - start]
                 if name == ".text":
-                    lines.extend(code_lines(disassembler, data, first))
+                    lines.extend(code_lines(decoded[first], spellings))
                 else:
                     lines.extend(data_lines(data, first, relocations))
             (output / relative).write_text("\n".join(lines) + "\n", encoding="utf-8")

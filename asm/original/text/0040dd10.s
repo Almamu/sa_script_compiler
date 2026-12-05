@@ -1,40 +1,40 @@
 # Original VA 0x0040dd10 through 0x0040ddb0 (exclusive) ?InitSubscriptsAndForeignGosubs@@YAHXZ
 .section .sc._sc_va_0040dd10,"xr"
-    .byte 0xb8, 0x94, 0x3e, 0x58, 0x01               # 0040dd10  mov eax, 0x1583e94
-    .byte 0xb9, 0x78, 0x00, 0x00, 0x00               # 0040dd15  mov ecx, 0x78
-    .byte 0x66, 0x0f, 0x1f, 0x44, 0x00, 0x00         # 0040dd1a  nop word ptr [eax + eax]
-    .byte 0xc6, 0x40, 0xec, 0x00                     # 0040dd20  mov byte ptr [eax - 0x14], 0
-    .byte 0x8d, 0x40, 0x24                           # 0040dd24  lea eax, [eax + 0x24]
-    .byte 0xc7, 0x40, 0xdc, 0x00, 0x00, 0x00, 0x00   # 0040dd27  mov dword ptr [eax - 0x24], 0
-    .byte 0xc7, 0x40, 0xe0, 0x00, 0x00, 0x00, 0x00   # 0040dd2e  mov dword ptr [eax - 0x20], 0
-    .byte 0xc7, 0x40, 0xe4, 0x00, 0x00, 0x00, 0x00   # 0040dd35  mov dword ptr [eax - 0x1c], 0
-    .byte 0xc7, 0x40, 0xe8, 0x00, 0x00, 0x00, 0x00   # 0040dd3c  mov dword ptr [eax - 0x18], 0
-    .byte 0x83, 0xe9, 0x01                           # 0040dd43  sub ecx, 1
-    .byte 0x75, 0xd8                                 # 0040dd46  jne 0x40dd20
-    .byte 0x33, 0xc0                                 # 0040dd48  xor eax, eax
-    .byte 0x66, 0xa3, 0x60, 0x4f, 0x58, 0x01         # 0040dd4a  mov word ptr [0x1584f60], ax
-    .byte 0xa3, 0x24, 0x51, 0x58, 0x01               # 0040dd50  mov dword ptr [0x1585124], eax
-    .byte 0xa3, 0x28, 0x51, 0x58, 0x01               # 0040dd55  mov dword ptr [0x1585128], eax
-    .byte 0x66, 0x0f, 0x1f, 0x44, 0x00, 0x00         # 0040dd5a  nop word ptr [eax + eax]
-    .byte 0x0f, 0xb7, 0xc8                           # 0040dd60  movzx ecx, ax
-    .byte 0x83, 0xf9, 0x14                           # 0040dd63  cmp ecx, 0x14
-    .byte 0x73, 0x42                                 # 0040dd66  jae 0x40ddaa
-    .byte 0x40                                       # 0040dd68  inc eax
-    .byte 0xc6, 0x81, 0x2c, 0x51, 0x58, 0x01, 0x00   # 0040dd69  mov byte ptr [ecx + 0x158512c], 0
-    .byte 0x66, 0x83, 0xf8, 0x14                     # 0040dd70  cmp ax, 0x14
-    .byte 0x72, 0xea                                 # 0040dd74  jb 0x40dd60
-    .byte 0xc7, 0x05, 0x40, 0x51, 0x58, 0x01, 0xff, 0xff, 0xff, 0xff # 0040dd76  mov dword ptr [0x1585140], 0xffffffff
-    .byte 0xb8, 0x7c, 0x4f, 0x58, 0x01               # 0040dd80  mov eax, 0x1584f7c
-    .byte 0xb9, 0x14, 0x00, 0x00, 0x00               # 0040dd85  mov ecx, 0x14
-    .byte 0x66, 0x0f, 0x1f, 0x44, 0x00, 0x00         # 0040dd8a  nop word ptr [eax + eax]
-    .byte 0x33, 0xd2                                 # 0040dd90  xor edx, edx
-    .byte 0xc6, 0x40, 0xec, 0x00                     # 0040dd92  mov byte ptr [eax - 0x14], 0
-    .byte 0x66, 0x89, 0x10                           # 0040dd96  mov word ptr [eax], dx
-    .byte 0x8d, 0x40, 0x16                           # 0040dd99  lea eax, [eax + 0x16]
-    .byte 0x83, 0xe9, 0x01                           # 0040dd9c  sub ecx, 1
-    .byte 0x75, 0xef                                 # 0040dd9f  jne 0x40dd90
-    .byte 0x33, 0xc0                                 # 0040dda1  xor eax, eax
-    .byte 0x66, 0xa3, 0x20, 0x51, 0x58, 0x01         # 0040dda3  mov word ptr [0x1585120], ax
-    .byte 0xc3                                       # 0040dda9  ret
-    .byte 0xe9, 0xfb, 0x29, 0x01, 0x00               # 0040ddaa  jmp 0x4207aa
-    .byte 0xcc                                       # 0040ddaf  int3
+    mov eax, 0x1583e94                               # 0040dd10
+    mov ecx, 0x78                                    # 0040dd15
+    {disp8} nop word ptr [eax + eax]                 # 0040dd1a
+    mov byte ptr [eax - 0x14], 0                     # 0040dd20
+    lea eax, [eax + 0x24]                            # 0040dd24
+    mov dword ptr [eax - 0x24], 0                    # 0040dd27
+    mov dword ptr [eax - 0x20], 0                    # 0040dd2e
+    mov dword ptr [eax - 0x1c], 0                    # 0040dd35
+    mov dword ptr [eax - 0x18], 0                    # 0040dd3c
+    sub ecx, 1                                       # 0040dd43
+    jne . - 0x26                                     # 0040dd46  jne 0x40dd20
+    {load} xor eax, eax                              # 0040dd48
+    mov word ptr [0x1584f60], ax                     # 0040dd4a
+    mov dword ptr [0x1585124], eax                   # 0040dd50
+    mov dword ptr [0x1585128], eax                   # 0040dd55
+    {disp8} nop word ptr [eax + eax]                 # 0040dd5a
+    movzx ecx, ax                                    # 0040dd60
+    cmp ecx, 0x14                                    # 0040dd63
+    jae . + 0x44                                     # 0040dd66  jae 0x40ddaa
+    inc eax                                          # 0040dd68
+    mov byte ptr [ecx + 0x158512c], 0                # 0040dd69
+    cmp ax, 0x14                                     # 0040dd70
+    jb . - 0x14                                      # 0040dd74  jb 0x40dd60
+    mov dword ptr [0x1585140], 0xffffffff            # 0040dd76
+    mov eax, 0x1584f7c                               # 0040dd80
+    mov ecx, 0x14                                    # 0040dd85
+    {disp8} nop word ptr [eax + eax]                 # 0040dd8a
+    {load} xor edx, edx                              # 0040dd90
+    mov byte ptr [eax - 0x14], 0                     # 0040dd92
+    mov word ptr [eax], dx                           # 0040dd96
+    lea eax, [eax + 0x16]                            # 0040dd99
+    sub ecx, 1                                       # 0040dd9c
+    jne . - 0xf                                      # 0040dd9f  jne 0x40dd90
+    {load} xor eax, eax                              # 0040dda1
+    mov word ptr [0x1585120], ax                     # 0040dda3
+    ret                                              # 0040dda9
+    jmp . + 0x12a00                                  # 0040ddaa  jmp 0x4207aa
+    int3                                             # 0040ddaf

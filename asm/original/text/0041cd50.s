@@ -1,30 +1,30 @@
 # Original VA 0x0041cd50 through 0x0041cdd0 (exclusive) ?InitStreamedScripts@@YAXXZ
 .section .sc._sc_va_0041cd50,"xr"
-    .byte 0xb8, 0xc4, 0x26, 0xb2, 0x02               # 0041cd50  mov eax, 0x2b226c4
-    .byte 0xb9, 0x52, 0x00, 0x00, 0x00               # 0041cd55  mov ecx, 0x52
-    .byte 0x66, 0x0f, 0x1f, 0x44, 0x00, 0x00         # 0041cd5a  nop word ptr [eax + eax]
-    .byte 0x8d, 0x40, 0x24                           # 0041cd60  lea eax, [eax + 0x24]
-    .byte 0x0f, 0x57, 0xc0                           # 0041cd63  xorps xmm0, xmm0
-    .byte 0x0f, 0x11, 0x40, 0xc8                     # 0041cd66  movups xmmword ptr [eax - 0x38], xmm0
-    .byte 0xc7, 0x40, 0xd8, 0x00, 0x00, 0x00, 0x00   # 0041cd6a  mov dword ptr [eax - 0x28], 0
-    .byte 0xc7, 0x40, 0xdc, 0x00, 0x00, 0x00, 0x00   # 0041cd71  mov dword ptr [eax - 0x24], 0
-    .byte 0xc7, 0x40, 0xe0, 0x00, 0x00, 0x00, 0x00   # 0041cd78  mov dword ptr [eax - 0x20], 0
-    .byte 0xc7, 0x40, 0xe4, 0x00, 0x00, 0x00, 0x00   # 0041cd7f  mov dword ptr [eax - 0x1c], 0
-    .byte 0xc7, 0x40, 0xe8, 0x00, 0x00, 0x00, 0x00   # 0041cd86  mov dword ptr [eax - 0x18], 0
-    .byte 0x83, 0xe9, 0x01                           # 0041cd8d  sub ecx, 1
-    .byte 0x75, 0xce                                 # 0041cd90  jne 0x41cd60
-    .byte 0x33, 0xc0                                 # 0041cd92  xor eax, eax
-    .byte 0x66, 0xa3, 0x38, 0x32, 0xb2, 0x02         # 0041cd94  mov word ptr [0x2b23238], ax
-    .byte 0xa3, 0x3c, 0x32, 0xb2, 0x02               # 0041cd9a  mov dword ptr [0x2b2323c], eax
-    .byte 0x90                                       # 0041cd9f  nop
-    .byte 0x0f, 0xb7, 0xc8                           # 0041cda0  movzx ecx, ax
-    .byte 0x83, 0xf9, 0x14                           # 0041cda3  cmp ecx, 0x14
-    .byte 0x73, 0x23                                 # 0041cda6  jae 0x41cdcb
-    .byte 0x40                                       # 0041cda8  inc eax
-    .byte 0xc6, 0x81, 0x40, 0x32, 0xb2, 0x02, 0x00   # 0041cda9  mov byte ptr [ecx + 0x2b23240], 0
-    .byte 0x66, 0x83, 0xf8, 0x14                     # 0041cdb0  cmp ax, 0x14
-    .byte 0x72, 0xea                                 # 0041cdb4  jb 0x41cda0
-    .byte 0xc7, 0x05, 0x54, 0x32, 0xb2, 0x02, 0x00, 0x00, 0x00, 0x00 # 0041cdb6  mov dword ptr [0x2b23254], 0
-    .byte 0xc7, 0x05, 0x58, 0x32, 0xb2, 0x02, 0xff, 0xff, 0xff, 0xff # 0041cdc0  mov dword ptr [0x2b23258], 0xffffffff
-    .byte 0xc3                                       # 0041cdca  ret
-    .byte 0xe9, 0xda, 0x39, 0x00, 0x00               # 0041cdcb  jmp 0x4207aa
+    mov eax, 0x2b226c4                               # 0041cd50
+    mov ecx, 0x52                                    # 0041cd55
+    {disp8} nop word ptr [eax + eax]                 # 0041cd5a
+    lea eax, [eax + 0x24]                            # 0041cd60
+    xorps xmm0, xmm0                                 # 0041cd63
+    movups xmmword ptr [eax - 0x38], xmm0            # 0041cd66
+    mov dword ptr [eax - 0x28], 0                    # 0041cd6a
+    mov dword ptr [eax - 0x24], 0                    # 0041cd71
+    mov dword ptr [eax - 0x20], 0                    # 0041cd78
+    mov dword ptr [eax - 0x1c], 0                    # 0041cd7f
+    mov dword ptr [eax - 0x18], 0                    # 0041cd86
+    sub ecx, 1                                       # 0041cd8d
+    jne . - 0x30                                     # 0041cd90  jne 0x41cd60
+    {load} xor eax, eax                              # 0041cd92
+    mov word ptr [0x2b23238], ax                     # 0041cd94
+    mov dword ptr [0x2b2323c], eax                   # 0041cd9a
+    nop                                              # 0041cd9f
+    movzx ecx, ax                                    # 0041cda0
+    cmp ecx, 0x14                                    # 0041cda3
+    jae . + 0x25                                     # 0041cda6  jae 0x41cdcb
+    inc eax                                          # 0041cda8
+    mov byte ptr [ecx + 0x2b23240], 0                # 0041cda9
+    cmp ax, 0x14                                     # 0041cdb0
+    jb . - 0x14                                      # 0041cdb4  jb 0x41cda0
+    mov dword ptr [0x2b23254], 0                     # 0041cdb6
+    mov dword ptr [0x2b23258], 0xffffffff            # 0041cdc0
+    ret                                              # 0041cdca
+    jmp . + 0x39df                                   # 0041cdcb  jmp 0x4207aa
