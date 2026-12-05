@@ -26,6 +26,27 @@ xmake build sc
 
 ## Usage
 
+### Linux build with MSVC under Wine
+
+With Nix and [devenv](https://devenv.sh/) available, run:
+
+```bash
+devenv shell
+tools/setup-msvc.sh
+tools/build-msvc.sh
+```
+
+The one-time setup downloads the x86 MSVC v141 toolset and Windows SDK
+10.0.26100.0 into `deps/`. Wine uses `deps/wine` as its prefix.
+The build uses Microsoft `cl.exe`, `rc.exe`, and `link.exe` and writes
+`build/msvc/sc_decomp.exe`. The shell also provides
+`i686-w64-mingw32-ld` for inspecting or linking Windows COFF objects.
+
+Run the executable with Wine from your script project's working directory.
+The patched compiler expects `TouchInterface_SA.h` and `HID_Base.h` there.
+
+### GTA:SA scripts
+
 To build the original GTA:SA main.scm with the decomp, clone this repo https://github.com/Sergeanur/UndefinifiedGrove and follow the scripts building instruction with the original R* compiler, after you can replace the original sc.exe with the decompiled one.
 
 ## Toolchain (recovered from sc.exe)

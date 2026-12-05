@@ -1,7 +1,10 @@
 /build/
+/deps/
+/.devenv/
 /.xmake/
 /.vs/
 /vsxmake*/
 *.pdb
 *.ilk
 .vscode/
+/ignored/
