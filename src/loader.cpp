@@ -1,6 +1,10 @@
 // loader.cpp: 0x40F270-0x41061E in sc.exe
 
 #include "common.h"
+#ifdef _WIN32
+#define OpenCompilerInput fopen
+#define ReadCompilerText fgets
+#endif
 #include "loader.h"
 #include "main.h"
 #include "parser.h"
@@ -196,7 +200,7 @@ int LoadIDE(const char* pszFile)
     char szLine[256];
     char szWord[128];
 
-    FILE* pFile = fopen(pszFile, "r");
+    FILE* pFile = OpenCompilerInput(pszFile, "r");
     if (pFile == nullptr)
     {
         sprintf(szMessage, "**** Couldn't open .ide file %s", pszFile);
@@ -239,7 +243,7 @@ int LoadEventChoices(const char* pszFile, bool bGroup)
     char szMessage[256];
     char szName[256];
 
-    FILE* pFile = fopen(pszFile, "r");
+    FILE* pFile = OpenCompilerInput(pszFile, "r");
     if (pFile == nullptr)
     {
         sprintf(szMessage, "**** Couldn't open file %s", pszFile);
@@ -250,7 +254,7 @@ int LoadEventChoices(const char* pszFile, bool bGroup)
     int i = 0;
     while (!bEndOfFile)
     {
-        if (fgets(szLine, ARRAY_SIZE(szLine) - 1, pFile) == nullptr)
+        if (ReadCompilerText(szLine, ARRAY_SIZE(szLine) - 1, pFile) == nullptr)
         {
             bEndOfFile = true;
         }
@@ -291,7 +295,7 @@ int LoadObjectIDE(const char* pszFile, uint16_t* pnNumObjects)
     char szLine[256];
 
     bool bInSection = false;
-    FILE* pFile = fopen(pszFile, "r");
+    FILE* pFile = OpenCompilerInput(pszFile, "r");
     if (pFile == nullptr)
     {
         sprintf(szMessage, "**** Couldn't open .ide file %s", pszFile);
@@ -338,7 +342,7 @@ int LoadDataFile(const char* pszFile)
     char szError[256];
 
     nNumObjects = 0;
-    FILE* pFile = fopen(pszFile, "r");
+    FILE* pFile = OpenCompilerInput(pszFile, "r");
     if (pFile == nullptr)
     {
         sprintf(szMessage, "**** Couldn't open .dat file %s", pszFile);
@@ -450,7 +454,7 @@ int LoadSoundNames(const char* pszFile)
     char szMessage[256];
     char szName[256];
 
-    FILE* pFile = fopen(pszFile, "r");
+    FILE* pFile = OpenCompilerInput(pszFile, "r");
     if (pFile == nullptr)
     {
         sprintf(szMessage, "**** Couldn't open file %s", pszFile);
@@ -463,7 +467,7 @@ int LoadSoundNames(const char* pszFile)
     {
         do
         {
-            if (fgets(szLine, ARRAY_SIZE(szLine) - 1, pFile) == nullptr)
+            if (ReadCompilerText(szLine, ARRAY_SIZE(szLine) - 1, pFile) == nullptr)
             {
                 bEndOfFile = true;
                 break;
@@ -495,7 +499,7 @@ int LoadTaskChoices(const char* pszFile, bool bGroup)
     char szMessage[256];
     char szName[256];
 
-    FILE* pFile = fopen(pszFile, "r");
+    FILE* pFile = OpenCompilerInput(pszFile, "r");
     if (pFile == nullptr)
     {
         sprintf(szMessage, "**** Couldn't open file %s", pszFile);
@@ -506,7 +510,7 @@ int LoadTaskChoices(const char* pszFile, bool bGroup)
     int i = 0;
     while (!bEndOfFile)
     {
-        if (fgets(szLine, ARRAY_SIZE(szLine) - 1, pFile) == nullptr)
+        if (ReadCompilerText(szLine, ARRAY_SIZE(szLine) - 1, pFile) == nullptr)
         {
             bEndOfFile = true;
         }
@@ -549,7 +553,7 @@ int LoadValidTasksForEvents(const char* pszFile, bool bGroup)
     char szLine[1024];
     char szMessage[256];
 
-    FILE* pFile = fopen(pszFile, "r");
+    FILE* pFile = OpenCompilerInput(pszFile, "r");
     if (pFile == nullptr)
     {
         sprintf(szMessage, "**** Couldn't open file %s", pszFile);

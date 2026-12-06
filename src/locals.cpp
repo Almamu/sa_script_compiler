@@ -230,9 +230,14 @@ void LocalVariables::AddLocalVar(uint16_t nScope, int16_t* pnNewVar)
         uint32_t nNumVars = g_aLocalVarScopes[nScope].nNumVars;
         if (nNumVars >= NUM_LOCAL_VARS)
         {
+#ifdef _WIN32
             _wassert(L"**** ERROR TOO MANY LOCAL VARIABLES",
                 L"h:\\projects\\3master\\projects\\gameface\\plugins\\gtabase\\tools\\sa_script_compiler\\locals.cpp",
                 246);  // __LINE__ in the original source
+#else
+            PrintMessage("**** ERROR TOO MANY LOCAL VARIABLES");
+            abort();
+#endif
             exit(1);
         }
         *pnNewVar = nNumVars;

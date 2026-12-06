@@ -1,12 +1,16 @@
 #pragma once
 
 // Shared includes for every source file. sc.exe uses the ANSI (-A) Win32 API and the static CRT.
+#ifdef _WIN32
 #include <windows.h>
 #include <commdlg.h>
+#include <direct.h>
+#else
+#include "linux/platform.h"
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <direct.h>
 #include <stdint.h>
 #include <assert.h>
 

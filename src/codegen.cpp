@@ -3950,9 +3950,15 @@ void WriteKeywordListFromPairs(const char* pszPrefix, const char** apPairs, cons
 // 0x00408300 ?WriteCompiledScript@@YAHXZ
 int WriteCompiledScript()
 {
+#ifdef _WIN32
     char szMessage[128];
+#else
+    char szMessage[sizeof(Config_InputFileName) + 96];
+#endif
     char szPath[1025];
+#ifdef _WIN32
     WIN32_FIND_DATAA findData;
+#endif
     FILE* pFile;
     uint32_t nEndOffset;
     uint32_t i;
@@ -3969,6 +3975,15 @@ int WriteCompiledScript()
         return -1;
     }
     g_pScriptCompileInfoFile = fopen("ScriptCompileInfo.txt", "wb");
+#ifndef _WIN32
+    if (!g_pScriptCompileInfoFile)
+    {
+        perror("ScriptCompileInfo.txt");
+        fclose(pFile);
+        Config_InputFileName[nLen] = '\0';
+        return -1;
+    }
+#endif
     CalculateSubscriptSizes();
     WriteMissionScriptHeader();
     WriteStreamedScriptHeader();
@@ -3985,6 +4000,7 @@ int WriteCompiledScript()
     fclose(pFile);
     Config_InputFileName[nLen] = '\0';
 
+#ifdef _WIN32
     strcpy(szPath, Config_TargetPath);
     strcat(szPath, "\\streamed\\*.scm");
     HANDLE hFind = FindFirstFileA(szPath, &findData);
@@ -3999,9 +4015,17 @@ int WriteCompiledScript()
         } while (FindNextFileA(hFind, &findData) != 0);
         FindClose(hFind);
     }
+#else
+    if (g_nNumStreamedScripts > 0 && !PrepareStreamedOutput(Config_TargetPath))
+    {
+        PrintMessage("**** Couldn't prepare the streamed script directory");
+        return -1;
+    }
+#endif
 
     for (uint16_t nScript = 0; nScript < g_nNumStreamedScripts; nScript++)
     {
+#ifdef _WIN32
         strcpy(szPath, Config_TargetPath);
         strcat(szPath, "\\streamed\\");
         CreateDirectoryA(szPath, nullptr);
@@ -4015,6 +4039,14 @@ int WriteCompiledScript()
                 szPath[j] += 'a' - 'A';
             }
         }
+#else
+        snprintf(szPath, sizeof(szPath), "%s/streamed/%sm", Config_TargetPath, g_aStreamedScripts[nScript].szName);
+        for (char* name = strrchr(szPath, '/') + 1; *name; ++name)
+        {
+            if (*name >= 'A' && *name <= 'Z')
+                *name += 'a' - 'A';
+        }
+#endif
         pFile = fopen(szPath, "wb");
         if (pFile == nullptr)
         {
@@ -4039,6 +4071,7 @@ int WriteCompiledScript()
 
     if (g_nNumStreamedScripts > 0)
     {
+#ifdef _WIN32
         strcpy(szPath, Config_TargetPath);
         strcat(szPath, "\\streamed\\");
         strcat(szPath, "aaa.scm");
@@ -4050,6 +4083,9 @@ int WriteCompiledScript()
                 szPath[j] += 'a' - 'A';
             }
         }
+#else
+        snprintf(szPath, sizeof(szPath), "%s/streamed/aaa.scm", Config_TargetPath);
+#endif
         pFile = fopen(szPath, "wb");
         if (pFile == nullptr)
         {

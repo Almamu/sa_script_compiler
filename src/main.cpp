@@ -5,7 +5,9 @@
 #include "common.h"
 #include "main.h"
 #include "resource.h"
+#ifdef _WIN32
 #include "registry.h"
+#endif
 
 #include "codegen.h"
 #include "compiledlines.h"
@@ -23,10 +25,12 @@
 #define MAIN_WINDOW_WIDTH 600
 #define MAIN_WINDOW_HEIGHT 365
 
+#ifdef _WIN32
 // 0x02B225A0
 HINSTANCE g_hInstance;
 // 0x02B2259C
 HWND g_hOutputListBox;
+#endif
 // 0x02B21C88
 bool g_bMainWindowCreated;
 // 0x02B225A8
@@ -58,6 +62,7 @@ DWORD g_nCompileId;
 // 0x02B225A4
 FILE* g_pPreprocessedFile;
 
+#ifdef _WIN32
 // 0x0041BA70
 void PrintMessage(const char* pszMessage)
 { SendMessageA(g_hOutputListBox, LB_ADDSTRING, 0, (LPARAM)pszMessage); }
@@ -130,6 +135,8 @@ void SetTargetMode(UINT nMenuId, HWND hWnd)
     BuildConstantMaps();
 }
 
+#endif
+
 // 0x0041BC30
 // Looks a name up in a table of { name, id } that ends with an empty name.
 int GetIdFromNamedIdArray(const char* pszName, const tNamedId* aNamedIds)
@@ -146,6 +153,7 @@ int GetIdFromNamedIdArray(const char* pszName, const tNamedId* aNamedIds)
     return -1;
 }
 
+#ifdef _WIN32
 // 0x0041BD00
 // -f <file>               compile <file> on startup (path and file are also stored in the registry)
 // -close                  with -f: quit once compiled
@@ -320,14 +328,19 @@ void __stdcall HandleMenuCommand(HWND hWnd, int nCommandId, HWND hCtrl, int nNot
     }
 }
 
+#endif
+
 // 0x0041C2B0
 // Reads the main script and every file it pulls in (foreign gosubs, subscripts, missions, streamed scripts), then
 // compiles. nCommandId (the menu command that started the run) is not used.
 bool CompileScriptFile(int nCommandId)
 {
     bool bSuccess = false;
+#ifdef _WIN32
     char szMessage[100];
-
+#else
+    char szMessage[FILE_PATH_SIZE + 32];
+#endif
     sprintf(szMessage, "Interpreting file %s", Config_InputFileName);
     PrintMessage(szMessage);
 
@@ -355,6 +368,14 @@ bool CompileScriptFile(int nCommandId)
 
     g_nCompilerStage = STAGE_MAIN_SCRIPT;
     g_pPreprocessedFile = fopen("fakeMainOutputFile.txt", "wb");
+#ifndef _WIN32
+    if (!g_pPreprocessedFile)
+    {
+        PrintMessage("ERROR Opening fakeMainOutputFile.txt");
+        FreeCompiledLines();
+        return false;
+    }
+#endif
     if (ReadScriptFile(FILE_INDEX_MAIN) >= 0)
     {
         g_nCompilerStage = STAGE_FOREIGN_GOSUBS;
@@ -372,6 +393,7 @@ bool CompileScriptFile(int nCommandId)
                         PrintMessage("Compiling . . .");
                         g_nCompilerStage = STAGE_COMPILING;
 
+#ifdef _WIN32
                         if (g_Registry.DoesValueExist("compileid"))
                         {
                             g_Registry.ReadDWORD("compileid", &g_nCompileId);
@@ -388,6 +410,7 @@ bool CompileScriptFile(int nCommandId)
                             g_Registry.WriteDWORD("compileid", 1);
                         }
 
+#endif
                         if (CompileAllLines() >= 0)
                         {
                             PrintMessage("Compiled successfully");
@@ -412,6 +435,7 @@ bool CompileScriptFile(int nCommandId)
     return bSuccess;
 }
 
+#ifdef _WIN32
 // 0x0041C4E0
 LRESULT CALLBACK WndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 {
@@ -595,3 +619,4 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     }
     return msg.wParam;
 }
+#endif

@@ -1,6 +1,9 @@
 // parser.cpp: 0x415690-0x41B709 in sc.exe
 
 #include "common.h"
+#ifndef _WIN32
+#include <algorithm>
+#endif
 #include "parser.h"
 #include "expressions.h"
 #include "variableusage.h"
@@ -12,6 +15,10 @@
 #include "namemaps.h"
 #include "errors.h"
 #include "loader.h"
+
+#ifndef _WIN32
+static bool g_bInputLineTooLong;
+#endif
 
 // 0x017E66C8
 char* g_apszWidgetIds[MAX_WIDGET_IDS];
@@ -1053,6 +1060,22 @@ int ReadLine(FILE* pFile, char* pBuf, uint16_t nMaxLen)
         {
             break;
         }
+#ifndef _WIN32
+        if (c == '\r')
+        {
+            const int next = getc(pFile);
+            if (next == '\n')
+                break;
+            if (next != EOF)
+                ungetc(next, pFile);
+        }
+        if (i + 1 >= nMaxLen)
+        {
+            g_bInputLineTooLong = true;
+            PrintMessage("**** LINE IS TOO LONG");
+            return -1;
+        }
+#endif
         pBuf[i++] = static_cast<char>(c);
     }
     pBuf[i] = '\0';
@@ -1123,7 +1146,11 @@ int16_t ReadScriptFile(int16_t nFileIndex)
     char szBuffer[1024];
     char szLine[1024];
     char szCurrentDirectory[256];
+#ifdef _WIN32
     char szMessage[256];
+#else
+    char szMessage[FILE_PATH_SIZE + 96];
+#endif
     uint16_t nNumLines = 0;
     bool bForeignGosub = false;
     bool bMission = false;
@@ -1198,7 +1225,12 @@ int16_t ReadScriptFile(int16_t nFileIndex)
     }
     if (nFileIndex == FILE_INDEX_MAIN)
     {
+#ifdef _WIN32
         GetCurrentDirectoryA(ARRAY_SIZE(szCurrentDirectory), szCurrentDirectory);
+#else
+        if (!getcwd(szCurrentDirectory, sizeof(szCurrentDirectory)))
+            szCurrentDirectory[0] = '\0';
+#endif
         memset(szMessage, 0, sizeof(szMessage));
         GetDirectoryFromPath(Config_InputFileName, szMessage);
         if (strcmp(szCurrentDirectory, szMessage) != 0)
@@ -1208,6 +1240,9 @@ int16_t ReadScriptFile(int16_t nFileIndex)
         }
         g_nNumLines = 0;
     }
+#ifndef _WIN32
+    g_bInputLineTooLong = false;
+#endif
     for (g_nCommentDepth = 0; ReadLine(pFile, szLine, ARRAY_SIZE(szLine)) != -1; nNumLines++)
     {
         fwrite(szLine, strlen(szLine), 1, g_pPreprocessedFile);
@@ -1249,6 +1284,14 @@ int16_t ReadScriptFile(int16_t nFileIndex)
         }
         g_nNumLines++;
     }
+#ifndef _WIN32
+    if (g_bInputLineTooLong || ferror(pFile))
+    {
+        fprintf(stderr, "Cannot read script %s\n", Config_InputFileName);
+        fclose(pFile);
+        return -1;
+    }
+#endif
     if (g_nCommentDepth > 0)
     {
         ReportCompilationError("**** STILL IN /*  */ COMMENT AT END OF FILE (BAD)", g_nNumLines - 1);
@@ -1325,6 +1368,11 @@ void ReadHIDMapping(const char* pszFile)
             if (pszStart != nullptr)
             {
                 char* pszEnd = strstr(pszStart, ",");
+#ifndef _WIN32
+                if (g_nNumHIDMappings >= MAX_HID_MAPPINGS - 1 ||
+                    (pszEnd && pszEnd - pszStart >= static_cast<int>(sizeof(szName))))
+                    break;
+#endif
                 if (pszEnd == nullptr)
                 {
                     g_apszHIDMappings[g_nNumHIDMappings] = _strdup("");
@@ -1369,6 +1417,11 @@ void ReadWidgetIDs(const char* pszFile)
             if (pszStart != nullptr)
             {
                 char* pszEnd = strstr(pszStart, ",");
+#ifndef _WIN32
+                if (g_nNumWidgetIds >= MAX_WIDGET_IDS - 1 ||
+                    (pszEnd && pszEnd - pszStart >= static_cast<int>(sizeof(szName))))
+                    break;
+#endif
                 if (pszEnd == nullptr)
                 {
                     g_apszWidgetIds[g_nNumWidgetIds] = _strdup("");
@@ -1392,7 +1445,11 @@ void ReadWidgetIDs(const char* pszFile)
 // 0x00418350 ?RegisterLabel@@YAFPADH@Z
 int16_t RegisterLabel(char* pszLabel, int loc)
 {
+#ifdef _WIN32
     pszLabel[min(MAX_LABEL_LENGTH, strlen(pszLabel) - 1)] = '\0';
+#else
+    pszLabel[std::min<size_t>(MAX_LABEL_LENGTH, strlen(pszLabel) - 1)] = '\0';
+#endif
     if (AddToMap(&g_mapLabels, pszLabel, loc, true))
     {
         return 1;
@@ -3292,6 +3349,7 @@ int HandleStringConstantArgument(
     return 0;
 }
 
+#ifdef _WIN32
 // 0x0041ADC0 ?FindFileRecursively@@YADPBD0PAD@Z
 bool FindFileRecursively(const char* pszDirectory, const char* pszFileName, char* pszFoundPath)
 {
@@ -3329,6 +3387,8 @@ bool FindFileRecursively(const char* pszDirectory, const char* pszFileName, char
     FindClose(hFind);
     return false;
 }
+
+#endif
 
 // 0x0041AF80 ?ParseArguments@@YAHHGFPADD@Z
 int16_t ParseArguments(int loc, uint16_t nCmd, int16_t nCommand, const char* pszArgs, bool bReportErrors)
@@ -3470,6 +3530,13 @@ int16_t ParseArguments(int loc, uint16_t nCmd, int16_t nCommand, const char* psz
 void BuildCommandList(const char* pszFile)
 {
     FILE* pFile = fopen(pszFile, "w");
+#ifndef _WIN32
+    if (!pFile)
+    {
+        perror(pszFile);
+        return;
+    }
+#endif
     fprintf(pFile, "#ifndef _COMMANDLIST_H_\n");
     fprintf(pFile, "#define _COMMANDLIST_H_\n\n");
     fprintf(pFile, "struct commandList {\n");

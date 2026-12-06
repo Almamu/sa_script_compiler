@@ -1353,7 +1353,12 @@ int DeclareVariables()
 // 0x00404720 ?HandleStringArgument@@YAHHGG@Z
 int HandleStringArgument(int loc, uint16_t nCmd, uint16_t nArg)
 {
+#ifdef _WIN32
     char szString[STRING_ARG_BUFFER_SIZE];
+#else
+    // The bytecode stores a full fixed-width field even for short strings.
+    char szString[STRING_ARG_BUFFER_SIZE] = {};
+#endif
 
     if (GetArgTypeAtLOC(loc, nCmd, nArg, true) != CARG_NAME && GetArgTypeAtLOC(loc, nCmd, nArg, true) != CARG_INT)
     {
@@ -1707,7 +1712,11 @@ int HandleArrayArgument(int loc, uint16_t nCmd, int16_t nArg, int8_t nVarKind, i
 int HandleTextStringArgument(int loc, uint16_t nCmd, int16_t nArg)
 {
     char szName[NAME_SIZE];
+#ifdef _WIN32
     char szText[NAME_SIZE];
+#else
+    char szText[NAME_SIZE] = {};
+#endif
     char szVarName[NAME_SIZE];
     int16_t nIndexGlobalVar = -1;
     int16_t nIndexLocalVar = -1;

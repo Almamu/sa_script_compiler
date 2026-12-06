@@ -26,6 +26,27 @@ xmake build sc
 
 ## Usage
 
+### Native Linux CLI
+
+Build with a C++17 compiler and run from your script project's data directory,
+or pass its path explicitly.
+
+```bash
+tools/build-linux.sh
+build/linux/sc --data-dir path/to/GTASA/data -san_andreas_pc -f path/to/mainV1.sc
+```
+
+The CLI uses the shared compiler and writes the `.scm`, compiler reports, and
+any streamed scripts next to the input script. PC is the default target.
+Use `-san_andreas`, `-san_andreas_xbox`, or `-san_andreas_xbox360` for the
+other targets, with the corresponding audio event list in the data directory.
+The compile ID defaults to 1. Set it with `--compile-id N`.
+
+Scripts using widget or HID constants need `TouchInterface_SA.h` and
+`HID_Base.h`. Put them in the data directory or pass `--headers-dir DIR`.
+The [UndefinifiedGrove patch directory](https://github.com/Sergeanur/UndefinifiedGrove/tree/HEAD/patch)
+contains these headers. Run `build/linux/sc --help` for the CLI options.
+
 ### Linux build with MSVC under Wine
 
 With Nix and [devenv](https://devenv.sh/) available, run:

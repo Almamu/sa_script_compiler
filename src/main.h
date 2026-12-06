@@ -31,8 +31,10 @@ enum eTargetMode : int8_t
 
 // ----------------------------------------------------------------------------------------------- window
 
+#ifdef _WIN32
 extern HINSTANCE g_hInstance;                   // 0x02B225A0 (never assigned: WinMain uses its parameter)
 extern HWND g_hOutputListBox;                   // 0x02B2259C list box filling the main window, see PrintMessage
+#endif
 extern bool g_bMainWindowCreated;               // 0x02B21C88
 extern char
     g_szStartupDirectory[DIRECTORY_PATH_SIZE];  // 0x02B225A8 working directory at startup (data files are there)
@@ -60,12 +62,14 @@ extern FILE* g_pPreprocessedFile;  // 0x02B225A4 fakeMainOutputFile.txt
 // ----------------------------------------------------------------------------------------------- main.cpp
 
 void PrintMessage(const char* pszMessage);                                                 // 0x0041BA70
+#ifdef _WIN32
 void SetTargetMode(UINT nMenuId, HWND hWnd);                                               // 0x0041BA90
-int GetIdFromNamedIdArray(const char* pszName, const tNamedId* aNamedIds);                 // 0x0041BC30
 void ParseCommandLine(const char* pszCmdLine);                                             // 0x0041BD00
 void __stdcall HandleMenuCommand(HWND hWnd, int nCommandId, HWND hCtrl, int nNotifyCode);  // 0x0041C040
-bool CompileScriptFile(int nCommandId);                                                    // 0x0041C2B0
 LRESULT CALLBACK WndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam);              // 0x0041C4E0
 void DisplaySelectedFileName(const char* pszFileName);                                     // 0x0041C620
+#endif
+int GetIdFromNamedIdArray(const char* pszName, const tNamedId* aNamedIds);                 // 0x0041BC30
+bool CompileScriptFile(int nCommandId);                                                    // 0x0041C2B0
 char* GetFileNameFromPath(char* pszPath);                                                  // 0x0041C6A0
 void GetDirectoryFromPath(const char* pszPath, char* pszDirectoryOut);                     // 0x0041C6C0
