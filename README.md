@@ -26,6 +26,21 @@ xmake build sc
 
 ## Usage
 
+### Native Linux desktop UI
+
+Build the compiler and launch the Tk desktop app.
+
+```bash
+tools/build-linux.sh
+tools/sc-linux-ui.tcl
+```
+
+Choose a script, game data directory, and target, then select **Compile script**.
+The window streams compiler output and remembers your selections between runs.
+If the widget and HID headers sit outside the game data directory, choose their
+directory as well. The devenv shell supplies `wish`; outside devenv, use Tk 8.6
+or later.
+
 ### Native Linux CLI
 
 Build with a C++17 compiler and run from your script project's data directory,

@@ -66,6 +66,7 @@ void LoadCompilerData(const Target& target, const fs::path& headers)
 
 int main(int argc, char** argv)
 {
+    setvbuf(stdout, nullptr, _IOLBF, 0);
     const Target* target = &targets[0];
     const char* input = nullptr;
     const char* dataDirectory = ".";
