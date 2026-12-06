@@ -1428,6 +1428,18 @@ int HandleStringArgument(int loc, uint16_t nCmd, uint16_t nArg)
         }
     }
 
+#ifndef _WIN32
+    if (Config_bUppercaseStrings)
+    {
+        for (uint16_t i = 0; i < nLen; i++)
+        {
+            if (szString[i] >= 'a' && szString[i] <= 'z')
+            {
+                szString[i] -= 'a' - 'A';
+            }
+        }
+    }
+#endif
     for (uint16_t i = 0; i < CODE_SIZE_STRING / CODE_SIZE_INT32; i++)
     {
         WriteInt32((reinterpret_cast<uint32_t*>(szString))[i]);

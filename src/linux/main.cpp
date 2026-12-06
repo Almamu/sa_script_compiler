@@ -11,6 +11,8 @@
 
 namespace fs = std::filesystem;
 
+bool Config_bUppercaseStrings;
+
 namespace
 {
 struct Target
@@ -29,7 +31,8 @@ constexpr Target targets[] = {
 
 void Usage(FILE* stream)
 {
-    fputs("Usage: sc -f FILE.sc [--data-dir DIR] [--headers-dir DIR] [--compile-id N] [-missionout]\n"
+    fputs("Usage: sc -f FILE.sc [--data-dir DIR] [--headers-dir DIR] [--compile-id N] [--uppercase-strings]\n"
+          "          [-missionout]\n"
           "          [-san_andreas_pc | -san_andreas | -san_andreas_xbox | -san_andreas_xbox360]\n"
           "       sc -cmdlist [--data-dir DIR]\n", stream);
 }
@@ -104,6 +107,8 @@ int main(int argc, char** argv)
                 }
             }
         }
+        else if (arg == "--uppercase-strings")
+            Config_bUppercaseStrings = true;
         else if (arg == "-missionout")
             Config_bWriteMissionOutput = true;
         else if (arg == "-cmdlist")

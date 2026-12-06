@@ -52,6 +52,11 @@ extern bool Config_bCompilingOrigScript;             // 0x02B21C8B -f with a fil
 extern bool Config_bTargetModeFromCmdLine;           // 0x02B21C8E -san_andreas_pc / -san_andreas_xbox360 given
 extern bool Config_bCloseWhenDone;                   // 0x02B21C8F -close: quit after compiling (with -f)
 extern bool Config_bCompileOnStartup;                // 0x02B22091 -f <file>: compile it straight away
+#ifndef _WIN32
+// Not in sc.exe: --uppercase-strings (Linux CLI). The PC 1.0 compiler of 2004 wrote string arguments
+// (SAVE_STRING_TO_DEBUG_FILE's) in upper case; sc.exe keeps their case
+extern bool Config_bUppercaseStrings;
+#endif
 
 // ----------------------------------------------------------------------------------------------- compiler run
 
