@@ -41,6 +41,29 @@ int16_t GetGlobalArrayElementOffset(int nGlobalVar)
     return -1;
 }
 
+#ifndef _WIN32
+#include <cstddef>
+
+// Not in sc.exe. sc.exe's strcpy lets a name of 50 characters or more (a whole line, from ParseArguments) run on
+// into szType, which the type's strcpy then ends. This writes the same bytes without tripping _FORTIFY_SOURCE's
+// check of szName, which distributions build with (Ubuntu, NixOS); only a name past szType too is cut short there.
+static void CopyConstantName(tConstantUsage* pUsage, const char* pszName)
+{
+    constexpr size_t nRoom = offsetof(tConstantUsage, nValue) - offsetof(tConstantUsage, szName);
+    char* pDest = reinterpret_cast<char*>(pUsage) + offsetof(tConstantUsage, szName);
+    size_t nSize = strlen(pszName) + 1;
+    if (nSize > nRoom)
+    {
+        nSize = nRoom - 1;
+        pDest[nSize] = '\0';
+    }
+    memcpy(pDest, pszName, nSize);
+}
+#define strcpy_name(pUsage, pszName) CopyConstantName(pUsage, pszName)
+#else
+#define strcpy_name(pUsage, pszName) strcpy((pUsage)->szName, pszName)
+#endif
+
 // 0x0041EED0 ?RecordConstantUsage@@YAXPAD0F@Z
 void RecordConstantUsage(const char* pszName, const char* pszType, int16_t nValue)
 {
@@ -59,7 +82,7 @@ void RecordConstantUsage(const char* pszName, const char* pszType, int16_t nValu
             fprintf(stdout, "BitUsageCount %d", g_nNumConstantUsage);
         }
 
-        strcpy(g_aConstantUsage[g_nNumConstantUsage].szName, pszName);
+        strcpy_name(&g_aConstantUsage[g_nNumConstantUsage], pszName);
         strcpy(g_aConstantUsage[g_nNumConstantUsage].szType, pszType);
         g_aConstantUsage[g_nNumConstantUsage++].nValue = nValue;
     }
@@ -74,7 +97,7 @@ void RecordConstantUsage(const char* pszName, const char* pszType, int16_t nValu
             }
         }
 
-        strcpy(g_aLinesUsingConstants[g_nNumLinesUsingConstants].szName, pszName);
+        strcpy_name(&g_aLinesUsingConstants[g_nNumLinesUsingConstants], pszName);
         strcpy(g_aLinesUsingConstants[g_nNumLinesUsingConstants].szType, pszType);
         g_aLinesUsingConstants[g_nNumLinesUsingConstants].nValue = nValue;
         g_nNumLinesUsingConstants++;

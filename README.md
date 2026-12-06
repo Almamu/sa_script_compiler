@@ -62,6 +62,29 @@ Scripts using widget or HID constants need `TouchInterface_SA.h` and
 The [UndefinifiedGrove patch directory](https://github.com/Sergeanur/UndefinifiedGrove/tree/HEAD/patch)
 contains these headers. Run `build/linux/sc --help` for the CLI options.
 
+`tools/build-linux.sh --sergeanur-patch` builds the CLI with the SA PC script
+layout (32 locals, `TIMERA`/`TIMERB` at 32 and 33, as `SERGEANUR_PATCH` does
+for the MSVC build) into `build/linux-patched/sc`. `CXX` and `CXXFLAGS` are
+passed through.
+
+#### Compiling the PC 1.0 scripts
+
+[sa_scm_sources](https://github.com/Almamu/sa_scm_sources) is the PC 1.0
+source with the data folder the compiler needs (`compiler/data`). From a copy
+of it:
+
+```bash
+build/linux-patched/sc --data-dir compiler/data -san_andreas_pc --compile-id 574 --uppercase-strings -f main.sc
+```
+
+This gives the 1.0 `main.scm` and streamed scripts byte for byte, except for
+the bytes after the terminating zero of fixed-size string arguments (8-byte
+text labels and `SAVE_STRING_TO_DEBUG_FILE`'s 128-byte strings). The 2004
+compiler left its stack's contents there (stack and return addresses of its own
+code); this one writes zeros. The game never reads them. 574 is the 1.0 files'
+compile id, and `--uppercase-strings` writes string arguments in upper case as
+the 2004 compiler did (`sc.exe` keeps their case).
+
 ### Linux build with MSVC under Wine
 
 With Nix and [devenv](https://devenv.sh/) available, run:
