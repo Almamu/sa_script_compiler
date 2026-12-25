@@ -825,6 +825,19 @@ int ProcessLine(const char* pszLine, char* pszBuffer, int loc, int16_t nFileInde
     }
     else if (sscanf(pszBuffer, "%s", szWord) > 0)
     {
+#ifndef _WIN32
+        // Not sc.exe's, and the Linux command line's only, so the matching build is unchanged: a subscript's
+        // (LAUNCH_MISSION's file's) LOAD_AND_LAUNCH_MISSION names its mission file too, numbered after main.sc's, as
+        // main.sc is read first. sc.exe took mission files from main.sc only (above), so a subscript could launch
+        // only a mission main.sc names. The 1.0 scripts' subscripts launch none, so they compile as before.
+        // sa_scm_sources' two-player games (sa_modern#5954) are launched from the end of the main section, the last
+        // subscript's, so that no saved script's offset moves
+        if (bSubscript && (strcmp(szWord, "LOAD_AND_LAUNCH_MISSION") == 0 ||
+                              strcmp(szWord, "LOAD_AND_LAUNCH_MISSION_EXCLUSIVE") == 0))
+        {
+            AddFilenameToMissionScriptArray(pszBuffer);
+        }
+#endif
         if (strcmp(szWord, "MISSION_START") == 0)
         {
             if (bStreamed)

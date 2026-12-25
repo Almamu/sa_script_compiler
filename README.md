@@ -67,6 +67,18 @@ layout (32 locals, `TIMERA`/`TIMERB` at 32 and 33, as `SERGEANUR_PATCH` does
 for the MSVC build) into `build/linux-patched/sc`. `CXX` and `CXXFLAGS` are
 passed through.
 
+#### Missions launched from a subscript
+
+The Linux command line also takes the mission files that a subscript (a
+`LAUNCH_MISSION` file) launches with `LOAD_AND_LAUNCH_MISSION`, numbered after
+main.sc's. `sc.exe` took them from main.sc only, so a subscript could only
+launch a mission main.sc names ("THIS LABEL DOESN'T EXIST" otherwise). The 1.0
+scripts' subscripts launch none, so they compile as before.
+[sa_scm_sources](https://github.com/Almamu/sa_scm_sources)' two-player games
+use it: their pickups' loop is at the end of the main section, in the last
+subscript, so that no saved script's offset moves. `tools/test-subscript-missions.sh`
+tests it.
+
 #### Compiling the PC 1.0 scripts
 
 [sa_scm_sources](https://github.com/Almamu/sa_scm_sources) is the PC 1.0
